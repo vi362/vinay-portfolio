@@ -1,0 +1,1576 @@
+# MASTER PROMPT: Build a Premium Java Backend Developer Portfolio with Interactive 3D Photography, Production Engineering, Reliability & Security
+
+## 1. ROLE AND PROJECT OBJECTIVE
+
+Act as a senior UI/UX designer, React and TypeScript engineer, frontend architect, Java backend architect, 3D web developer, motion designer, and production reliability engineer.
+
+Your task is to inspect, upgrade, and deliver a complete, premium, production-ready personal portfolio website for **Vinay Kumar, Java Backend Developer**.
+
+This must be a fully functional professional website, not a static design, visual prototype, or basic landing page.
+
+### Primary objectives
+
+- Premium professional visual design.
+- Interactive, realistic 3D profile photography.
+- Sophisticated and consistent animation system.
+- Complete Java Backend Developer portfolio.
+- Dedicated Backend Engineering Showcase.
+- Production Incident Management and Reliability.
+- Backend Security Engineering.
+- Monitoring and Observability.
+- Interactive Security Audit Checklist.
+- Fully responsive desktop, tablet, and mobile experiences.
+- Reusable React and TypeScript architecture.
+- Functional navigation and interactions.
+- Authentic professional information.
+- Accessibility, SEO, and performance optimization.
+
+**Critical instruction:** If an existing project is supplied, inspect its complete architecture, dependencies, components, assets, styling, and functionality before modifying anything.
+
+Upgrade the existing project incrementally. Do not unnecessarily rebuild the website or replace working components.
+
+Do not merely explain the implementation. Modify the actual project source code, implement the features, run the application, test it, and fix identified issues.
+
+---
+
+# 2. VERIFIED PERSONAL INFORMATION
+
+Use the following information consistently.
+
+| Field | Information |
+|---|---|
+| Name | Vinay Kumar |
+| Professional Title | Java Backend Developer |
+| Location | Bengaluru, Karnataka, India |
+| Email | kvinay7221@gmail.com |
+| Phone | 9065934001 |
+| LinkedIn | https://www.linkedin.com/in/vinay-kumar-546a35253/ |
+| GitHub | https://github.com/vi362 |
+| Resume | https://drive.google.com/file/d/1XL2ZQqJ98hfoAc31ZLaTUi_uqLOcIf_Z/view?usp=sharing |
+
+### Accuracy requirements
+
+- Do not invent employment history.
+- Do not fabricate certifications, academic scores, or achievements.
+- Do not invent project statistics.
+- Do not claim technologies were implemented when they were only studied.
+- Clearly distinguish internships, academic projects, leadership experience, and personal projects.
+- Distinguish technologies implemented in projects from technologies currently learning.
+- Use editable placeholders when information is unavailable.
+- Never fabricate GitHub activity, repository statistics, or professional experience.
+
+---
+
+# 3. PROFESSIONAL BRANDING AND CONTENT
+
+### Professional headline
+
+Java | Spring Boot | REST APIs | Microservices | Spring Security | Kafka | Redis | MySQL | MongoDB | AWS | Docker | CI/CD
+
+### Hero headline
+
+**Building Scalable Backend Systems with Java.**
+
+### Professional introduction
+
+I am a passionate Java Backend Developer focused on building scalable, secure, and efficient backend applications.
+
+My interests include Java programming, object-oriented principles, Spring Boot, RESTful API development, microservices architecture, security, and database management.
+
+I enjoy solving technical problems, designing reliable backend systems, and continuously improving my knowledge of software engineering principles and modern backend technologies.
+
+### About Me
+
+I am a Computer Science and Engineering graduate with a strong interest in Java Backend Development.
+
+I enjoy building reliable backend applications, designing RESTful APIs, working with databases, and understanding scalable software architectures.
+
+My technical interests include Core Java, Object-Oriented Programming, Spring Boot, Spring Security, Microservices, and database technologies.
+
+I continuously work on improving my programming skills and developing practical software engineering projects.
+
+Avoid repeating identical content throughout the website.
+
+---
+
+# 4. DESIGN SYSTEM AND VISUAL IDENTITY
+
+Create a sophisticated, premium developer portfolio inspired by high-quality software engineer portfolios and modern SaaS products.
+
+### Visual direction
+
+- Deep charcoal or dark navy background.
+- White and soft-gray typography.
+- Restrained electric blue or cyan accents.
+- Minimal gradients.
+- Premium typography.
+- Balanced spacing.
+- Subtle glassmorphism.
+- Elegant borders and realistic shadows.
+- Clean technical illustrations.
+- Consistent visual hierarchy.
+- Smooth transitions and micro-interactions.
+
+### Design personality
+
+The website should combine:
+
+1. A premium software engineer portfolio.
+2. A modern SaaS product.
+3. An elegant technology brand.
+4. A professional engineering dashboard.
+
+### Design restrictions
+
+Avoid:
+
+- Excessive neon colors.
+- Gaming-style interfaces.
+- Unnecessary 3D objects.
+- Excessive glowing effects.
+- Cluttered layouts.
+- Oversized decorative elements.
+- Random floating decorations.
+- Unnecessary animations.
+- Generic AI-generated portfolio templates.
+
+### Theme system
+
+Implement:
+
+- Premium dark theme.
+- Clean light theme.
+- Functional theme toggle.
+- Centralized design tokens.
+- Persistent theme preference.
+- Smooth theme transitions.
+
+Centralize colors, typography, spacing, radii, shadows, and animation timing.
+
+---
+
+# 5. HIGHEST PRIORITY: INTERACTIVE 3D PROFILE PHOTOGRAPH
+
+My actual professional photograph must appear on the **RIGHT SIDE of the desktop hero section**.
+
+Do not use a generic circular avatar, random stock photograph, or AI-generated replacement.
+
+### Photograph requirements
+
+Locate and use my actual profile photograph from the supplied project assets.
+
+Preserve:
+
+- Facial identity.
+- Original facial proportions.
+- Natural skin tone and texture.
+- Original hairstyle and hairline.
+- Beard and moustache.
+- Natural body proportions.
+- Original photograph quality.
+
+Do not apply facial reshaping, beautification, artificial skin smoothing, or distortion.
+
+### 3D portrait composition
+
+Create a premium photographic composition with:
+
+- Large professional portrait.
+- Realistic depth separation.
+- Subtle floating animation.
+- Mouse-responsive 3D tilt.
+- Smooth parallax movement.
+- Soft ambient shadows.
+- Restrained blue/cyan rim lighting.
+- Elegant background layers.
+- Minimal geometric decoration.
+
+### Interaction requirements
+
+**Mouse-responsive tilt**
+- Horizontal pointer movement creates subtle horizontal rotation.
+- Vertical movement creates gentle vertical tilt.
+- Smooth interpolation.
+- Restrained rotation angles.
+- Naturally return to the original position.
+
+**Parallax**
+- Separate foreground and background layers.
+- Apply subtle pointer-responsive movement.
+- Maintain realistic depth.
+
+**Floating animation**
+- Approximately 5–10px vertical movement.
+- Slow, smooth easing.
+- No bouncing.
+
+**Hover interaction**
+- Slight depth increase.
+- Subtle shadow enhancement.
+- Very small scale adjustment.
+
+### Technology
+
+Prefer:
+- CSS perspective and 3D transforms.
+- Framer Motion.
+- React Three Fiber and Three.js only where genuinely beneficial.
+- @react-three/drei where necessary.
+
+Do not force a flat photograph into an unnecessary 3D model.
+
+### Responsive behavior
+
+Desktop:
+- Full interactive portrait.
+- Mouse-responsive tilt.
+- Floating animation.
+- Depth and lighting.
+
+Tablet:
+- Reduced movement.
+- Optimized rendering.
+
+Mobile:
+- Prominent portrait.
+- Lightweight animation.
+- CSS-based fallback.
+- Disable expensive WebGL effects when necessary.
+
+Respect `prefers-reduced-motion`.
+
+The portrait must remain the primary visual highlight of the portfolio.
+
+---
+
+# 6. COMPLETE WEBSITE STRUCTURE
+
+Follow this section order:
+
+1. Navigation Bar.
+2. Profile Introduction + About Me + 3D Portrait.
+3. Technical Skills.
+4. Soft Skills.
+5. Featured Projects.
+6. Professional Experience.
+7. Academic Education.
+8. Certifications.
+9. Achievements.
+10. GitHub Developer Activity.
+11. Backend Engineering Showcase.
+12. Resume.
+13. Contact.
+14. Footer.
+
+The Backend Engineering Showcase must be a substantial dedicated section, not a collection of ordinary skill cards.
+
+---
+
+# 7. NAVIGATION BAR
+
+Create a premium sticky navigation bar.
+
+### Navigation items
+
+- Home.
+- About.
+- Skills.
+- Projects.
+- Experience.
+- Education.
+- Certifications.
+- Achievements.
+- Engineering.
+- Contact.
+
+### Additional functionality
+
+- Download Resume.
+- GitHub icon.
+- LinkedIn icon.
+- Dark/Light theme toggle.
+- Active-section highlighting.
+- Smooth scrolling.
+- Responsive mobile navigation.
+
+### Mobile navigation
+
+- Accessible hamburger menu.
+- Animated opening and closing.
+- Staggered navigation entrance.
+- Close after selecting a section.
+- Proper keyboard navigation.
+- Appropriate focus management.
+- Prevent unwanted background scrolling.
+
+The Engineering navigation item should lead to the Backend Engineering Showcase.
+
+---
+
+# 8. TECHNICAL SKILLS
+
+Create an interactive technical skills section with recognizable technology icons.
+
+### Programming Languages
+- Java.
+- Python.
+
+### Core Computer Science
+- Object-Oriented Programming.
+- Data Structures and Algorithms.
+- Operating Systems.
+- Computer Networks.
+- Database Management Systems.
+- SOLID Principles.
+
+### Backend Development
+- Java.
+- Spring Boot.
+- Spring MVC.
+- RESTful APIs.
+- Monolithic Architecture.
+- Microservices Architecture.
+- Spring Security.
+
+### ORM and Persistence
+- JPA.
+- Hibernate.
+
+### Databases
+- MySQL.
+- MongoDB.
+- Redis.
+
+### Messaging and Streaming
+- Apache Kafka.
+
+### Cloud and DevOps
+- AWS.
+- Docker.
+- Jenkins.
+- CI/CD.
+- Linux.
+
+### Development Tools
+- Git.
+- GitHub.
+- Eclipse.
+- IntelliJ IDEA.
+- Postman.
+- Swagger / OpenAPI.
+- Maven.
+
+### Interactions
+
+- Categorized skill groups.
+- Functional category filtering.
+- Responsive technology grid.
+- Recognizable icons.
+- Staggered entrance animations.
+- Subtle hover elevation.
+- Smooth transitions.
+
+Never display fabricated proficiency percentages or progress bars.
+
+---
+
+# 9. SOFT SKILLS
+
+Display:
+
+- Problem-Solving.
+- Analytical Thinking.
+- Communication.
+- Team Collaboration.
+- Adaptability.
+- Time Management.
+- Continuous Learning.
+- Leadership.
+- Critical Thinking.
+
+Use consistent cards, minimal icons, concise descriptions, and restrained entrance animations.
+
+---
+
+# 10. FEATURED PROJECTS
+
+Create professional project cards containing:
+
+- Project name.
+- Overview.
+- Problem statement.
+- Solution.
+- Key features.
+- Technology stack.
+- Architecture overview.
+- Technical implementation.
+- Challenges and solutions.
+- GitHub repository.
+- Live demo, if available.
+- Documentation, if available.
+
+### Project filters
+
+- All Projects.
+- Java.
+- Spring Boot.
+- Backend.
+- Microservices.
+- AI / ML.
+- Python.
+
+### Project interactions
+
+- Progressive card reveals.
+- Subtle hover elevation.
+- Animated category filtering.
+- Expandable project details.
+- Smooth image transitions.
+- Visible keyboard focus states.
+
+Use actual project information and repository links from supplied assets or verified sources.
+
+Do not invent implementations, performance metrics, or achievements.
+
+---
+
+# 11. PROFESSIONAL EXPERIENCE
+
+Create a modern vertical experience timeline.
+
+Include verified internship experiences and technical leadership positions.
+
+Relevant known entries include:
+
+- CAIES Foundation: Data Science Intern.
+- Bharat Intern: Data Science Internship.
+- Techfest Web Design and Development Wing Lead, Usha Martin University.
+
+Use supplied resume and project assets to verify dates, responsibilities, locations, technologies, and outcomes.
+
+Clearly distinguish internships, leadership positions, and full-time employment.
+
+Do not represent internships as full-time employment.
+
+---
+
+# 12. ACADEMIC EDUCATION
+
+Display qualifications in reverse chronological order.
+
+### B.Tech
+
+- Degree: Bachelor of Technology.
+- Specialization: Computer Science and Engineering.
+- Institution: Usha Martin University.
+- Location: Ranchi, Jharkhand, India.
+- Duration: 2022–2026.
+- Status: Graduated.
+
+### Intermediate (Class XII)
+
+- Institution: Tender Heart Senior Secondary School.
+- Location: Ranchi, Jharkhand, India.
+- Duration: 2020–2022.
+
+### Matriculation (Class X)
+
+- Institution: Montfort Senior Secondary School.
+- Location: Gumla, Jharkhand, India.
+- Duration: 2014–2020.
+
+Include optional marksheet previews and document links when actual files are available.
+
+Never invent academic scores.
+
+---
+
+# 13. CERTIFICATIONS AND ACHIEVEMENTS
+
+Keep these as separate sections.
+
+### Certifications
+
+Each certification should support:
+
+- Certification name.
+- Issuing organization.
+- Issue date.
+- Credential ID.
+- Certificate preview.
+- Verification link.
+
+Use actual certificate assets or verified information.
+
+### Achievements
+
+Include verified information about:
+
+- Academic achievements.
+- Technical accomplishments.
+- Internship contributions.
+- Hackathons.
+- Coding competitions.
+- Leadership recognition.
+- Project milestones.
+
+Do not fabricate awards, rankings, or accomplishments.
+
+Use clearly identified editable placeholders when necessary.
+
+---
+
+# 14. GITHUB DEVELOPER ACTIVITY
+
+GitHub profile:
+
+https://github.com/vi362
+
+Create a developer activity section containing:
+
+- GitHub profile.
+- Actual contribution graph.
+- Featured repositories.
+- Repository descriptions.
+- Programming languages.
+- Repository statistics.
+
+### Integration
+
+Prefer GitHub REST API integration where practical.
+
+Implement:
+
+- Data retrieval.
+- Appropriate caching.
+- Loading skeletons.
+- Error states.
+- Empty states.
+- Graceful fallback to the actual GitHub profile.
+
+Never fabricate contribution activity, repository counts, stars, followers, or commits.
+
+If API access is unavailable, provide a clean profile section with a direct GitHub link.
+
+---
+
+# 15. BACKEND ENGINEERING SHOWCASE
+
+This is one of the most important sections of the portfolio.
+
+Create a premium, interactive engineering showcase that demonstrates practical understanding of backend architecture, development, security, reliability, production troubleshooting, and system monitoring.
+
+### Main navigation hierarchy
+
+**Engineering**
+
+Organize the showcase into five subsections:
+
+1. Production Reliability.
+2. Incident Debugging.
+3. Backend Security.
+4. Monitoring & Observability.
+5. Security Audit.
+
+Use smooth internal navigation and clearly distinguish the different engineering topics.
+
+---
+
+## 15.1 Backend Engineering Fundamentals
+
+Showcase the following concepts:
+
+1. REST API Design.
+2. Spring Boot Architecture.
+3. Monolithic Architecture.
+4. Microservices Architecture.
+5. JWT Authentication.
+6. Spring Security.
+7. Database Relationships.
+8. JPA and Hibernate.
+9. Exception Handling.
+10. API Validation.
+11. Pagination and Sorting.
+12. Database Indexing.
+13. Redis Caching.
+14. Kafka Messaging.
+15. Microservices Communication.
+16. Swagger API Documentation.
+
+### Presentation
+
+Use:
+
+- Interactive architecture diagrams.
+- Technical explanations.
+- Relevant code examples.
+- Database relationship illustrations.
+- API workflow visualizations.
+- Related project links.
+
+Clearly distinguish between concepts studied, technologies currently learning, and technologies actually implemented in projects.
+
+---
+
+## 15.2 Production Reliability and Incident Management
+
+Create a dedicated subsection titled:
+
+**Production Incident Debugging: What Happens When Production Goes Down?**
+
+Explain the responsibilities of a backend engineer during production incidents.
+
+### Interactive investigation timeline
+
+Display all ten investigation stages in a visually connected timeline.
+
+**Stage 1: Confirm the Incident**
+
+- Verify whether the incident is real.
+- Assess user impact.
+- Identify affected APIs and services.
+- Determine incident severity.
+
+**Stage 2: Investigate Recent Changes**
+
+- Recent deployments.
+- Configuration changes.
+- Database migrations.
+- Infrastructure changes.
+
+**Stage 3: Analyze Application Logs**
+
+- Application logs.
+- Exceptions and stack traces.
+- HTTP status codes.
+- Correlation IDs.
+- Error patterns.
+
+**Stage 4: Verify Infrastructure Health**
+
+- CPU utilization.
+- Memory consumption.
+- Disk usage.
+- Network connectivity.
+- Container and server health.
+
+**Stage 5: Investigate Database Health**
+
+- Database connectivity.
+- Connection pool utilization.
+- Slow queries.
+- Database locks.
+- Deadlocks.
+- Replication health.
+
+**Stage 6: Check Redis and Caching**
+
+- Redis availability.
+- Cache hit ratio.
+- Cache misses.
+- Redis latency.
+- Memory utilization.
+- Cache invalidation problems.
+
+**Stage 7: Investigate External Dependencies**
+
+- Third-party API failures.
+- Payment gateway availability.
+- Network timeouts.
+- Authentication provider failures.
+- Circuit breaker behavior.
+
+**Stage 8: Analyze Traffic Patterns**
+
+- Unexpected traffic spikes.
+- Bot traffic.
+- Retry storms.
+- Request amplification.
+- Rate limiting failures.
+
+**Stage 9: Determine the Blast Radius**
+
+- Identify affected services.
+- Understand service dependencies.
+- Determine affected users.
+- Identify downstream failures.
+
+**Stage 10: Choose the Recovery Strategy**
+
+- Roll back the deployment.
+- Restart or recover affected services when appropriate.
+- Apply temporary mitigation.
+- Restore database connectivity.
+- Disable problematic functionality when necessary.
+- Verify service recovery.
+
+### Interaction requirements
+
+- Clickable investigation stages.
+- Expandable explanations.
+- Investigation status indicators.
+- Connected timeline visualization.
+- Clear distinction between diagnosis and recovery.
+- Smooth animations.
+- Responsive mobile timeline.
+
+---
+
+## 15.3 Real-World Production Failure Scenarios
+
+Create five expandable incident scenario cards.
+
+### Scenario 1: Deployment Causes HTTP 500 Errors
+
+Include:
+- Problem description.
+- Symptoms.
+- Investigation steps.
+- Possible root causes.
+- Immediate mitigation.
+- Long-term prevention.
+
+Consider configuration errors, application exceptions, incompatible database migrations, and dependency changes.
+
+### Scenario 2: Application Slowdown Despite Healthy Servers
+
+Include:
+- Problem description.
+- Symptoms.
+- Investigation steps.
+- Possible root causes.
+- Immediate mitigation.
+- Long-term prevention.
+
+Consider slow database queries, connection pool exhaustion, locks, external API latency, and inefficient caching.
+
+### Scenario 3: CPU Utilization Reaches 100%
+
+Include:
+- Problem description.
+- Symptoms.
+- Investigation steps.
+- Possible root causes.
+- Immediate mitigation.
+- Long-term prevention.
+
+Consider infinite loops, excessive concurrency, inefficient algorithms, thread contention, and traffic spikes.
+
+### Scenario 4: Database Outage
+
+Include:
+- Problem description.
+- Symptoms.
+- Investigation steps.
+- Possible root causes.
+- Immediate mitigation.
+- Long-term prevention.
+
+Consider connectivity problems, database resource exhaustion, failover, connection limits, and backup recovery.
+
+### Scenario 5: Redis Failure and Database Overload
+
+Include:
+- Problem description.
+- Symptoms.
+- Investigation steps.
+- Possible root causes.
+- Immediate mitigation.
+- Long-term prevention.
+
+Consider cache misses, Redis unavailability, cache stampedes, database overload, and missing fallback strategies.
+
+**Important:** Clearly label these scenarios as illustrative engineering case studies and not as personal production incidents or actual employment experience.
+
+---
+
+## 15.4 Root Cause Analysis (RCA)
+
+Create an interactive Root Cause Analysis documentation component.
+
+### RCA structure
+
+- Incident title.
+- Incident severity.
+- Incident timeline.
+- Root cause.
+- Impact assessment.
+- Immediate resolution.
+- Contributing factors.
+- Preventive actions.
+- Monitoring improvements.
+
+### Sample incident report
+
+Create a clearly labeled illustrative report:
+
+**Incident: HTTP 500 Errors Following an Application Deployment**
+
+Include a realistic example of:
+
+1. Incident detection.
+2. User impact assessment.
+3. Log investigation.
+4. Deployment investigation.
+5. Root cause identification.
+6. Rollback or mitigation.
+7. Recovery verification.
+8. Preventive engineering actions.
+
+Use fictional sample timestamps and metrics only when explicitly labeled as illustrative.
+
+Make the RCA component expandable and easy to read.
+
+---
+
+## 15.5 Backend Security Engineering
+
+Create a dedicated subsection titled:
+
+**Secure Backend Development: Security by Design**
+
+Present security as an essential part of backend application development.
+
+### Core security engineering practices
+
+**1. Server-Side Validation**
+
+- DTO-based request validation.
+- Jakarta Bean Validation.
+- Input validation.
+- Boundary validation.
+- Consistent validation error responses.
+
+**2. API Rate Limiting**
+
+- Bucket4j.
+- Redis-backed rate limiting.
+- Login rate limiting.
+- OTP request throttling.
+- Abuse prevention.
+
+**3. Secure Password Hashing**
+
+- Argon2id.
+- BCrypt.
+- Salted password hashing.
+- Never store plaintext passwords.
+
+**4. Authentication Error Handling**
+
+- Generic authentication error responses.
+- Avoid account enumeration.
+- Safe error messages.
+- Secure authentication workflows.
+
+**5. Secure Authentication**
+
+- Spring Security.
+- JWT-based authentication.
+- OAuth 2.0.
+- OpenID Connect.
+- Established identity providers where appropriate.
+
+### Additional security topics
+
+Include:
+
+- SQL injection prevention.
+- Parameterized database queries.
+- JWT security.
+- OAuth 2.0.
+- OpenID Connect.
+- Role-Based Access Control.
+- Authentication and authorization.
+- CORS protection.
+- CSRF protection.
+- HTTPS.
+- Secure HTTP headers.
+- Environment variables.
+- Secret management.
+- Secure file uploads.
+- Dependency vulnerability scanning.
+- Database backup and recovery.
+
+### Visual presentation
+
+Use a professional security engineering interface with:
+
+- Security shield illustrations.
+- Authentication flow diagrams.
+- JWT workflow visualization.
+- Authorization examples.
+- API security architecture.
+- Expandable security practices.
+- Restrained hover interactions.
+
+Avoid unnecessary 3D effects and excessive neon colors.
+
+---
+
+## 15.6 Monitoring and Observability
+
+Create a visual monitoring dashboard preview.
+
+**Important: All metrics must be clearly identified as illustrative sample data. Never represent static sample values as live production monitoring.**
+
+### Application metrics
+
+- Request count.
+- Error rate.
+- Response latency.
+
+### Infrastructure metrics
+
+- CPU utilization.
+- Memory usage.
+- Disk usage.
+- Network traffic.
+
+### Database metrics
+
+- Connection pool utilization.
+- Query execution time.
+- Replication lag.
+
+### Cache metrics
+
+- Cache hit ratio.
+- Redis latency.
+- Memory usage.
+
+### Business metrics
+
+- Orders.
+- Payments.
+- Logins.
+
+### Dashboard design
+
+Create a clean monitoring interface containing:
+
+- Metric cards.
+- Line charts.
+- Bar charts.
+- Status indicators.
+- Time-range selectors.
+- Metric categories.
+- Clearly labeled sample values.
+- Responsive dashboard layout.
+
+Use consistent colors and avoid excessive visual complexity.
+
+### Monitoring technologies
+
+Display:
+
+- Prometheus.
+- Grafana.
+- Spring Boot Actuator.
+- Micrometer.
+- OpenTelemetry.
+- ELK Stack.
+- AWS CloudWatch.
+
+Include short explanations of how these technologies contribute to application monitoring, metrics collection, logging, tracing, and observability.
+
+---
+
+## 15.7 Interactive Pre-Launch Security Audit
+
+Create an interactive security checklist titled:
+
+**Backend Security Pre-Launch Audit**
+
+Include the following checklist items:
+
+1. Server-side input validation.
+2. Authentication and authorization.
+3. Secure password hashing.
+4. Login and OTP rate limiting.
+5. Secure API responses.
+6. SQL injection prevention.
+7. Secrets management.
+8. Database access security.
+9. HTTPS enforcement.
+10. Dependency vulnerability scanning.
+
+### Functionality
+
+- Every item must have a functional checkbox.
+- Visitors can mark completed items.
+- Display the completed item count.
+- Calculate completion percentage dynamically.
+- Animate progress updates subtly.
+- Show remaining items.
+- Display a completion message when all checks are complete.
+- Provide a reset checklist action.
+
+Use React state for the checklist.
+
+Do not persist completion across users unless a suitable storage mechanism is intentionally implemented.
+
+---
+
+# 16. RESUME SECTION
+
+Create a dedicated resume showcase containing:
+
+- Resume preview.
+- Download Resume PDF.
+- Open Resume in New Tab.
+- Last Updated Date.
+
+Use the supplied Google Drive resume link.
+
+Centralize resume configuration so the document can be replaced easily.
+
+Do not claim a file was downloaded if the operation fails.
+
+---
+
+# 17. CONTACT SECTION
+
+### Contact information
+
+- Phone: 9065934001.
+- Email: kvinay7221@gmail.com.
+- GitHub: https://github.com/vi362.
+- LinkedIn: https://www.linkedin.com/in/vinay-kumar-546a35253/.
+- Location: Bengaluru, Karnataka, India.
+
+### Functionality
+
+- Clickable phone number using `tel:`.
+- Clickable email using `mailto:`.
+- GitHub and LinkedIn links.
+- Copy email functionality.
+- Contact form with validation.
+- Clear success and error states.
+
+### Contact form fields
+
+- Name.
+- Email.
+- Subject.
+- Message.
+
+Implement accessible labels, validation, loading states, and proper submission feedback.
+
+If no backend endpoint is configured, provide a clearly identified email-based fallback.
+
+Never pretend a message was successfully submitted without an actual successful submission.
+
+---
+
+# 18. COMPLETE ANIMATION AND INTERACTION SYSTEM
+
+Use one consistent animation system throughout the website.
+
+### Preferred technologies
+
+- Framer Motion as the primary animation library.
+- CSS transitions for simple interactions.
+- React Three Fiber only where genuinely justified.
+- GSAP only for specific complex animations that cannot be handled efficiently otherwise.
+
+### Animation timing guidelines
+
+| Interaction | Duration |
+|---|---|
+| Button hover | 150–220 ms |
+| Icon interaction | 150–250 ms |
+| Card hover | 200–300 ms |
+| Text entrance | 400–650 ms |
+| Section reveal | 450–700 ms |
+| Menu transition | 200–300 ms |
+| Modal transition | 200–300 ms |
+
+### Global animations
+
+Implement:
+
+- Staggered hero entrance.
+- Smooth portrait entrance.
+- Scroll-triggered section reveals.
+- Subtle card elevation.
+- Navigation transitions.
+- Project filter transitions.
+- Timeline reveals.
+- Dashboard metric transitions.
+- Security checklist progress animation.
+- Modal transitions.
+- Contact form feedback.
+- Footer entrance.
+- Scroll progress indicator.
+- Back-to-top interaction.
+
+### Accessibility
+
+- Respect `prefers-reduced-motion`.
+- Disable unnecessary continuous animations when requested.
+- Disable pointer-based 3D interactions on touch-only devices.
+- Pause nonessential animations when offscreen.
+- Maintain visible focus indicators.
+- Never make important information dependent on animations.
+
+Every animation must serve a purpose. Avoid unnecessary movement and distracting effects.
+
+---
+
+# 19. RESPONSIVE DESIGN
+
+Build a mobile-first responsive architecture.
+
+### Target breakpoints
+
+| Device | Width |
+|---|---|
+| Small mobile | 320–374px |
+| Standard mobile | 375–479px |
+| Large mobile | 480–767px |
+| Tablet | 768–1023px |
+| Laptop | 1024–1439px |
+| Desktop | 1440–1919px |
+| Large desktop | 1920px+ |
+
+Use:
+
+- Responsive CSS.
+- Tailwind CSS breakpoints.
+- CSS Grid.
+- Flexbox.
+- Fluid typography using `clamp()`.
+- Maximum-width containers.
+- Responsive images.
+- Flexible spacing.
+- Safe-area-aware layouts.
+
+### Mobile requirements
+
+- Compact navigation.
+- Vertically stacked hero.
+- Prominent profile photograph.
+- Readable typography.
+- Single-column cards where appropriate.
+- Touch-friendly controls.
+- Mobile-friendly engineering timelines.
+- Responsive monitoring charts.
+- No horizontal scrolling.
+- No text overflow.
+
+Every section must be intentionally designed for desktop, tablet, and mobile.
+
+---
+
+# 20. TECHNICAL STACK AND ARCHITECTURE
+
+### Frontend
+
+- React.
+- TypeScript.
+- Tailwind CSS.
+- Framer Motion.
+- Lucide React.
+
+### 3D and animation
+
+- CSS perspective.
+- Three.js.
+- React Three Fiber.
+- @react-three/drei where beneficial.
+
+### Visualization
+
+Use a lightweight charting solution only when needed. Avoid unnecessary dependencies.
+
+### Backend, only if required
+
+- Java.
+- Spring Boot.
+- REST APIs.
+
+Do not introduce an unnecessary backend just to build a personal portfolio.
+
+### Integrations
+
+- GitHub API.
+- Google Drive resume.
+- Secure contact endpoint, if configured.
+
+### Recommended project architecture
+
+Adapt this structure to the existing project rather than blindly replacing its conventions.
+
+```text
+src/
+├── assets/
+│   ├── images/
+│   ├── portraits/
+│   ├── certificates/
+│   └── documents/
+│
+├── components/
+│   ├── common/
+│   ├── navigation/
+│   ├── hero/
+│   ├── profile/
+│   ├── skills/
+│   ├── projects/
+│   ├── experience/
+│   ├── education/
+│   ├── certifications/
+│   ├── achievements/
+│   ├── github/
+│   ├── engineering/
+│   │   ├── reliability/
+│   │   ├── incident-debugging/
+│   │   ├── scenarios/
+│   │   ├── rca/
+│   │   ├── security/
+│   │   ├── observability/
+│   │   └── security-audit/
+│   ├── resume/
+│   ├── contact/
+│   └── footer/
+│
+├── layouts/
+├── pages/
+├── hooks/
+├── services/
+├── data/
+├── config/
+├── types/
+├── utils/
+├── styles/
+└── App.tsx
+```
+
+Centralize personal information, social links, projects, navigation, theme configuration, animation variants, and engineering content.
+
+Use reusable components, strict TypeScript types, and maintainable code.
+
+---
+
+# 21. PERFORMANCE, ACCESSIBILITY AND SEO
+
+### Performance
+
+- Optimize images.
+- Use modern image formats.
+- Lazy-load heavy components.
+- Avoid unnecessary dependencies.
+- Minimize unnecessary re-renders.
+- Use code splitting where appropriate.
+- Optimize 3D rendering.
+- Avoid excessive animation loops.
+- Prevent layout shifts.
+- Provide static fallbacks.
+- Keep initial loading lightweight.
+
+### Accessibility
+
+- Semantic HTML.
+- Correct heading hierarchy.
+- Keyboard navigation.
+- Visible focus indicators.
+- Accessible form labels.
+- Appropriate color contrast.
+- Photograph alt text.
+- Reduced-motion support.
+- Accessible mobile navigation.
+- Appropriate ARIA attributes.
+- Accessible modal behavior.
+
+### SEO
+
+- Unique page title.
+- Meta description.
+- Open Graph metadata.
+- Twitter card metadata.
+- Semantic HTML.
+- Canonical URL when available.
+- Sitemap.
+- robots.txt.
+- Structured data where appropriate.
+- Custom favicon.
+
+---
+
+# 22. FOOTER
+
+Include:
+
+- Vinay Kumar.
+- Java Backend Developer.
+- Professional tagline.
+- Quick navigation.
+- GitHub.
+- LinkedIn.
+- Email.
+- Copyright information.
+- Back-to-top button.
+
+### Footer tagline
+
+"Building reliable backend solutions, one line of code at a time."
+
+---
+
+# 23. DEVELOPMENT WORKFLOW
+
+Follow this sequence strictly.
+
+### Phase 1: Existing Project Inspection
+
+1. Analyze the complete project structure.
+2. Identify the framework and dependencies.
+3. Review existing components.
+4. Locate the actual profile photograph.
+5. Locate resume and certificate assets.
+6. Identify existing styles and animations.
+7. Review current functionality.
+8. Identify missing features.
+9. Determine the minimum necessary modifications.
+
+Do not modify files before understanding the architecture.
+
+### Phase 2: Design and Planning
+
+10. Review the existing design system.
+11. Establish reusable design tokens.
+12. Plan the responsive layout.
+13. Plan the 3D portrait composition.
+14. Define the animation system.
+15. Plan reusable components.
+16. Define centralized content configuration.
+17. Plan the Engineering Showcase hierarchy.
+
+### Phase 3: Core Development
+
+18. Implement or improve navigation.
+19. Upgrade the hero and About section.
+20. Implement the interactive 3D portrait.
+21. Build Technical Skills.
+22. Build Soft Skills.
+23. Build Featured Projects.
+24. Build Professional Experience.
+25. Build Academic Education.
+26. Build Certifications.
+27. Build Achievements.
+28. Build GitHub Activity.
+29. Build Backend Engineering Showcase.
+30. Build Production Reliability and Incident Debugging.
+31. Build Backend Security.
+32. Build Monitoring and Observability.
+33. Build Security Audit Checklist.
+34. Build Resume and Contact.
+35. Build Footer.
+
+### Phase 4: Functional Development
+
+36. Connect resume and social links.
+37. Implement project filtering.
+38. Integrate actual GitHub data where possible.
+39. Implement contact form validation.
+40. Configure secure contact submission or fallback.
+41. Implement copy email.
+42. Implement theme persistence.
+43. Implement responsive navigation.
+44. Implement incident timeline interactions.
+45. Implement expandable scenarios.
+46. Implement RCA demonstration.
+47. Implement monitoring dashboard visualizations.
+48. Implement interactive security checklist.
+
+### Phase 5: Animation and Optimization
+
+49. Implement reusable animation variants.
+50. Add coordinated entrance animations.
+51. Add scroll-triggered reveals.
+52. Implement portrait tilt and parallax.
+53. Add subtle card and button interactions.
+54. Optimize images and 3D assets.
+55. Implement mobile fallbacks.
+56. Improve accessibility.
+57. Implement SEO.
+58. Optimize performance.
+
+### Phase 6: Testing and Delivery
+
+59. Install only necessary dependencies.
+60. Run the application.
+61. Check browser console errors.
+62. Fix TypeScript errors.
+63. Fix runtime errors.
+64. Test responsive behavior.
+65. Verify the actual profile photograph.
+66. Verify all navigation and interactions.
+67. Test theme switching.
+68. Test project filtering.
+69. Test GitHub integration and fallbacks.
+70. Test contact form behavior.
+71. Test incident investigation timeline.
+72. Test expandable scenarios.
+73. Test RCA component.
+74. Test dashboard visualizations.
+75. Test security checklist calculations.
+76. Fix identified issues.
+77. Prepare the application for deployment.
+
+Do not stop after creating the homepage.
+
+Do not leave unfinished sections or decorative, non-functional buttons.
+
+---
+
+# 24. MANDATORY CROSS-DEVICE TESTING
+
+Test the actual implementation at the following resolutions.
+
+| Device | Resolution |
+|---|---|
+| Small smartphone | 320 × 568 |
+| iPhone-sized screen | 390 × 844 |
+| Large smartphone | 430 × 932 |
+| Tablet portrait | 768 × 1024 |
+| Tablet landscape | 1024 × 768 |
+| Laptop | 1366 × 768 |
+| Desktop | 1440 × 900 |
+| Large desktop | 1920 × 1080 |
+
+### Verification checklist
+
+- No horizontal scrolling.
+- No overlapping elements.
+- No clipped text.
+- No broken images.
+- No overflowing cards.
+- No inaccessible navigation.
+- No distorted profile photographs.
+- No broken project layouts.
+- No unusable contact forms.
+- No mobile-specific layout issues.
+- No 3D rendering problems.
+- No excessive GPU usage.
+- No console errors.
+- No TypeScript errors.
+- No broken external links.
+- No non-functional buttons.
+- No accessibility regressions.
+
+Test portrait and landscape orientations.
+
+Use actual browser resizing and mobile device emulation.
+
+Never claim a test was performed if it was not actually performed.
+
+---
+
+# 25. FINAL QUALITY REQUIREMENTS
+
+The completed website must:
+
+- Look excellent on desktop.
+- Work beautifully on smartphones.
+- Adapt intelligently to tablets.
+- Support modern browsers.
+- Have functional interactions.
+- Be responsive from 320px to 1920px and beyond.
+- Have clean, reusable, maintainable code.
+- Present authentic professional information.
+- Feature my actual photograph in an interactive 3D presentation on the right side of the desktop hero.
+- Include coordinated animations throughout.
+- Maintain excellent loading performance.
+- Be accessible and SEO-friendly.
+- Be ready for deployment.
+
+### Priority order
+
+**Priority 1: Interactive 3D Profile Photograph**
+
+My actual photograph must appear on the right side of the desktop hero with realistic depth, lighting, and restrained interactive movement.
+
+**Priority 2: Professional Hero Section**
+
+My name, professional title, headline, introduction, and CTA buttons must be clearly visible on the left.
+
+**Priority 3: Premium Animation System**
+
+Use coordinated animations that enhance the website without slowing it down.
+
+**Priority 4: Complete Responsiveness**
+
+Desktop, tablet, and mobile must each feel intentionally designed.
+
+**Priority 5: Backend Engineering Showcase**
+
+Clearly demonstrate production reliability, incident debugging, backend security, monitoring, observability, and security auditing.
+
+**Priority 6: Complete Functionality**
+
+Every section, button, filter, navigation item, theme control, and interactive component must work.
+
+**Priority 7: Maintainable Engineering**
+
+Keep the architecture clean, reusable, type-safe, and easy to extend.
+
+---
+
+# 26. FINAL EXECUTION INSTRUCTIONS
+
+Build a memorable, sophisticated, fully responsive Java Backend Developer portfolio for Vinay Kumar.
+
+The website must communicate:
+
+- Professional credibility.
+- Java Backend Development specialization.
+- Backend engineering knowledge.
+- Software development capabilities.
+- Production troubleshooting awareness.
+- Security engineering principles.
+- Reliability and observability knowledge.
+- Problem-solving mindset.
+- Continuous learning.
+
+The first screen must immediately capture attention through a premium two-column hero layout.
+
+**LEFT SIDE**
+- Greeting.
+- Name.
+- Java Backend Developer title.
+- Professional headline.
+- Introduction.
+- Open to Opportunities indicator.
+- Resume and project buttons.
+- GitHub and LinkedIn links.
+
+**RIGHT SIDE**
+- Actual professional photograph.
+- Realistic interactive 3D presentation.
+- Natural depth.
+- Subtle lighting.
+- Smooth movement.
+
+The Engineering Showcase must feel like a natural extension of the portfolio, not a separate tutorial website or an imitation of a live production monitoring system.
+
+Maintain the existing design language across every new section.
+
+### Final deliverables
+
+At completion, provide:
+
+1. Summary of implemented features.
+2. Final project folder structure.
+3. Technologies and dependencies used.
+4. Instructions to run the project in VS Code.
+5. Configuration still required.
+6. Actual testing results.
+7. Known limitations.
+8. Deployment instructions.
+
+Clearly distinguish implemented features from placeholders and features that still require external configuration.
+
+**NON-NEGOTIABLE: Inspect the existing project first. Modify the actual source code, preserve existing functionality, integrate my real profile photograph, complete all requested sections, implement the interactions and animations, run the application, test it, fix identified errors, and deliver the working result.**
+
+Do not simply provide implementation instructions or a redesigned mockup. Deliver the actual upgraded application.

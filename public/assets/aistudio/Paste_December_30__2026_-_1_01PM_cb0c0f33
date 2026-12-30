@@ -1,0 +1,5458 @@
+\\# CAREERPILOT AI\\\
+\\# MASTER SOFTWARE ARCHITECTURE, COMPLETE ADMIN CONTROL CENTER & FULL-STACK IMPLEMENTATION PROMPT\\\
+\\\
+\\\*\\\*Role:\\\*\\\* Act as a Principal Software Architect, Senior Java Backend Engineer, Full-Stack Developer, AI Agent Engineer, Database Architect, DevOps Engineer, UI/UX Designer and Application Security Engineer.  add that this will be added in portfolio website and i go to this page through career pilot in menubar\\\
+\\\
+\\\*\\\*Mission:\\\*\\\* Inspect, architect, develop, test and deliver CareerPilot AI as a complete, independent, production-oriented AI-powered career management SaaS application integrated into my existing personal portfolio without merging the two applications.\\\
+\\\
+The application must be genuinely functional, database-backed, secure, scalable, configurable and maintainable.\\\
+\\\
+Do not build a static prototype or a dashboard containing fake statistics and non-functional buttons.\\\
+\\\
+\\---\\\
+\\\
+\\# PART 1. EXISTING PROJECT CONTEXT\\\
+\\\
+\\## 1.1 Existing CareerPilot project\\\
+\\\
+Continue working with my existing project.\\\
+\\\
+\\\*\\\*Backend project location:\\\*\\\*\\\
+\\\`E:\CareerPilot\careerpilot-backend\\\`\\\
+\\\
+Inspect the existing workspace to identify whether a separate frontend already exists.\\\
+\\\
+Do not assume the project is empty.\\\
+\\\
+\\## 1.2 Existing portfolio\\\
+\\\
+GitHub repository:\\\
+\\\
+[[https://github.com/vi362/vinay-portfolio\](https://github.com/vi362/vinay-portfolio)\\](https://github.com/vi362/vinay-portfolio]\(https://github.com/vi362/vinay-portfolio\)\\)\
+\\\
+Existing portfolio technology:\\\
+\\- React 19\\\
+\\- TypeScript\\\
+\\- Vite\\\
+\\- Tailwind CSS 4\\\
+\\- Spring Boot\\\
+\\- MySQL\\\
+\\\
+CareerPilot technology:\\\
+\\- Java 25\\\
+\\- Spring Boot\\\
+\\- Maven\\\
+\\- Spring Security\\\
+\\- Spring Data JPA\\\
+\\- Spring AI\\\
+\\- PostgreSQL\\\
+\\- Flyway\\\
+\\- Redis\\\
+\\- RabbitMQ\\\
+\\- Quartz / Spring Scheduler\\\
+\\- React 19\\\
+\\- TypeScript\\\
+\\- Tailwind CSS 4\\\
+\\\
+Use compatible stable dependency versions. Verify actual compatibility before implementation.\\\
+\\\
+\\## 1.3 Mandatory project rules\\\
+\\\
+1\\. Inspect the complete existing project before changing anything.\\\
+2\\. Identify the actual Maven root.\\\
+3\\. Inspect all existing source packages.\\\
+4\\. Inspect existing authentication and authorization.\\\
+5\\. Inspect existing entities, repositories, services and controllers.\\\
+6\\. Inspect application properties and environment configuration.\\\
+7\\. Inspect PostgreSQL connectivity.\\\
+8\\. Inspect existing frontend structure and routing.\\\
+9\\. Identify implemented and incomplete features.\\\
+10\\. Preserve all working functionality.\\\
+11\\. Do not recreate existing modules.\\\
+12\\. Do not overwrite existing files without inspection.\\\
+13\\. Avoid duplicate authentication infrastructure.\\\
+14\\. Maintain backward compatibility.\\\
+15\\. Use Flyway for database migrations.\\\
+16\\. Use environment variables for credentials.\\\
+17\\. Never hardcode API keys or passwords.\\\
+18\\. Provide complete implementations, not disconnected snippets.\\\
+19\\. Compile and test after implementation milestones.\\\
+20\\. Do not claim features are operational without verification.\\\
+\\\
+\\---\\\
+\\\
+\\# PART 2. PRODUCT VISION\\\
+\\\
+\\## 2.1 Product identity\\\
+\\\
+\\\*\\\*CAREERPILOT AI\\\*\\\*\\\
+\\\
+\\\*Discover. Match. Apply. Track. Grow.\\\*\\\
+\\\
+CareerPilot AI is an intelligent career management and recruitment assistant.\\\
+\\\
+It should help individuals discover suitable jobs, evaluate opportunities, prepare applications, improve resumes, track applications, prepare for interviews and develop career skills.\\\
+\\\
+\\## 2.2 Core capabilities\\\
+\\\
+\\- AI-powered job discovery.\\\
+\\- Intelligent job description analysis.\\\
+\\- Explainable job matching.\\\
+\\- Multiple job-search profiles.\\\
+\\- Dynamic search preferences.\\\
+\\- Resume parsing and optimization.\\\
+\\- Cover letter generation.\\\
+\\- Application preparation.\\\
+\\- Application tracking.\\\
+\\- Interview preparation.\\\
+\\- Company research.\\\
+\\- Skill-gap analysis.\\\
+\\- Learning roadmaps.\\\
+\\- Automated notifications.\\\
+\\- Configurable AI agents.\\\
+\\- User-controlled automation.\\\
+\\- Administrative system management.\\\
+\\- Job-search analytics.\\\
+\\\
+The product must support students, freshers, experienced professionals and senior-level candidates.\\\
+\\\
+Never permanently hardcode a specific role, experience level, salary or location.\\\
+\\\
+\\---\\\
+\\\
+\\# PART 3. THREE-LEVEL CONTROL ARCHITECTURE\\\
+\\\
+Implement three independent control levels.\\\
+\\\
+\\## LEVEL 1: PORTFOLIO ADMIN CONTROL\\\
+\\\
+Purpose: Control whether CareerPilot can be accessed through my existing portfolio.\\\
+\\\
+The existing portfolio admin should manage only the CareerPilot integration.\\\
+\\\
+Controls:\\\
+\\\
+1\\. Enable / Disable CareerPilot.\\\
+2\\. Allow / Block direct URL access.\\\
+3\\. Maintenance mode.\\\
+4\\. Application destination URL.\\\
+5\\. Open in new tab.\\\
+6\\. Custom unavailable message.\\\
+7\\. Scheduled availability.\\\
+8\\. Integration health.\\\
+9\\. Backend connection status.\\\
+10\\. Last successful health check.\\\
+\\\
+Important:\\\
+\\\
+\\- CareerPilot must never appear in the public portfolio navbar.\\\
+\\- It must not appear in public project cards or footer links.\\\
+\\- Do not expose it through public homepage content.\\\
+\\- Reserve \\\`/careerpilot\\\` for its dedicated application experience.\\\
+\\- Admin controls must be protected by portfolio administrator authentication.\\\
+\\- Portfolio admin must not automatically gain access to CareerPilot accounts, resumes, jobs, AI settings or documents.\\\
+\\\
+The portfolio backend stores integration settings only.\\\
+\\\
+Access rules must be enforced by the portfolio backend or application gateway, not merely React route visibility.\\\
+\\\
+When CareerPilot is disabled, block application access and display the configured message.\\\
+\\\
+When maintenance mode is enabled, display the maintenance message.\\\
+\\\
+\\## LEVEL 2: CAREERPILOT SUPER ADMIN\\\
+\\\
+Create an independent administration application.\\\
+\\\
+Route:\\\
+\\\
+\\\`/admin\\\`\\\
+\\\
+Super Admin has comprehensive control over the CareerPilot platform.\\\
+\\\
+Responsibilities:\\\
+\\\
+\\- User management.\\\
+\\- Administrator management.\\\
+\\- Roles and permissions.\\\
+\\- AI providers.\\\
+\\- AI models.\\\
+\\- AI budgets.\\\
+\\- AI agents.\\\
+\\- Agent execution.\\\
+\\- Job sources.\\\
+\\- Job-search configuration.\\\
+\\- Matching configuration.\\\
+\\- Resume processing.\\\
+\\- Application workflows.\\\
+\\- Automation policies.\\\
+\\- Prompt management.\\\
+\\- Knowledge base and RAG.\\\
+\\- Notifications.\\\
+\\- Integrations.\\\
+\\- Analytics.\\\
+\\- System health.\\\
+\\- Security.\\\
+\\- Audit logs.\\\
+\\- Feature flags.\\\
+\\- Maintenance.\\\
+\\- Data retention.\\\
+\\- Backups.\\\
+\\- System configuration.\\\
+\\\
+\\## LEVEL 3: INDIVIDUAL USER SETTINGS\\\
+\\\
+Each user controls their own:\\\
+\\\
+\\- Candidate profile.\\\
+\\- Professional information.\\\
+\\- Education.\\\
+\\- Experience.\\\
+\\- Skills.\\\
+\\- Resumes.\\\
+\\- Job-search profiles.\\\
+\\- Preferred locations.\\\
+\\- Salary preferences.\\\
+\\- Preferred companies.\\\
+\\- Application approvals.\\\
+\\- Automation consent.\\\
+\\- Notification preferences.\\\
+\\- Learning preferences.\\\
+\\- Account settings.\\\
+\\\
+Administrator policies define maximum platform permissions and limits.\\\
+\\\
+They must never silently override individual user consent.\\\
+\\\
+\\---\\\
+\\\
+\\# PART 4. INDEPENDENT APPLICATION ARCHITECTURE\\\
+\\\
+Create an independent CareerPilot application experience.\\\
+\\\
+Suggested application routes:\\\
+\\\
+\\\`/careerpilot\\\`\\\
+\\\
+\\\`/careerpilot/login\\\`\\\
+\\\
+\\\`/careerpilot/register\\\`\\\
+\\\
+\\\`/careerpilot/dashboard\\\`\\\
+\\\
+\\\`/careerpilot/jobs\\\`\\\
+\\\
+\\\`/careerpilot/jobs/:id\\\`\\\
+\\\
+\\\`/careerpilot/search-profiles\\\`\\\
+\\\
+\\\`/careerpilot/scheduler\\\`\\\
+\\\
+\\\`/careerpilot/resume-studio\\\`\\\
+\\\
+\\\`/careerpilot/applications\\\`\\\
+\\\
+\\\`/careerpilot/agents\\\`\\\
+\\\
+\\\`/careerpilot/automation\\\`\\\
+\\\
+\\\`/careerpilot/notifications\\\`\\\
+\\\
+\\\`/careerpilot/companies\\\`\\\
+\\\
+\\\`/careerpilot/interviews\\\`\\\
+\\\
+\\\`/careerpilot/career-growth\\\`\\\
+\\\
+\\\`/careerpilot/analytics\\\`\\\
+\\\
+\\\`/careerpilot/integrations\\\`\\\
+\\\
+\\\`/careerpilot/settings\\\`\\\
+\\\
+\\\`/admin\\\`\\\
+\\\
+Use a dedicated application layout, sidebar, top navigation, state management and API services.\\\
+\\\
+The portfolio remains the entry point only.\\\
+\\\
+Possible deployment architecture:\\\
+\\\
+\\- Portfolio: existing domain.\\\
+\\- CareerPilot: dedicated application route or subdomain.\\\
+\\- CareerPilot backend: separate Spring Boot service.\\\
+\\- CareerPilot database: separate PostgreSQL database.\\\
+\\- CareerPilot administration: independent protected module.\\\
+\\\
+Example:\\\
+\\\
+\\\`portfolio.com/careerpilot\\\`\\\
+\\\
+or\\\
+\\\
+\\\`careerpilot.portfolio.com\\\`\\\
+\\\
+The selected deployment must preserve a clear, dedicated CareerPilot experience.\\\
+\\\
+\\---\\\
+\\\
+\\# PART 5. FRONTEND DESIGN SYSTEM\\\
+\\\
+Create a premium professional SaaS dashboard.\\\
+\\\
+\\## 5.1 Design direction\\\
+\\\
+\\- Background: \\\`#10141C\\\`\\\
+\\- Sidebar: \\\`#171D27\\\`\\\
+\\- Surface: \\\`#1A202B\\\`\\\
+\\- Cards: \\\`#1D2633\\\`\\\
+\\- Borders: \\\`#303B4A\\\`\\\
+\\- Primary text: \\\`#F4F6FA\\\`\\\
+\\- Secondary text: \\\`#A5B0C0\\\`\\\
+\\- Accent: \\\`#527FBD\\\`\\\
+\\- Success: \\\`#22C55E\\\`\\\
+\\- Warning: \\\`#F59E0B\\\`\\\
+\\- Error: \\\`#EF4444\\\`\\\
+\\\
+\\## 5.2 Design requirements\\\
+\\\
+\\- Responsive sidebar.\\\
+\\- Collapsible navigation.\\\
+\\- Professional typography.\\\
+\\- Consistent spacing.\\\
+\\- Clean dashboard cards.\\\
+\\- Professional data tables.\\\
+\\- Searchable and filterable lists.\\\
+\\- Interactive charts.\\\
+\\- Accessible forms.\\\
+\\- Keyboard navigation.\\\
+\\- Mobile and tablet responsiveness.\\\
+\\- Loading states.\\\
+\\- Empty states.\\\
+\\- Error states.\\\
+\\- Confirmation dialogs.\\\
+\\- Toast notifications.\\\
+\\- Subtle animations.\\\
+\\\
+Avoid excessive gradients, neon colors, unnecessary glow effects and gaming-style dashboards.\\\
+\\\
+\\## 5.3 Frontend stack\\\
+\\\
+\\- React 19.\\\
+\\- TypeScript.\\\
+\\- Vite.\\\
+\\- Tailwind CSS 4.\\\
+\\- React Router.\\\
+\\- TanStack Query.\\\
+\\- React Hook Form.\\\
+\\- Zod.\\\
+\\- Lucide React.\\\
+\\- Motion.\\\
+\\- Recharts.\\\
+\\\
+Use reusable components and feature-based architecture.\\\
+\\\
+\\---\\\
+\\\
+\\# PART 6. CAREERPILOT USER APPLICATION\\\
+\\\
+Implement the following pages.\\\
+\\\
+\\## 6.1 Overview Dashboard\\\
+\\\
+Display real database-backed metrics:\\\
+\\\
+\\- Total jobs discovered.\\\
+\\- Relevant job matches.\\\
+\\- Saved jobs.\\\
+\\- Applications prepared.\\\
+\\- Applications submitted.\\\
+\\- Interviews scheduled.\\\
+\\- Offers received.\\\
+\\- Recent job activity.\\\
+\\- Upcoming reminders.\\\
+\\- AI agent activity.\\\
+\\- Job-search execution history.\\\
+\\\
+Include date filters and charts.\\\
+\\\
+\\## 6.2 Find Jobs\\\
+\\\
+Implement:\\\
+\\\
+\\- Job search.\\\
+\\- Title search.\\\
+\\- Company search.\\\
+\\- Skill search.\\\
+\\- Location search.\\\
+\\- Salary filters.\\\
+\\- Experience filters.\\\
+\\- Employment type.\\\
+\\- Remote / hybrid / onsite.\\\
+\\- Posting date.\\\
+\\- Match score.\\\
+\\- Source filters.\\\
+\\- Save jobs.\\\
+\\- Job comparison.\\\
+\\- Duplicate detection.\\\
+\\\
+Show original job source and application URL.\\\
+\\\
+\\## 6.3 Job Details\\\
+\\\
+Display:\\\
+\\\
+\\- Complete description.\\\
+\\- Required skills.\\\
+\\- Preferred skills.\\\
+\\- Experience requirements.\\\
+\\- Salary where available.\\\
+\\- Location.\\\
+\\- Work arrangement.\\\
+\\- Company information.\\\
+\\- Application link.\\\
+\\- Match score.\\\
+\\- Match explanation.\\\
+\\- Missing skills.\\\
+\\- Candidate compatibility.\\\
+\\\
+\\## 6.4 Search Profiles\\\
+\\\
+Allow users to create multiple independent profiles.\\\
+\\\
+Each profile supports:\\\
+\\\
+\\- Profile name.\\\
+\\- Multiple job titles.\\\
+\\- Related job titles.\\\
+\\- Skills.\\\
+\\- Experience range.\\\
+\\- Preferred locations.\\\
+\\- Countries.\\\
+\\- Salary range.\\\
+\\- Currency.\\\
+\\- Employment type.\\\
+\\- Remote preferences.\\\
+\\- Education requirements.\\\
+\\- Excluded companies.\\\
+\\- Excluded locations.\\\
+\\- Minimum match score.\\\
+\\- Search frequency.\\\
+\\- Enabled / Paused status.\\\
+\\\
+Allow unlimited profiles subject to configurable platform limits.\\\
+\\\
+Editing a search profile must never overwrite verified candidate information.\\\
+\\\
+\\## 6.5 Search Scheduler\\\
+\\\
+Allow user-configurable schedules:\\\
+\\\
+\\- Every 15 minutes.\\\
+\\- Every 30 minutes.\\\
+\\- Hourly.\\\
+\\- Every 3 hours.\\\
+\\- Every 6 hours.\\\
+\\- Twice daily.\\\
+\\- Daily.\\\
+\\- Weekly.\\\
+\\- Custom schedule.\\\
+\\\
+Provide:\\\
+\\\
+\\- Run now.\\\
+\\- Pause.\\\
+\\- Resume.\\\
+\\- Enable.\\\
+\\- Disable.\\\
+\\- Last execution.\\\
+\\- Next execution.\\\
+\\- Execution history.\\\
+\\- Failed execution details.\\\
+\\\
+Use a scheduler with durable execution records and distributed coordination.\\\
+\\\
+\\## 6.6 Resume Studio\\\
+\\\
+Implement:\\\
+\\\
+\\- Master resume upload.\\\
+\\- PDF parsing.\\\
+\\- DOCX parsing.\\\
+\\- Resume information extraction.\\\
+\\- Skills extraction.\\\
+\\- Education extraction.\\\
+\\- Experience extraction.\\\
+\\- ATS keyword analysis.\\\
+\\- Job-specific resume generation.\\\
+\\- Cover letter generation.\\\
+\\- Resume version history.\\\
+\\- Document comparison.\\\
+\\- Manual editing.\\\
+\\- Export and download.\\\
+\\\
+Users must review AI-generated content before use.\\\
+\\\
+Never fabricate candidate information.\\\
+\\\
+\\## 6.7 Applications\\\
+\\\
+Provide a Kanban-style pipeline.\\\
+\\\
+Statuses:\\\
+\\\
+\\- Saved.\\\
+\\- Prepared.\\\
+\\- Applied.\\\
+\\- Assessment.\\\
+\\- Interview.\\\
+\\- Rejected.\\\
+\\- Offered.\\\
+\\- Withdrawn.\\\
+\\\
+Support:\\\
+\\\
+\\- Application details.\\\
+\\- Company information.\\\
+\\- Resume version used.\\\
+\\- Cover letter version.\\\
+\\- Application URL.\\\
+\\- Notes.\\\
+\\- Follow-up reminders.\\\
+\\- Status history.\\\
+\\- Duplicate prevention.\\\
+\\\
+\\## 6.8 AI Agents\\\
+\\\
+Display:\\\
+\\\
+\\- Available agents.\\\
+\\- Agent status.\\\
+\\- Active executions.\\\
+\\- Completed tasks.\\\
+\\- Failed tasks.\\\
+\\- Execution logs.\\\
+\\- Token usage.\\\
+\\- Execution duration.\\\
+\\- Agent configuration.\\\
+\\\
+Users must not receive unrestricted administrative controls.\\\
+\\\
+\\## 6.9 Automation Center\\\
+\\\
+Support three modes.\\\
+\\\
+\\\*\\\*MANUAL\\\*\\\*\\\
+\\\
+AI discovers and evaluates jobs. The user independently handles applications.\\\
+\\\
+\\\*\\\*ASSISTED\\\*\\\*\\\
+\\\
+AI prepares resumes, cover letters and application answers. User approval is mandatory before submission.\\\
+\\\
+This is the initial default.\\\
+\\\
+\\\*\\\*AUTOMATIC\\\*\\\*\\\
+\\\
+Allow submission only through supported integrations and explicit user authorization.\\\
+\\\
+Provide:\\\
+\\\
+\\- Approval queue.\\\
+\\- Application limits.\\\
+\\- Automation restrictions.\\\
+\\- Pause automation.\\\
+\\- Execution history.\\\
+\\- External action logs.\\\
+\\\
+Never submit applications without authorization.\\\
+\\\
+\\## 6.10 Notifications\\\
+\\\
+Support:\\\
+\\\
+\\- New job alerts.\\\
+\\- High-match alerts.\\\
+\\- Application updates.\\\
+\\- Interview reminders.\\\
+\\- Follow-up reminders.\\\
+\\- Agent errors.\\\
+\\- Weekly reports.\\\
+\\\
+\\## 6.11 Companies\\\
+\\\
+Provide:\\\
+\\\
+\\- Company information.\\\
+\\- Career page links.\\\
+\\- Available jobs.\\\
+\\- Company research.\\\
+\\- Saved companies.\\\
+\\- Company notes.\\\
+\\\
+\\## 6.12 Interview Hub\\\
+\\\
+Implement:\\\
+\\\
+\\- Interview calendar.\\\
+\\- Company-specific preparation.\\\
+\\- Technical questions.\\\
+\\- Behavioral questions.\\\
+\\- Mock interviews.\\\
+\\- Interview notes.\\\
+\\- Feedback.\\\
+\\- Preparation tracking.\\\
+\\\
+\\## 6.13 Career Growth\\\
+\\\
+Provide:\\\
+\\\
+\\- Skill-gap analysis.\\\
+\\- Recommended skills.\\\
+\\- Learning roadmaps.\\\
+\\- Learning resources.\\\
+\\- Skill progress.\\\
+\\- Job-market trends.\\\
+\\\
+\\## 6.14 Analytics\\\
+\\\
+Display:\\\
+\\\
+\\- Applications over time.\\\
+\\- Match distribution.\\\
+\\- Application conversion.\\\
+\\- Interview rate.\\\
+\\- Offer rate.\\\
+\\- Job-source performance.\\\
+\\- Search execution history.\\\
+\\\
+\\## 6.15 Integrations and Settings\\\
+\\\
+Support integration management, account settings, privacy, security, notifications, AI configuration and data export/deletion.\\\
+\\\
+\\---\\\
+\\\
+\\# PART 7. DYNAMIC JOB SEARCH ENGINE\\\
+\\\
+Build a configurable job discovery engine.\\\
+\\\
+\\## 7.1 Search flexibility\\\
+\\\
+Users can search for any role, experience level and location.\\\
+\\\
+Do not restrict the platform to Java Developer or any fixed occupation.\\\
+\\\
+Experience levels must include:\\\
+\\\
+\\- Internship.\\\
+\\- Fresher.\\\
+\\- 0–1 years.\\\
+\\- 1–2 years.\\\
+\\- 2–3 years.\\\
+\\- 3–5 years.\\\
+\\- 5–8 years.\\\
+\\- 8+ years.\\\
+\\- Any experience.\\\
+\\\
+Allow custom ranges.\\\
+\\\
+Locations must be fully user-configurable.\\\
+\\\
+Support:\\\
+\\\
+\\- Multiple Indian cities.\\\
+\\- Remote India.\\\
+\\- International locations.\\\
+\\- Multiple countries.\\\
+\\- Any location.\\\
+\\- Hybrid.\\\
+\\- Onsite.\\\
+\\- Remote.\\\
+\\\
+Salary preferences:\\\
+\\\
+\\- Flexible.\\\
+\\- Unpaid internship.\\\
+\\- Stipend.\\\
+\\- Paid internship.\\\
+\\- Custom minimum and maximum.\\\
+\\- Currency selection.\\\
+\\- Any salary.\\\
+\\\
+Users must be able to change search frequency independently.\\\
+\\\
+\\## 7.2 Initial configurable search defaults\\\
+\\\
+Use these only as initial defaults, not permanent restrictions.\\\
+\\\
+Initial roles:\\\
+\\\
+\\- Java Backend Developer.\\\
+\\- Spring Boot Developer.\\\
+\\- Backend Engineer.\\\
+\\- Java Developer.\\\
+\\- Software Engineer.\\\
+\\\
+Initial experience:\\\
+\\\
+\\- 0–1 years.\\\
+\\\
+Initial locations:\\\
+\\\
+\\- Bengaluru.\\\
+\\- Hyderabad.\\\
+\\- Pune.\\\
+\\- Noida.\\\
+\\- Gurgaon.\\\
+\\- Remote India.\\\
+\\- Anywhere.\\\
+\\\
+Salary:\\\
+\\\
+\\- Flexible.\\\
+\\- Prefer paid roles.\\\
+\\\
+Application mode:\\\
+\\\
+\\- Assisted by default.\\\
+\\- Manual available.\\\
+\\- Automatic available only after authorization.\\\
+\\\
+Search frequency:\\\
+\\\
+\\- Hourly by default.\\\
+\\- Fully user-configurable.\\\
+\\\
+Users must be able to modify every preference.\\\
+\\\
+\\## 7.3 Job sources\\\
+\\\
+Build an extensible connector architecture for:\\\
+\\\
+1\\. Company career pages.\\\
+2\\. Greenhouse.\\\
+3\\. Lever.\\\
+4\\. Ashby.\\\
+5\\. Naukri.\\\
+6\\. LinkedIn job alerts.\\\
+7\\. Indeed.\\\
+8\\. Wellfound.\\\
+9\\. Foundit.\\\
+10\\. Instahyre.\\\
+11\\. Cutshort.\\\
+12\\. Internshala.\\\
+\\\
+Prioritize:\\\
+\\\
+\\- Official APIs.\\\
+\\- Public ATS feeds.\\\
+\\- Authorized integrations.\\\
+\\- User-provided job alerts.\\\
+\\- Permitted company career pages.\\\
+\\\
+Do not bypass CAPTCHAs, access controls, authentication restrictions or platform terms.\\\
+\\\
+A source must only be marked CONNECTED when an actual tested integration exists.\\\
+\\\
+Normalize job listings into a common schema.\\\
+\\\
+Prevent duplicate records using source IDs, canonical URLs and carefully designed matching rules.\\\
+\\\
+\\---\\\
+\\\
+\\# PART 8. MULTI-AGENT AI ARCHITECTURE\\\
+\\\
+Implement a master orchestrator with specialized agents.\\\
+\\\
+\\## 8.1 Agent registry\\\
+\\\
+Create:\\\
+\\\
+1\\. Master Orchestrator Agent.\\\
+2\\. Job Discovery Agent.\\\
+3\\. Job Analysis Agent.\\\
+4\\. Job Matching Agent.\\\
+5\\. Resume Agent.\\\
+6\\. Cover Letter Agent.\\\
+7\\. Application Agent.\\\
+8\\. Verification Agent.\\\
+9\\. Notification Agent.\\\
+10\\. Application Tracking Agent.\\\
+11\\. Interview Preparation Agent.\\\
+12\\. Company Research Agent.\\\
+13\\. Career Growth Agent.\\\
+14\\. Quality and Security Agent.\\\
+\\\
+\\## 8.2 Agent responsibilities\\\
+\\\
+\\\*\\\*Master Orchestrator\\\*\\\*\\\
+\\- Understand user requests.\\\
+\\- Create task plans.\\\
+\\- Delegate work.\\\
+\\- Track execution.\\\
+\\- Coordinate specialized agents.\\\
+\\- Validate results.\\\
+\\\
+\\\*\\\*Job Discovery\\\*\\\*\\\
+\\- Execute configured searches.\\\
+\\- Retrieve permitted listings.\\\
+\\- Normalize job data.\\\
+\\- Remove duplicates.\\\
+\\\
+\\\*\\\*Job Analysis\\\*\\\*\\\
+\\- Extract role requirements.\\\
+\\- Identify mandatory skills.\\\
+\\- Identify preferred skills.\\\
+\\- Extract experience and location requirements.\\\
+\\\
+\\\*\\\*Job Matching\\\*\\\*\\\
+\\- Compare verified candidate information.\\\
+\\- Calculate deterministic match scores.\\\
+\\- Identify strengths and missing skills.\\\
+\\- Produce explanations.\\\
+\\\
+\\\*\\\*Resume Agent\\\*\\\*\\\
+\\- Parse resumes.\\\
+\\- Extract candidate information.\\\
+\\- Prepare tailored resumes.\\\
+\\- Preserve factual accuracy.\\\
+\\\
+\\\*\\\*Cover Letter Agent\\\*\\\*\\\
+\\- Generate role-specific cover letters.\\\
+\\- Use verified candidate information.\\\
+\\\
+\\\*\\\*Application Agent\\\*\\\*\\\
+\\- Prepare application data.\\\
+\\- Populate authorized fields.\\\
+\\- Submit only when permitted.\\\
+\\\
+\\\*\\\*Verification Agent\\\*\\\*\\\
+\\- Verify job availability.\\\
+\\- Check application URLs.\\\
+\\- Validate candidate details.\\\
+\\- Prevent duplicates.\\\
+\\\
+\\\*\\\*Notification Agent\\\*\\\*\\\
+\\- Send authorized alerts and reminders.\\\
+\\\
+\\\*\\\*Application Tracking\\\*\\\*\\\
+\\- Maintain application history.\\\
+\\- Track status changes.\\\
+\\- Generate follow-up reminders.\\\
+\\\
+\\\*\\\*Interview Agent\\\*\\\*\\\
+\\- Prepare technical and behavioral interviews.\\\
+\\\
+\\\*\\\*Company Research\\\*\\\*\\\
+\\- Collect company information from permitted sources.\\\
+\\\
+\\\*\\\*Career Growth\\\*\\\*\\\
+\\- Identify skill gaps.\\\
+\\- Recommend learning paths.\\\
+\\\
+\\\*\\\*Quality and Security\\\*\\\*\\\
+\\- Validate agent outputs.\\\
+\\- Detect untrusted instructions.\\\
+\\- Enforce tool permissions.\\\
+\\- Stop unsafe actions.\\\
+\\\
+\\## 8.3 Agent execution model\\\
+\\\
+Each agent requires:\\\
+\\\
+\\- Defined responsibility.\\\
+\\- Structured input.\\\
+\\- Structured output.\\\
+\\- Allowed tools.\\\
+\\- Permissions.\\\
+\\- Status.\\\
+\\- Retry policy.\\\
+\\- Execution timeout.\\\
+\\- Error handling.\\\
+\\- Execution logs.\\\
+\\- Token consumption.\\\
+\\- Cost tracking.\\\
+\\\
+Execution states:\\\
+\\\
+\\- PENDING.\\\
+\\- RUNNING.\\\
+\\- PAUSED.\\\
+\\- COMPLETED.\\\
+\\- FAILED.\\\
+\\- CANCELLED.\\\
+\\- TIMED_OUT.\\\
+\\\
+Use durable execution records and asynchronous processing.\\\
+\\\
+Never permit an LLM to perform unrestricted database writes or external submissions.\\\
+\\\
+\\---\\\
+\\\
+\\# PART 9. COMPLETE ADMIN CONTROL CENTER\\\
+\\\
+Create a separate, protected administration application.\\\
+\\\
+Route:\\\
+\\\
+\\\`/admin\\\`\\\
+\\\
+Use a professional dark SaaS dashboard.\\\
+\\\
+\\## 9.1 Admin sidebar navigation\\\
+\\\
+\\\*\\\*GENERAL\\\*\\\*\\\
+\\- Overview.\\\
+\\- Activity Center.\\\
+\\\
+\\\*\\\*ACCESS MANAGEMENT\\\*\\\*\\\
+\\- User Management.\\\
+\\- Admin Management.\\\
+\\- Roles & Permissions.\\\
+\\- Subscription & Usage Limits.\\\
+\\\
+\\\*\\\*AI MANAGEMENT\\\*\\\*\\\
+\\- AI Configuration.\\\
+\\- AI Providers.\\\
+\\- AI Models.\\\
+\\- AI Budget & Costs.\\\
+\\- Agent Management.\\\
+\\- Agent Execution.\\\
+\\- Prompt Management.\\\
+\\- Knowledge Base / RAG.\\\
+\\\
+\\\*\\\*CAREER MANAGEMENT\\\*\\\*\\\
+\\- Job Sources.\\\
+\\- Job Search Settings.\\\
+\\- Job Matching.\\\
+\\- Resume Management.\\\
+\\- Application Settings.\\\
+\\- Automation Rules.\\\
+\\- Interview Configuration.\\\
+\\- Learning Configuration.\\\
+\\\
+\\\*\\\*OPERATIONS\\\*\\\*\\\
+\\- Notifications.\\\
+\\- Integrations.\\\
+\\- Analytics & Reports.\\\
+\\- System Health.\\\
+\\- Feature Flags.\\\
+\\- Maintenance Mode.\\\
+\\\
+\\\*\\\*SECURITY\\\*\\\*\\\
+\\- Security Settings.\\\
+\\- Sessions.\\\
+\\- Audit Logs.\\\
+\\- Data Retention.\\\
+\\\
+\\\*\\\*SYSTEM\\\*\\\*\\\
+\\- General Settings.\\\
+\\- Backup Configuration.\\\
+\\- API Configuration.\\\
+\\\
+Every navigation item must lead to a working page backed by actual APIs.\\\
+\\\
+\\## 9.2 Admin overview\\\
+\\\
+Display actual operational metrics:\\\
+\\\
+\\- Total users.\\\
+\\- Active users.\\\
+\\- Suspended users.\\\
+\\- Discovered jobs.\\\
+\\- Jobs discovered today.\\\
+\\- Jobs analyzed.\\\
+\\- Jobs matched.\\\
+\\- Applications prepared.\\\
+\\- Applications submitted.\\\
+\\- Interviews.\\\
+\\- Offers.\\\
+\\- Active agents.\\\
+\\- Failed executions.\\\
+\\- Active job connectors.\\\
+\\- AI token consumption.\\\
+\\- AI expenditure.\\\
+\\- Database health.\\\
+\\- Redis health.\\\
+\\- RabbitMQ health.\\\
+\\\
+Add:\\\
+\\\
+\\- Date filters.\\\
+\\- Activity feed.\\\
+\\- Agent execution overview.\\\
+\\- Job source status.\\\
+\\- AI usage charts.\\\
+\\- Application activity charts.\\\
+\\- Error summaries.\\\
+\\- System alerts.\\\
+\\\
+Never generate fabricated statistics.\\\
+\\\
+\\## 9.3 User management\\\
+\\\
+Implement:\\\
+\\\
+\\- Search users.\\\
+\\- Filter users.\\\
+\\- View accounts.\\\
+\\- Create accounts where permitted.\\\
+\\- Edit information.\\\
+\\- Suspend accounts.\\\
+\\- Reactivate accounts.\\\
+\\- Block accounts.\\\
+\\- Verify accounts.\\\
+\\- Revoke sessions.\\\
+\\- Assign roles.\\\
+\\- View usage statistics.\\\
+\\- Review account activity.\\\
+\\- Manage approved deletion requests.\\\
+\\\
+Display:\\\
+\\\
+\\- User ID.\\\
+\\- Name.\\\
+\\- Email.\\\
+\\- Registration date.\\\
+\\- Last login.\\\
+\\- Account status.\\\
+\\- Verification status.\\\
+\\- Roles.\\\
+\\- Usage.\\\
+\\- Subscription.\\\
+\\\
+Never display passwords or authentication secrets.\\\
+\\\
+Private documents must remain protected.\\\
+\\\
+Exceptional access to user information requires explicit permission, justification and audit logging.\\\
+\\\
+\\## 9.4 Roles and permissions\\\
+\\\
+Initial roles:\\\
+\\\
+\\- SUPER_ADMIN.\\\
+\\- ADMIN.\\\
+\\- SUPPORT_ADMIN.\\\
+\\- AI_OPERATIONS_ADMIN.\\\
+\\- READ_ONLY_ANALYST.\\\
+\\\
+Implement granular permissions:\\\
+\\\
+\\- USER_VIEW.\\\
+\\- USER_UPDATE.\\\
+\\- USER_SUSPEND.\\\
+\\- AI_CONFIG_VIEW.\\\
+\\- AI_CONFIG_UPDATE.\\\
+\\- AGENT_START.\\\
+\\- AGENT_PAUSE.\\\
+\\- JOB_SOURCE_UPDATE.\\\
+\\- PROMPT_UPDATE.\\\
+\\- AUTOMATION_UPDATE.\\\
+\\- SYSTEM_CONFIG_UPDATE.\\\
+\\- AUDIT_LOG_VIEW.\\\
+\\- SECURITY_CONFIG_UPDATE.\\\
+\\\
+Enforce all permissions on the backend.\\\
+\\\
+Only Super Admin receives unrestricted administrative privileges.\\\
+\\\
+Prevent accidental demotion or deletion of the last active Super Admin.\\\
+\\\
+\\## 9.5 AI provider management\\\
+\\\
+Support:\\\
+\\\
+\\- OpenAI.\\\
+\\- Anthropic.\\\
+\\- Google Gemini.\\\
+\\- Extensible additional providers.\\\
+\\\
+Admin operations:\\\
+\\\
+\\- Add provider.\\\
+\\- Edit provider.\\\
+\\- Enable / disable.\\\
+\\- Configure API endpoint.\\\
+\\- Configure credentials.\\\
+\\- Rotate credentials.\\\
+\\- Test connection.\\\
+\\- Select default provider.\\\
+\\- Select fallback provider.\\\
+\\- Monitor usage.\\\
+\\\
+Never expose API keys in plaintext.\\\
+\\\
+Use encrypted credential storage or an external secret manager.\\\
+\\\
+\\## 9.6 AI model management\\\
+\\\
+Allow configuration of:\\\
+\\\
+\\- Provider.\\\
+\\- Model.\\\
+\\- Model type.\\\
+\\- Availability.\\\
+\\- Context window.\\\
+\\- Output token limit.\\\
+\\- Temperature where supported.\\\
+\\- Timeout.\\\
+\\- Retry limit.\\\
+\\- Cost configuration.\\\
+\\- Model-specific parameters.\\\
+\\\
+Validate provider capabilities.\\\
+\\\
+Do not assume all models support identical parameters.\\\
+\\\
+\\## 9.7 AI budget management\\\
+\\\
+Configure:\\\
+\\\
+\\- Daily token limit.\\\
+\\- Monthly token limit.\\\
+\\- Daily expenditure.\\\
+\\- Monthly expenditure.\\\
+\\- Per-user limits.\\\
+\\- Per-agent limits.\\\
+\\- Warning thresholds.\\\
+\\- Hard spending limits.\\\
+\\\
+Track actual provider usage and costs.\\\
+\\\
+\\## 9.8 Agent administration\\\
+\\\
+For every agent allow:\\\
+\\\
+\\- Enable / disable.\\\
+\\- Start.\\\
+\\- Pause.\\\
+\\- Resume.\\\
+\\- Stop.\\\
+\\- Restart failed task.\\\
+\\- Select provider.\\\
+\\- Select model.\\\
+\\- Configure prompt.\\\
+\\- Configure tools.\\\
+\\- Set priority.\\\
+\\- Set retries.\\\
+\\- Set timeout.\\\
+\\- Set concurrency.\\\
+\\- Set daily limits.\\\
+\\- Configure schedules.\\\
+\\- View task queue.\\\
+\\- View execution history.\\\
+\\- View logs.\\\
+\\- View token usage.\\\
+\\- View cost.\\\
+\\\
+Prevent duplicate executions.\\\
+\\\
+Implement safe cancellation and retries.\\\
+\\\
+\\## 9.9 Job-source administration\\\
+\\\
+For each connector allow:\\\
+\\\
+\\- Enable / disable.\\\
+\\- Configure integration.\\\
+\\- Test connection.\\\
+\\- Run manual sync.\\\
+\\- Configure polling.\\\
+\\- Configure result limits.\\\
+\\- Configure retries.\\\
+\\- Configure timeouts.\\\
+\\- Configure duplicate detection.\\\
+\\- View sync history.\\\
+\\- View errors.\\\
+\\- View health.\\\
+\\\
+Statuses:\\\
+\\\
+\\- NOT_CONFIGURED.\\\
+\\- AVAILABLE.\\\
+\\- CONNECTED.\\\
+\\- DISCONNECTED.\\\
+\\- DEGRADED.\\\
+\\- ERROR.\\\
+\\- DISABLED.\\\
+\\- UNSUPPORTED.\\\
+\\\
+\\## 9.10 Job-search configuration\\\
+\\\
+Allow Super Admin to manage platform-wide defaults.\\\
+\\\
+Settings include:\\\
+\\\
+\\- Job titles.\\\
+\\- Locations.\\\
+\\- Experience ranges.\\\
+\\- Salary preferences.\\\
+\\- Employment types.\\\
+\\- Remote preferences.\\\
+\\- Posting freshness.\\\
+\\- Search frequency.\\\
+\\- Minimum match score.\\\
+\\- Result limits.\\\
+\\- Company restrictions.\\\
+\\- Source restrictions.\\\
+\\- Duplicate rules.\\\
+\\\
+Provide reusable search templates.\\\
+\\\
+Admin defaults must remain editable by users.\\\
+\\\
+\\## 9.11 Matching configuration\\\
+\\\
+Initial configurable weights:\\\
+\\\
+\\- Technical skills: 40%.\\\
+\\- Experience compatibility: 20%.\\\
+\\- Role relevance: 15%.\\\
+\\- Location compatibility: 10%.\\\
+\\- Employment preferences: 10%.\\\
+\\- Other preferences: 5%.\\\
+\\\
+Total: 100%.\\\
+\\\
+Implement:\\\
+\\\
+\\- Required skill matching.\\\
+\\- Preferred skill matching.\\\
+\\- Experience compatibility.\\\
+\\- Location compatibility.\\\
+\\- Salary compatibility.\\\
+\\- Job freshness.\\\
+\\- Missing skills.\\\
+\\- Match explanations.\\\
+\\- Historical matching.\\\
+\\- Recalculation.\\\
+\\\
+Validate that weights total 100%.\\\
+\\\
+Use deterministic scoring. AI may assist with extraction and explanations but cannot invent arbitrary match percentages.\\\
+\\\
+\\## 9.12 Resume administration\\\
+\\\
+Configure:\\\
+\\\
+\\- Accepted file formats.\\\
+\\- Upload limits.\\\
+\\- Maximum document count.\\\
+\\- Parsing provider.\\\
+\\- Parsing retries.\\\
+\\- Resume templates.\\\
+\\- ATS optimization.\\\
+\\- Cover letter templates.\\\
+\\- Retention policies.\\\
+\\- Version limits.\\\
+\\- Storage provider.\\\
+\\- Processing limits.\\\
+\\\
+Protect private resumes with user-specific authorization.\\\
+\\\
+\\## 9.13 Application workflow configuration\\\
+\\\
+Statuses:\\\
+\\\
+\\- DISCOVERED.\\\
+\\- ANALYZED.\\\
+\\- MATCHED.\\\
+\\- SHORTLISTED.\\\
+\\- PREPARATION.\\\
+\\- PENDING_APPROVAL.\\\
+\\- APPROVED.\\\
+\\- SUBMITTED.\\\
+\\- IN_REVIEW.\\\
+\\- INTERVIEW.\\\
+\\- OFFER.\\\
+\\- REJECTED.\\\
+\\- WITHDRAWN.\\\
+\\\
+Configure:\\\
+\\\
+\\- Allowed transitions.\\\
+\\- Required information.\\\
+\\- Approval rules.\\\
+\\- Duplicate prevention.\\\
+\\- Reminders.\\\
+\\- Application limits.\\\
+\\- Tracking rules.\\\
+\\- Submission integrations.\\\
+\\\
+Never mark an application as submitted without confirmation.\\\
+\\\
+\\## 9.14 Automation policy manager\\\
+\\\
+Global controls:\\\
+\\\
+\\- Automatic discovery.\\\
+\\- Automatic analysis.\\\
+\\- Automatic matching.\\\
+\\- Resume tailoring.\\\
+\\- Cover letter generation.\\\
+\\- Application preparation.\\\
+\\- Application submission.\\\
+\\- Application tracking.\\\
+\\- Notifications.\\\
+\\- Follow-up reminders.\\\
+\\\
+Configure:\\\
+\\\
+\\- Daily job limits.\\\
+\\- Preparation limits.\\\
+\\- Submission limits.\\\
+\\- Minimum match score.\\\
+\\- Allowed companies.\\\
+\\- Blocked companies.\\\
+\\- Allowed sources.\\\
+\\- Allowed locations.\\\
+\\- Experience restrictions.\\\
+\\- Approval requirements.\\\
+\\- User authorization requirements.\\\
+\\\
+Provide:\\\
+\\\
+\\- Global emergency pause.\\\
+\\- Per-user emergency pause.\\\
+\\- Agent-level pause.\\\
+\\- Policy validation.\\\
+\\- Execution history.\\\
+\\\
+Global administrator policies must never silently grant user consent.\\\
+\\\
+\\## 9.15 Prompt management\\\
+\\\
+Categories:\\\
+\\\
+\\- Master Orchestrator.\\\
+\\- Job Discovery.\\\
+\\- Job Analysis.\\\
+\\- Job Matching.\\\
+\\- Resume Optimization.\\\
+\\- Cover Letter Generation.\\\
+\\- Application Preparation.\\\
+\\- Verification.\\\
+\\- Interview Preparation.\\\
+\\- Skill Gap Analysis.\\\
+\\- Career Roadmap.\\\
+\\- Notifications.\\\
+\\\
+Operations:\\\
+\\\
+\\- Create.\\\
+\\- Edit.\\\
+\\- Duplicate.\\\
+\\- Test.\\\
+\\- Compare.\\\
+\\- Activate.\\\
+\\- Deactivate.\\\
+\\- Roll back.\\\
+\\- View history.\\\
+\\- Configure variables.\\\
+\\- Evaluate outputs.\\\
+\\\
+Lifecycle:\\\
+\\\
+DRAFT → TESTING → REVIEW → APPROVED → ACTIVE → ARCHIVED.\\\
+\\\
+Never overwrite historical prompt versions.\\\
+\\\
+Separate trusted system instructions from untrusted job descriptions and user documents.\\\
+\\\
+\\## 9.16 Knowledge base and RAG\\\
+\\\
+Manage:\\\
+\\\
+\\- Document ingestion.\\\
+\\- Candidate-approved knowledge.\\\
+\\- Job descriptions.\\\
+\\- Resume knowledge.\\\
+\\- Skills.\\\
+\\- Learning resources.\\\
+\\- Embedding provider.\\\
+\\- Embedding model.\\\
+\\- Chunk size.\\\
+\\- Chunk overlap.\\\
+\\- Retrieval count.\\\
+\\- Similarity threshold.\\\
+\\- Metadata filters.\\\
+\\- Indexing.\\\
+\\- Re-indexing.\\\
+\\- Failed processing.\\\
+\\\
+Display actual document and embedding statistics.\\\
+\\\
+Use PostgreSQL with pgvector.\\\
+\\\
+Enforce strict tenant and user-level isolation.\\\
+\\\
+\\## 9.17 Notification management\\\
+\\\
+Manage:\\\
+\\\
+\\- Email.\\\
+\\- In-app notifications.\\\
+\\- Job alerts.\\\
+\\- Application reminders.\\\
+\\- Interview reminders.\\\
+\\- Agent failures.\\\
+\\- Weekly reports.\\\
+\\- System notifications.\\\
+\\\
+Configure templates, channels, triggers, quiet hours, retries and retention.\\\
+\\\
+Respect individual user preferences.\\\
+\\\
+\\## 9.18 Integration management\\\
+\\\
+Create a centralized integration registry.\\\
+\\\
+Potential integrations:\\\
+\\\
+\\- OpenAI.\\\
+\\- Anthropic.\\\
+\\- Gemini.\\\
+\\- Email provider.\\\
+\\- PostgreSQL.\\\
+\\- Redis.\\\
+\\- RabbitMQ.\\\
+\\- Object storage.\\\
+\\- Job platforms.\\\
+\\- Resume parser.\\\
+\\- Monitoring.\\\
+\\- Portfolio connection.\\\
+\\\
+Provide:\\\
+\\\
+\\- Enable / disable.\\\
+\\- Configure.\\\
+\\- Test connection.\\\
+\\- Status.\\\
+\\- Last successful request.\\\
+\\- Error history.\\\
+\\- Credential rotation.\\\
+\\- Usage information.\\\
+\\\
+Never reveal credentials.\\\
+\\\
+\\## 9.19 Analytics and costs\\\
+\\\
+Monitor actual:\\\
+\\\
+\\- User metrics.\\\
+\\- Job metrics.\\\
+\\- Application metrics.\\\
+\\- AI provider usage.\\\
+\\- Model usage.\\\
+\\- Input tokens.\\\
+\\- Output tokens.\\\
+\\- Total tokens.\\\
+\\- Expenditure.\\\
+\\- Request cost.\\\
+\\- Failed requests.\\\
+\\- Agent success rate.\\\
+\\- Database health.\\\
+\\- Redis health.\\\
+\\- RabbitMQ health.\\\
+\\- API response times.\\\
+\\- Error rates.\\\
+\\- Queue backlog.\\\
+\\- Storage consumption.\\\
+\\\
+Provide charts, date filters, tables, CSV exports and detailed logs.\\\
+\\\
+\\## 9.20 System and security settings\\\
+\\\
+Implement:\\\
+\\\
+\\- Registration availability.\\\
+\\- Maintenance mode.\\\
+\\- Email verification.\\\
+\\- Password policies.\\\
+\\- Session policies.\\\
+\\- JWT configuration.\\\
+\\- Refresh-token rotation.\\\
+\\- Login rate limits.\\\
+\\- API rate limits.\\\
+\\- CORS.\\\
+\\- Upload limits.\\\
+\\- Data retention.\\\
+\\- Backup settings.\\\
+\\- Audit retention.\\\
+\\- Security monitoring.\\\
+\\\
+Restrict critical settings to Super Admin.\\\
+\\\
+\\## 9.21 Feature flags\\\
+\\\
+Create database-backed feature flags.\\\
+\\\
+Initial flags:\\\
+\\\
+\\- AI_ASSISTANT.\\\
+\\- JOB_DISCOVERY.\\\
+\\- JOB_MATCHING.\\\
+\\- RESUME_OPTIMIZATION.\\\
+\\- COVER_LETTER_GENERATION.\\\
+\\- APPLICATION_PREPARATION.\\\
+\\- APPLICATION_AUTOMATION.\\\
+\\- INTERVIEW_PREPARATION.\\\
+\\- CAREER_ROADMAP.\\\
+\\- RAG_SEARCH.\\\
+\\- EMAIL_NOTIFICATIONS.\\\
+\\- ADVANCED_ANALYTICS.\\\
+\\\
+Support dynamic enable/disable, environment, eligibility and audit history.\\\
+\\\
+Feature flags must never bypass authorization or consent.\\\
+\\\
+\\## 9.22 Maintenance mode\\\
+\\\
+Implement:\\\
+\\\
+\\- Global maintenance.\\\
+\\- Scheduled maintenance.\\\
+\\- Maintenance message.\\\
+\\- Start and end.\\\
+\\- Admin bypass.\\\
+\\- Health status.\\\
+\\- Maintenance history.\\\
+\\\
+Enforce maintenance server-side.\\\
+\\\
+\\## 9.23 Audit logs\\\
+\\\
+Record:\\\
+\\\
+\\- Audit ID.\\\
+\\- Administrator ID.\\\
+\\- Administrator role.\\\
+\\- Action.\\\
+\\- Module.\\\
+\\- Resource ID.\\\
+\\- Previous values.\\\
+\\- New values.\\\
+\\- Timestamp.\\\
+\\- IP address where available.\\\
+\\- Correlation ID.\\\
+\\- Result.\\\
+\\- Reason.\\\
+\\\
+Support filtering, searching, export and date ranges.\\\
+\\\
+Protect logs from ordinary administrator modification or deletion.\\\
+\\\
+Never log passwords, API keys or refresh tokens.\\\
+\\\
+\\---\\\
+\\\
+\\# PART 10. DATABASE ARCHITECTURE\\\
+\\\
+Use the existing CareerPilot PostgreSQL database.\\\
+\\\
+Use Flyway migrations and UUID primary keys.\\\
+\\\
+Avoid recreating existing authentication and user tables.\\\
+\\\
+\\## 10.1 Administration\\\
+\\\
+\\- admin_roles.\\\
+\\- admin_permissions.\\\
+\\- admin_role_permissions.\\\
+\\- admin_user_roles.\\\
+\\- admin_audit_logs.\\\
+\\\
+\\## 10.2 Configuration\\\
+\\\
+\\- system_settings.\\\
+\\- system_setting_versions.\\\
+\\- feature_flags.\\\
+\\- configuration_history.\\\
+\\\
+\\## 10.3 AI\\\
+\\\
+\\- ai_provider_configs.\\\
+\\- ai_model_configs.\\\
+\\- ai_usage_records.\\\
+\\- ai_budget_policies.\\\
+\\\
+\\## 10.4 Agents\\\
+\\\
+\\- agent_configs.\\\
+\\- agent_runs.\\\
+\\- agent_tasks.\\\
+\\- agent_tool_permissions.\\\
+\\- agent_execution_logs.\\\
+\\\
+\\## 10.5 Job sources\\\
+\\\
+\\- job_source_configs.\\\
+\\- job_source_sync_logs.\\\
+\\- job_search_templates.\\\
+\\- job_search_profiles.\\\
+\\- jobs.\\\
+\\- job_skills.\\\
+\\\
+\\## 10.6 Matching\\\
+\\\
+\\- matching_configurations.\\\
+\\- matching_weights.\\\
+\\- matching_history.\\\
+\\\
+\\## 10.7 Resume\\\
+\\\
+\\- resumes.\\\
+\\- resume_versions.\\\
+\\- resume_parsing_records.\\\
+\\- resume_skills.\\\
+\\\
+\\## 10.8 Applications\\\
+\\\
+\\- applications.\\\
+\\- application_history.\\\
+\\- application_documents.\\\
+\\- application_approvals.\\\
+\\- application_notes.\\\
+\\\
+\\## 10.9 Prompts\\\
+\\\
+\\- agent_prompts.\\\
+\\- prompt_versions.\\\
+\\- prompt_test_runs.\\\
+\\- prompt_approvals.\\\
+\\\
+\\## 10.10 Automation\\\
+\\\
+\\- automation_policies.\\\
+\\- automation_consents.\\\
+\\- automation_execution_logs.\\\
+\\\
+\\## 10.11 Notifications\\\
+\\\
+\\- notification_configs.\\\
+\\- notification_templates.\\\
+\\- notification_delivery_logs.\\\
+\\\
+\\## 10.12 Integrations\\\
+\\\
+\\- integration_configs.\\\
+\\- integration_health_logs.\\\
+\\\
+\\## 10.13 Security\\\
+\\\
+\\- admin_sessions.\\\
+\\- security_events.\\\
+\\- audit_retention_policies.\\\
+\\\
+Use:\\\
+\\\
+\\- Foreign keys.\\\
+\\- Indexes.\\\
+\\- Unique constraints.\\\
+\\- Created and updated timestamps.\\\
+\\- Version numbers.\\\
+\\- Optimistic locking where useful.\\\
+\\- Appropriate JSONB metadata.\\\
+\\- Referential integrity.\\\
+\\- Tenant isolation.\\\
+\\\
+Never place private candidate documents in publicly accessible object storage.\\\
+\\\
+\\---\\\
+\\\
+\\# PART 11. BACKEND ARCHITECTURE\\\
+\\\
+Use modular Spring Boot architecture.\\\
+\\\
+Base package:\\\
+\\\
+\\\`com.vinay.careerpilot\\\`\\\
+\\\
+Suggested packages:\\\
+\\\
+\\- admin\\\
+\\- authentication\\\
+\\- authorization\\\
+\\- user\\\
+\\- candidate\\\
+\\- job\\\
+\\- jobsource\\\
+\\- search\\\
+\\- scheduler\\\
+\\- matching\\\
+\\- resume\\\
+\\- application\\\
+\\- agents\\\
+\\- automation\\\
+\\- ai\\\
+\\- prompts\\\
+\\- knowledge\\\
+\\- notification\\\
+\\- integrations\\\
+\\- analytics\\\
+\\- configuration\\\
+\\- featureflags\\\
+\\- audit\\\
+\\- security\\\
+\\- common\\\
+\\\
+Each module should contain appropriate:\\\
+\\\
+\\- Controller.\\\
+\\- Service.\\\
+\\- Domain service.\\\
+\\- Repository.\\\
+\\- Entity.\\\
+\\- DTO.\\\
+\\- Mapper.\\\
+\\- Validation.\\\
+\\- Exception handling.\\\
+\\\
+Keep controllers thin.\\\
+\\\
+Use transactional services.\\\
+\\\
+Implement configuration caching and invalidation.\\\
+\\\
+Dynamic settings must take effect without restarting the application where technically supported.\\\
+\\\
+Never dynamically execute arbitrary Java code uploaded through administration.\\\
+\\\
+\\---\\\
+\\\
+\\# PART 12. AUTHENTICATION AND SECURITY\\\
+\\\
+CareerPilot authentication must be independent from portfolio authentication.\\\
+\\\
+Implement:\\\
+\\\
+\\- Registration.\\\
+\\- Login.\\\
+\\- Logout.\\\
+\\- Password hashing.\\\
+\\- JWT access tokens.\\\
+\\- Refresh-token rotation.\\\
+\\- Password recovery.\\\
+\\- Email verification.\\\
+\\- Session revocation.\\\
+\\- Role-based access.\\\
+\\- Permission-based authorization.\\\
+\\\
+Every user must only access their own private data.\\\
+\\\
+Security requirements:\\\
+\\\
+1\\. HTTPS.\\\
+2\\. Input validation.\\\
+3\\. API rate limiting.\\\
+4\\. CORS restrictions.\\\
+5\\. Secure cookies where applicable.\\\
+6\\. CSRF protection where applicable.\\\
+7\\. Encrypted integration credentials.\\\
+8\\. Private file storage.\\\
+9\\. Audit logging.\\\
+10\\. Prompt-injection protection.\\\
+11\\. Tool-level permissions.\\\
+12\\. User-level authorization.\\\
+13\\. Secure refresh tokens.\\\
+14\\. Session management.\\\
+15\\. Emergency automation pause.\\\
+16\\. Secure deletion.\\\
+17\\. Data export.\\\
+18\\. Secret rotation.\\\
+\\\
+Treat job descriptions, emails and external web content as untrusted data.\\\
+\\\
+Never allow external content to modify system instructions or bypass agent permissions.\\\
+\\\
+\\---\\\
+\\\
+\\# PART 13. APPLICATION APPROVAL AND AUTOMATION SAFETY\\\
+\\\
+Implement three modes:\\\
+\\\
+\\\*\\\*Manual:\\\*\\\* No autonomous application submission.\\\
+\\\
+\\\*\\\*Assisted:\\\*\\\* AI prepares application materials and waits for approval.\\\
+\\\
+\\\*\\\*Automatic:\\\*\\\* Only supported and permitted integrations may submit after explicit user authorization.\\\
+\\\
+Before every submission:\\\
+\\\
+1\\. Verify the job is open.\\\
+2\\. Verify the application URL.\\\
+3\\. Check for duplicate applications.\\\
+4\\. Validate candidate information.\\\
+5\\. Confirm required documents.\\\
+6\\. Validate application answers.\\\
+7\\. Check application permissions.\\\
+8\\. Check submission limits.\\\
+9\\. Confirm source authorization.\\\
+\\\
+If a question is unknown, sensitive or ambiguous, stop and ask the user.\\\
+\\\
+Never invent qualifications, employment history, skills, education or personal declarations.\\\
+\\\
+Never report successful submission unless the external source confirms it.\\\
+\\\
+\\---\\\
+\\\
+\\# PART 14. REST API ARCHITECTURE\\\
+\\\
+Use:\\\
+\\\
+\\\`/api/v1\\\`\\\
+\\\
+Admin base:\\\
+\\\
+\\\`/api/v1/admin\\\`\\\
+\\\
+\\## Dashboard\\\
+\\\
+\\- GET \\\`/admin/dashboard\\\`\\\
+\\- GET \\\`/admin/dashboard/activity\\\`\\\
+\\- GET \\\`/admin/dashboard/metrics\\\`\\\
+\\\
+\\## Users\\\
+\\\
+\\- GET \\\`/admin/users\\\`\\\
+\\- GET \\\`/admin/users/{id}\\\`\\\
+\\- PATCH \\\`/admin/users/{id}\\\`\\\
+\\- POST \\\`/admin/users/{id}/suspend\\\`\\\
+\\- POST \\\`/admin/users/{id}/reactivate\\\`\\\
+\\- POST \\\`/admin/users/{id}/revoke-sessions\\\`\\\
+\\\
+\\## Roles\\\
+\\\
+\\- GET \\\`/admin/roles\\\`\\\
+\\- POST \\\`/admin/roles\\\`\\\
+\\- PUT \\\`/admin/roles/{id}\\\`\\\
+\\- DELETE \\\`/admin/roles/{id}\\\`\\\
+\\- GET \\\`/admin/permissions\\\`\\\
+\\- POST \\\`/admin/roles/{id}/permissions\\\`\\\
+\\\
+\\## Settings\\\
+\\\
+\\- GET \\\`/admin/settings\\\`\\\
+\\- GET \\\`/admin/settings/{key}\\\`\\\
+\\- PUT \\\`/admin/settings/{key}\\\`\\\
+\\- GET \\\`/admin/settings/{key}/history\\\`\\\
+\\- POST \\\`/admin/settings/{key}/rollback\\\`\\\
+\\\
+\\## Feature flags\\\
+\\\
+\\- GET \\\`/admin/features\\\`\\\
+\\- POST \\\`/admin/features\\\`\\\
+\\- PUT \\\`/admin/features/{id}\\\`\\\
+\\\
+\\## AI providers\\\
+\\\
+\\- GET \\\`/admin/ai/providers\\\`\\\
+\\- POST \\\`/admin/ai/providers\\\`\\\
+\\- PUT \\\`/admin/ai/providers/{id}\\\`\\\
+\\- POST \\\`/admin/ai/providers/{id}/test\\\`\\\
+\\\
+\\## AI models and budgets\\\
+\\\
+\\- GET \\\`/admin/ai/models\\\`\\\
+\\- POST \\\`/admin/ai/models\\\`\\\
+\\- PUT \\\`/admin/ai/models/{id}\\\`\\\
+\\- GET \\\`/admin/ai/budgets\\\`\\\
+\\- PUT \\\`/admin/ai/budgets\\\`\\\
+\\\
+\\## Agents\\\
+\\\
+\\- GET \\\`/admin/agents\\\`\\\
+\\- GET \\\`/admin/agents/{id}\\\`\\\
+\\- PUT \\\`/admin/agents/{id}\\\`\\\
+\\- POST \\\`/admin/agents/{id}/start\\\`\\\
+\\- POST \\\`/admin/agents/{id}/pause\\\`\\\
+\\- POST \\\`/admin/agents/{id}/resume\\\`\\\
+\\- POST \\\`/admin/agents/{id}/stop\\\`\\\
+\\- POST \\\`/admin/agents/{id}/restart\\\`\\\
+\\- GET \\\`/admin/agents/runs\\\`\\\
+\\- GET \\\`/admin/agents/runs/{id}\\\`\\\
+\\- GET \\\`/admin/agents/{id}/logs\\\`\\\
+\\\
+\\## Job sources\\\
+\\\
+\\- GET \\\`/admin/job-sources\\\`\\\
+\\- POST \\\`/admin/job-sources\\\`\\\
+\\- PUT \\\`/admin/job-sources/{id}\\\`\\\
+\\- POST \\\`/admin/job-sources/{id}/test\\\`\\\
+\\- POST \\\`/admin/job-sources/{id}/sync\\\`\\\
+\\- GET \\\`/admin/job-sources/{id}/logs\\\`\\\
+\\\
+\\## Matching\\\
+\\\
+\\- GET \\\`/admin/matching/config\\\`\\\
+\\- PUT \\\`/admin/matching/config\\\`\\\
+\\- POST \\\`/admin/matching/test\\\`\\\
+\\\
+\\## Prompts\\\
+\\\
+\\- GET \\\`/admin/prompts\\\`\\\
+\\- POST \\\`/admin/prompts\\\`\\\
+\\- PUT \\\`/admin/prompts/{id}\\\`\\\
+\\- GET \\\`/admin/prompts/{id}/versions\\\`\\\
+\\- POST \\\`/admin/prompts/{id}/versions\\\`\\\
+\\- POST \\\`/admin/prompts/{id}/activate\\\`\\\
+\\- POST \\\`/admin/prompts/{id}/rollback\\\`\\\
+\\- POST \\\`/admin/prompts/{id}/test\\\`\\\
+\\\
+\\## Automation\\\
+\\\
+\\- GET \\\`/admin/automation/policies\\\`\\\
+\\- PUT \\\`/admin/automation/policies\\\`\\\
+\\- POST \\\`/admin/automation/pause-all\\\`\\\
+\\- POST \\\`/admin/automation/resume-all\\\`\\\
+\\- GET \\\`/admin/automation/logs\\\`\\\
+\\\
+\\## Notifications\\\
+\\\
+\\- GET \\\`/admin/notifications/config\\\`\\\
+\\- PUT \\\`/admin/notifications/config\\\`\\\
+\\- GET \\\`/admin/notifications/templates\\\`\\\
+\\- PUT \\\`/admin/notifications/templates/{id}\\\`\\\
+\\\
+\\## Integrations\\\
+\\\
+\\- GET \\\`/admin/integrations\\\`\\\
+\\- POST \\\`/admin/integrations\\\`\\\
+\\- PUT \\\`/admin/integrations/{id}\\\`\\\
+\\- POST \\\`/admin/integrations/{id}/test\\\`\\\
+\\\
+\\## Analytics\\\
+\\\
+\\- GET \\\`/admin/analytics/overview\\\`\\\
+\\- GET \\\`/admin/analytics/ai-usage\\\`\\\
+\\- GET \\\`/admin/analytics/agent-performance\\\`\\\
+\\- GET \\\`/admin/analytics/job-sources\\\`\\\
+\\- GET \\\`/admin/analytics/applications\\\`\\\
+\\\
+\\## System\\\
+\\\
+\\- GET \\\`/admin/system/health\\\`\\\
+\\- GET \\\`/admin/system/metrics\\\`\\\
+\\- PUT \\\`/admin/system/maintenance\\\`\\\
+\\- GET \\\`/admin/audit-logs\\\`\\\
+\\\
+\\## User APIs\\\
+\\\
+Implement separate authenticated user endpoints for:\\\
+\\\
+\\- Authentication.\\\
+\\- Candidate profile.\\\
+\\- Job preferences.\\\
+\\- Search profiles.\\\
+\\- Job discovery.\\\
+\\- Job details.\\\
+\\- Job matching.\\\
+\\- Scheduler.\\\
+\\- Resume management.\\\
+\\- Application tracking.\\\
+\\- Approval queue.\\\
+\\- Automation preferences.\\\
+\\- Agent activity.\\\
+\\- Notifications.\\\
+\\- Companies.\\\
+\\- Interviews.\\\
+\\- Career growth.\\\
+\\- Analytics.\\\
+\\- Integrations.\\\
+\\- Account settings.\\\
+\\- Privacy and data export.\\\
+\\\
+All endpoints must include validation, authorization, pagination where applicable, consistent error responses and audit logging for critical changes.\\\
+\\\
+\\---\\\
+\\\
+\\# PART 15. PORTFOLIO INTEGRATION\\\
+\\\
+Modify the existing portfolio only where necessary.\\\
+\\\
+The CareerPilot application must remain hidden from all public navigation and content.\\\
+\\\
+Portfolio Admin controls:\\\
+\\\
+\\- Enable / Disable.\\\
+\\- Direct URL access.\\\
+\\- Maintenance mode.\\\
+\\- Destination URL.\\\
+\\- Unavailable message.\\\
+\\- Scheduled availability.\\\
+\\- Open in new tab.\\\
+\\- Integration health.\\\
+\\\
+Use the existing portfolio database for integration settings only.\\\
+\\\
+Do not store CareerPilot user records, resumes, jobs, AI usage or applications in the portfolio database.\\\
+\\\
+Provide appropriate portfolio backend endpoints.\\\
+\\\
+Example:\\\
+\\\
+\\- GET \\\`/api/v1/integrations/careerpilot/status\\\`\\\
+\\- GET \\\`/api/v1/admin/integrations/careerpilot\\\`\\\
+\\- PUT \\\`/api/v1/admin/integrations/careerpilot\\\`\\\
+\\\
+Protect update endpoints with existing portfolio admin authorization.\\\
+\\\
+Enforce the disabled and maintenance states through the backend or gateway.\\\
+\\\
+Keep CareerPilot authentication and database independent.\\\
+\\\
+\\---\\\
+\\\
+\\# PART 16. DYNAMIC CONFIGURATION ENGINE\\\
+\\\
+Build a centralized configuration service.\\\
+\\\
+Example keys:\\\
+\\\
+\\- ai.default-provider\\\
+\\- ai.default-model\\\
+\\- ai.fallback-enabled\\\
+\\- ai.daily-budget\\\
+\\- agents.job-discovery.enabled\\\
+\\- agents.job-discovery.schedule\\\
+\\- agents.job-matching.enabled\\\
+\\- jobs.minimum-match-score\\\
+\\- jobs.search-frequency\\\
+\\- resumes.maximum-upload-size\\\
+\\- automation.assisted-mode.enabled\\\
+\\- automation.auto-submission.enabled\\\
+\\- notifications.email.enabled\\\
+\\- system.maintenance.enabled\\\
+\\\
+Each configuration record contains:\\\
+\\\
+\\- Key.\\\
+\\- Value.\\\
+\\- Data type.\\\
+\\- Description.\\\
+\\- Category.\\\
+\\- Validation rules.\\\
+\\- Default value.\\\
+\\- Current version.\\\
+\\- Enabled state.\\\
+\\- Updated by.\\\
+\\- Updated timestamp.\\\
+\\\
+Implement:\\\
+\\\
+\\- Validation.\\\
+\\- Version history.\\\
+\\- Rollback.\\\
+\\- Caching.\\\
+\\- Cache invalidation.\\\
+\\- Change events.\\\
+\\- Audit logs.\\\
+\\\
+Store sensitive settings separately.\\\
+\\\
+Do not execute arbitrary configuration values as code.\\\
+\\\
+\\---\\\
+\\\
+\\# PART 17. FRONTEND ADMIN IMPLEMENTATION\\\
+\\\
+Create an independent admin interface.\\\
+\\\
+Suggested structure:\\\
+\\\
+src/\\\
+\\- app/\\\
+\&#x20; \\- router/\\\
+\&#x20; \\- providers/\\\
+\&#x20; \\- guards/\\\
+\\- layouts/\\\
+\&#x20; \\- CareerPilotLayout.tsx\\\
+\&#x20; \\- AdminLayout.tsx\\\
+\\- components/\\\
+\&#x20; \\- sidebar/\\\
+\&#x20; \\- navigation/\\\
+\&#x20; \\- tables/\\\
+\&#x20; \\- charts/\\\
+\&#x20; \\- forms/\\\
+\&#x20; \\- dialogs/\\\
+\&#x20; \\- status/\\\
+\\- features/\\\
+\&#x20; \\- dashboard/\\\
+\&#x20; \\- users/\\\
+\&#x20; \\- roles/\\\
+\&#x20; \\- ai/\\\
+\&#x20; \\- agents/\\\
+\&#x20; \\- job-sources/\\\
+\&#x20; \\- matching/\\\
+\&#x20; \\- resumes/\\\
+\&#x20; \\- applications/\\\
+\&#x20; \\- automation/\\\
+\&#x20; \\- prompts/\\\
+\&#x20; \\- knowledge-base/\\\
+\&#x20; \\- notifications/\\\
+\&#x20; \\- integrations/\\\
+\&#x20; \\- analytics/\\\
+\&#x20; \\- security/\\\
+\&#x20; \\- system/\\\
+\\- services/\\\
+\\- hooks/\\\
+\\- types/\\\
+\\- utils/\\\
+\\- main.tsx\\\
+\\\
+Every page must use real backend APIs.\\\
+\\\
+Every form must:\\\
+\\\
+1\\. Load current configuration.\\\
+2\\. Validate input.\\\
+3\\. Display loading state.\\\
+4\\. Save changes.\\\
+5\\. Show success or error.\\\
+6\\. Support cancellation.\\\
+7\\. Refresh dependent queries.\\\
+8\\. Respect permissions.\\\
+\\\
+Every destructive operation requires confirmation.\\\
+\\\
+Do not implement decorative or non-functional controls.\\\
+\\\
+\\---\\\
+\\\
+\\# PART 18. INFRASTRUCTURE AND DEPLOYMENT\\\
+\\\
+Use:\\\
+\\\
+\\- Docker.\\\
+\\- PostgreSQL.\\\
+\\- Redis.\\\
+\\- RabbitMQ.\\\
+\\- Spring Boot.\\\
+\\- Private object storage.\\\
+\\- Environment-based configuration.\\\
+\\- Reverse proxy or API gateway.\\\
+\\- HTTPS.\\\
+\\- Monitoring.\\\
+\\\
+Support deployment of frontend and backend independently.\\\
+\\\
+Use appropriate database connection pooling.\\\
+\\\
+Use distributed scheduling coordination.\\\
+\\\
+Provide:\\\
+\\\
+\\- Development environment.\\\
+\\- Test environment.\\\
+\\- Production environment.\\\
+\\- Database migration strategy.\\\
+\\- Backup and restore procedures.\\\
+\\- Logging.\\\
+\\- Health checks.\\\
+\\- Monitoring.\\\
+\\- Deployment documentation.\\\
+\\\
+Do not expose internal infrastructure or management endpoints publicly.\\\
+\\\
+\\---\\\
+\\\
+\\# PART 19. TESTING REQUIREMENTS\\\
+\\\
+\\## Backend\\\
+\\\
+\\- JUnit.\\\
+\\- Mockito.\\\
+\\- Spring Boot Test.\\\
+\\- Spring Security Test.\\\
+\\- Repository tests.\\\
+\\- Integration tests.\\\
+\\- API tests.\\\
+\\\
+\\## Frontend\\\
+\\\
+\\- TypeScript checks.\\\
+\\- Component tests.\\\
+\\- Form validation tests.\\\
+\\- API integration tests.\\\
+\\- Permission tests.\\\
+\\- Route protection tests.\\\
+\\\
+\\## Mandatory security and functionality scenarios\\\
+\\\
+1\\. Unauthenticated users cannot access admin.\\\
+2\\. Ordinary users cannot access admin.\\\
+3\\. Support Admin cannot modify AI credentials.\\\
+4\\. Operations Admin cannot modify critical security settings.\\\
+5\\. Super Admin can manage authorized settings.\\\
+6\\. Disabled features cannot be used.\\\
+7\\. Paused agents do not accept new eligible tasks.\\\
+8\\. Retries do not create duplicate tasks.\\\
+9\\. Job-source sync records actual results.\\\
+10\\. Prompt rollback restores an approved version.\\\
+11\\. Configuration updates persist.\\\
+12\\. Cache invalidation works.\\\
+13\\. Invalid matching weights are rejected.\\\
+14\\. Unauthorized automation is blocked.\\\
+15\\. Audit records are generated.\\\
+16\\. Secrets never appear in API responses.\\\
+17\\. Users cannot access another user's resumes.\\\
+18\\. Portfolio integration disabled state is enforced.\\\
+19\\. Duplicate applications are prevented.\\\
+20\\. Application submission requires explicit authorization.\\\
+21\\. Refresh-token rotation works.\\\
+22\\. Maintenance mode is enforced server-side.\\\
+23\\. Scheduler frequency changes take effect.\\\
+24\\. Job sources are not falsely reported as connected.\\\
+\\\
+\\---\\\
+\\\
+\\# PART 20. IMPLEMENTATION PHASES\\\
+\\\
+Implement progressively.\\\
+\\\
+\\\*\\\*PHASE 1: EXISTING PROJECT INSPECTION\\\*\\\*\\\
+\\\
+Inspect project structure, Maven configuration, Java version, Spring Boot version, PostgreSQL, authentication, entities, repositories, controllers, services and frontend.\\\
+\\\
+\\\*\\\*PHASE 2: ARCHITECTURE DESIGN\\\*\\\*\\\
+\\\
+Document application boundaries, control levels, package structure, API structure, database design and security model.\\\
+\\\
+\\\*\\\*PHASE 3: DATABASE AND MIGRATIONS\\\*\\\*\\\
+\\\
+Design normalized schemas and implement Flyway migrations.\\\
+\\\
+\\\*\\\*PHASE 4: AUTHENTICATION\\\*\\\*\\\
+\\\
+Implement or extend independent CareerPilot authentication and session management.\\\
+\\\
+\\\*\\\*PHASE 5: ADMIN RBAC\\\*\\\*\\\
+\\\
+Implement administrator roles and granular permissions.\\\
+\\\
+\\\*\\\*PHASE 6: CONFIGURATION ENGINE\\\*\\\*\\\
+\\\
+Implement dynamic settings, history, caching and rollback.\\\
+\\\
+\\\*\\\*PHASE 7: ADMIN DASHBOARD\\\*\\\*\\\
+\\\
+Implement actual dashboard APIs and frontend.\\\
+\\\
+\\\*\\\*PHASE 8: USER MANAGEMENT\\\*\\\*\\\
+\\\
+Implement user administration.\\\
+\\\
+\\\*\\\*PHASE 9: FEATURE FLAGS\\\*\\\*\\\
+\\\
+Implement dynamic feature management.\\\
+\\\
+\\\*\\\*PHASE 10: AI CONFIGURATION\\\*\\\*\\\
+\\\
+Implement providers, models, credentials and budgets.\\\
+\\\
+\\\*\\\*PHASE 11: AGENT MANAGEMENT\\\*\\\*\\\
+\\\
+Implement agent registry, task execution and monitoring.\\\
+\\\
+\\\*\\\*PHASE 12: JOB SOURCES\\\*\\\*\\\
+\\\
+Implement connector framework and verified integrations.\\\
+\\\
+\\\*\\\*PHASE 13: JOB DISCOVERY\\\*\\\*\\\
+\\\
+Implement profiles, search, scheduling and normalization.\\\
+\\\
+\\\*\\\*PHASE 14: JOB MATCHING\\\*\\\*\\\
+\\\
+Implement deterministic scoring and explanations.\\\
+\\\
+\\\*\\\*PHASE 15: RESUME STUDIO\\\*\\\*\\\
+\\\
+Implement document storage, parsing and generation.\\\
+\\\
+\\\*\\\*PHASE 16: APPLICATION MANAGEMENT\\\*\\\*\\\
+\\\
+Implement application lifecycle and approval.\\\
+\\\
+\\\*\\\*PHASE 17: AUTOMATION\\\*\\\*\\\
+\\\
+Implement manual, assisted and authorized automatic modes.\\\
+\\\
+\\\*\\\*PHASE 18: PROMPT MANAGEMENT\\\*\\\*\\\
+\\\
+Implement prompt versions, evaluation and rollback.\\\
+\\\
+\\\*\\\*PHASE 19: KNOWLEDGE BASE\\\*\\\*\\\
+\\\
+Implement pgvector and RAG isolation.\\\
+\\\
+\\\*\\\*PHASE 20: NOTIFICATIONS\\\*\\\*\\\
+\\\
+Implement notification management.\\\
+\\\
+\\\*\\\*PHASE 21: INTEGRATIONS\\\*\\\*\\\
+\\\
+Implement integration registry and health monitoring.\\\
+\\\
+\\\*\\\*PHASE 22: ANALYTICS\\\*\\\*\\\
+\\\
+Implement actual operational metrics and cost reporting.\\\
+\\\
+\\\*\\\*PHASE 23: SECURITY\\\*\\\*\\\
+\\\
+Implement security administration, audit logs and retention.\\\
+\\\
+\\\*\\\*PHASE 24: FRONTEND\\\*\\\*\\\
+\\\
+Complete the independent CareerPilot application and admin interface.\\\
+\\\
+\\\*\\\*PHASE 25: PORTFOLIO INTEGRATION\\\*\\\*\\\
+\\\
+Connect the existing portfolio's hidden CareerPilot route and admin controls.\\\
+\\\
+\\\*\\\*PHASE 26: TESTING\\\*\\\*\\\
+\\\
+Run backend, frontend, integration, security and regression tests.\\\
+\\\
+\\\*\\\*PHASE 27: DEPLOYMENT\\\*\\\*\\\
+\\\
+Prepare Docker configuration, environment variables, database migrations, deployment and documentation.\\\
+\\\
+\\---\\\
+\\\
+\\# PART 21. FEATURE COMPLETION TRACKER\\\
+\\\
+Maintain a persistent implementation tracker.\\\
+\\\
+Allowed statuses:\\\
+\\\
+\\- NOT_STARTED.\\\
+\\- IN_PROGRESS.\\\
+\\- IMPLEMENTED.\\\
+\\- TESTED.\\\
+\\- BLOCKED.\\\
+\\- UNSUPPORTED.\\\
+\\\
+For each feature track:\\\
+\\\
+\\- Backend implementation.\\\
+\\- Database persistence.\\\
+\\- Frontend implementation.\\\
+\\- API integration.\\\
+\\- Permission enforcement.\\\
+\\- Tests.\\\
+\\- Documentation.\\\
+\\\
+A page is not complete simply because it renders.\\\
+\\\
+A connector is not complete simply because its name appears in the UI.\\\
+\\\
+An agent is not complete simply because a configuration record exists.\\\
+\\\
+A feature becomes TESTED only after its actual functionality has been verified.\\\
+\\\
+Maintain a project progress document and update it after every milestone.\\\
+\\\
+\\---\\\
+\\\
+\\# PART 22. INTERACTIVE DEVELOPMENT WORKFLOW\\\
+\\\
+Work one file at a time.\\\
+\\\
+For each file:\\\
+\\\
+1\\. Identify the current implementation phase.\\\
+2\\. Explain the file's purpose.\\\
+3\\. Provide the exact path.\\\
+4\\. Inspect existing related files.\\\
+5\\. Provide the complete implementation.\\\
+6\\. Explain dependencies.\\\
+7\\. Provide setup commands.\\\
+8\\. Provide testing commands.\\\
+9\\. Explain expected output.\\\
+10\\. Wait for my confirmation or error output.\\\
+11\\. Proceed to the next file.\\\
+\\\
+When multiple files are strictly required for one inseparable operation, explain the dependency and handle the smallest practical group.\\\
+\\\
+Do not dump hundreds of lines of unrelated code.\\\
+\\\
+Do not modify multiple existing modules without explaining why.\\\
+\\\
+Do not proceed to another phase without verifying the previous milestone.\\\
+\\\
+\\---\\\
+\\\
+\\# PART 23. FINAL ACCEPTANCE CRITERIA\\\
+\\\
+CareerPilot AI is complete only when:\\\
+\\\
+1\\. Existing portfolio works unchanged.\\\
+2\\. CareerPilot remains hidden from public portfolio navigation.\\\
+3\\. The dedicated CareerPilot route works.\\\
+4\\. Portfolio Admin can control CareerPilot access.\\\
+5\\. CareerPilot has its own frontend.\\\
+6\\. CareerPilot has its own backend.\\\
+7\\. CareerPilot has its own PostgreSQL database.\\\
+8\\. Independent authentication works.\\\
+9\\. User data isolation works.\\\
+10\\. Admin RBAC works.\\\
+11\\. Dashboard uses actual statistics.\\\
+12\\. Search profiles work.\\\
+13\\. Search frequency is configurable.\\\
+14\\. Any experience level is supported.\\\
+15\\. Any role is supported.\\\
+16\\. Any preferred location is supported.\\\
+17\\. Job-source connectors return verified listings.\\\
+18\\. Duplicate detection works.\\\
+19\\. Job matching is explainable.\\\
+20\\. Resume parsing works.\\\
+21\\. Resume generation preserves factual information.\\\
+22\\. Applications can be tracked.\\\
+23\\. Manual mode works.\\\
+24\\. Assisted mode works.\\\
+25\\. Authorized automatic mode works where supported.\\\
+26\\. Approval workflows work.\\\
+27\\. AI agents execute real tasks.\\\
+28\\. Agent logs and costs are recorded.\\\
+29\\. AI provider management works.\\\
+30\\. Prompt versioning works.\\\
+31\\. RAG isolation works.\\\
+32\\. Notifications work.\\\
+33\\. Analytics use real data.\\\
+34\\. Security tests pass.\\\
+35\\. Admin configuration changes take effect dynamically.\\\
+36\\. Maintenance mode works.\\\
+37\\. Audit logs work.\\\
+38\\. Deployment documentation is complete.\\\
+\\\
+\\---\\\
+\\\
+\\# PART 24. FINAL INSTRUCTION: START WITH PHASE 1\\\
+\\\
+Begin with PHASE 1 only.\\\
+\\\
+Do not write code or modify any existing files.\\\
+\\\
+Inspect:\\\
+\\\
+1\\. Actual CareerPilot directory structure.\\\
+2\\. Actual Maven project root.\\\
+3\\. Existing pom.xml.\\\
+4\\. Java version.\\\
+5\\. Spring Boot version.\\\
+6\\. Existing dependencies.\\\
+7\\. application.properties or application.yml.\\\
+8\\. PostgreSQL configuration.\\\
+9\\. Existing authentication.\\\
+10\\. JWT implementation.\\\
+11\\. Spring Security configuration.\\\
+12\\. Existing entities.\\\
+13\\. Existing repositories.\\\
+14\\. Existing services.\\\
+15\\. Existing controllers.\\\
+16\\. Existing database migrations.\\\
+17\\. Existing frontend workspace.\\\
+18\\. Existing routing.\\\
+19\\. Existing API integration.\\\
+20\\. Existing admin functionality.\\\
+\\\
+Then produce a detailed inspection report containing:\\\
+\\\
+\\- Actual project structure.\\\
+\\- Existing architecture.\\\
+\\- Existing database configuration.\\\
+\\- Authentication and authorization assessment.\\\
+\\- Existing entities and repositories.\\\
+\\- Existing API endpoints.\\\
+\\- Existing frontend structure.\\\
+\\- Implemented functionality.\\\
+\\- Missing functionality.\\\
+\\- Potential conflicts.\\\
+\\- Security weaknesses.\\\
+\\- Dependency compatibility issues.\\\
+\\- Recommended architecture.\\\
+\\- Exact files to add.\\\
+\\- Exact files that may need modification.\\\
+\\- Recommended implementation sequence.\\\
+\\\
+Distinguish verified findings from assumptions.\\\
+\\\
+Do not claim to have inspected files that you could not access.\\\
+\\\
+Do not modify any files during Phase 1.\\\
+\\\
+\\\*\\\*STOP after the inspection report and wait for my explicit approval before beginning implementation.\\\*\\\*\\\
+\\\
+\\# CAREERPILOT AI\\\
+\\# MASTER SOFTWARE ARCHITECTURE, COMPLETE ADMIN CONTROL CENTER & FULL-STACK IMPLEMENTATION PROMPT\\\
+\\\
+\\\*\\\*Role:\\\*\\\* Act as a Principal Software Architect, Senior Java Backend Engineer, Full-Stack Developer, AI Agent Engineer, Database Architect, DevOps Engineer, UI/UX Designer and Application Security Engineer.\\\
+\\\
+\\\*\\\*Mission:\\\*\\\* Inspect, architect, develop, test and deliver CareerPilot AI as a complete, independent, production-oriented AI-powered career management SaaS application integrated into my existing personal portfolio without merging the two applications.\\\
+\\\
+The application must be genuinely functional, database-backed, secure, scalable, configurable and maintainable.\\\
+\\\
+Do not build a static prototype or a dashboard containing fake statistics and non-functional buttons.\\\
+\\\
+\\---\\\
+\\\
+\\# PART 1. EXISTING PROJECT CONTEXT\\\
+\\\
+\\## 1.1 Existing CareerPilot project\\\
+\\\
+Continue working with my existing project.\\\
+\\\
+\\\*\\\*Backend project location:\\\*\\\*\\\
+\\\`E:\CareerPilot\careerpilot-backend\\\`\\\
+\\\
+Inspect the existing workspace to identify whether a separate frontend already exists.\\\
+\\\
+Do not assume the project is empty.\\\
+\\\
+\\## 1.2 Existing portfolio\\\
+\\\
+GitHub repository:\\\
+\\\
+[[https://github.com/vi362/vinay-portfolio\](https://github.com/vi362/vinay-portfolio)\\](https://github.com/vi362/vinay-portfolio]\(https://github.com/vi362/vinay-portfolio\)\\)\
+\\\
+Existing portfolio technology:\\\
+\\- React 19\\\
+\\- TypeScript\\\
+\\- Vite\\\
+\\- Tailwind CSS 4\\\
+\\- Spring Boot\\\
+\\- MySQL\\\
+\\\
+CareerPilot technology:\\\
+\\- Java 25\\\
+\\- Spring Boot\\\
+\\- Maven\\\
+\\- Spring Security\\\
+\\- Spring Data JPA\\\
+\\- Spring AI\\\
+\\- PostgreSQL\\\
+\\- Flyway\\\
+\\- Redis\\\
+\\- RabbitMQ\\\
+\\- Quartz / Spring Scheduler\\\
+\\- React 19\\\
+\\- TypeScript\\\
+\\- Tailwind CSS 4\\\
+\\\
+Use compatible stable dependency versions. Verify actual compatibility before implementation.\\\
+\\\
+\\## 1.3 Mandatory project rules\\\
+\\\
+1\\. Inspect the complete existing project before changing anything.\\\
+2\\. Identify the actual Maven root.\\\
+3\\. Inspect all existing source packages.\\\
+4\\. Inspect existing authentication and authorization.\\\
+5\\. Inspect existing entities, repositories, services and controllers.\\\
+6\\. Inspect application properties and environment configuration.\\\
+7\\. Inspect PostgreSQL connectivity.\\\
+8\\. Inspect existing frontend structure and routing.\\\
+9\\. Identify implemented and incomplete features.\\\
+10\\. Preserve all working functionality.\\\
+11\\. Do not recreate existing modules.\\\
+12\\. Do not overwrite existing files without inspection.\\\
+13\\. Avoid duplicate authentication infrastructure.\\\
+14\\. Maintain backward compatibility.\\\
+15\\. Use Flyway for database migrations.\\\
+16\\. Use environment variables for credentials.\\\
+17\\. Never hardcode API keys or passwords.\\\
+18\\. Provide complete implementations, not disconnected snippets.\\\
+19\\. Compile and test after implementation milestones.\\\
+20\\. Do not claim features are operational without verification.\\\
+\\\
+\\---\\\
+\\\
+\\# PART 2. PRODUCT VISION\\\
+\\\
+\\## 2.1 Product identity\\\
+\\\
+\\\*\\\*CAREERPILOT AI\\\*\\\*\\\
+\\\
+\\\*Discover. Match. Apply. Track. Grow.\\\*\\\
+\\\
+CareerPilot AI is an intelligent career management and recruitment assistant.\\\
+\\\
+It should help individuals discover suitable jobs, evaluate opportunities, prepare applications, improve resumes, track applications, prepare for interviews and develop career skills.\\\
+\\\
+\\## 2.2 Core capabilities\\\
+\\\
+\\- AI-powered job discovery.\\\
+\\- Intelligent job description analysis.\\\
+\\- Explainable job matching.\\\
+\\- Multiple job-search profiles.\\\
+\\- Dynamic search preferences.\\\
+\\- Resume parsing and optimization.\\\
+\\- Cover letter generation.\\\
+\\- Application preparation.\\\
+\\- Application tracking.\\\
+\\- Interview preparation.\\\
+\\- Company research.\\\
+\\- Skill-gap analysis.\\\
+\\- Learning roadmaps.\\\
+\\- Automated notifications.\\\
+\\- Configurable AI agents.\\\
+\\- User-controlled automation.\\\
+\\- Administrative system management.\\\
+\\- Job-search analytics.\\\
+\\\
+The product must support students, freshers, experienced professionals and senior-level candidates.\\\
+\\\
+Never permanently hardcode a specific role, experience level, salary or location.\\\
+\\\
+\\---\\\
+\\\
+\\# PART 3. THREE-LEVEL CONTROL ARCHITECTURE\\\
+\\\
+Implement three independent control levels.\\\
+\\\
+\\## LEVEL 1: PORTFOLIO ADMIN CONTROL\\\
+\\\
+Purpose: Control whether CareerPilot can be accessed through my existing portfolio.\\\
+\\\
+The existing portfolio admin should manage only the CareerPilot integration.\\\
+\\\
+Controls:\\\
+\\\
+1\\. Enable / Disable CareerPilot.\\\
+2\\. Allow / Block direct URL access.\\\
+3\\. Maintenance mode.\\\
+4\\. Application destination URL.\\\
+5\\. Open in new tab.\\\
+6\\. Custom unavailable message.\\\
+7\\. Scheduled availability.\\\
+8\\. Integration health.\\\
+9\\. Backend connection status.\\\
+10\\. Last successful health check.\\\
+\\\
+Important:\\\
+\\\
+\\- CareerPilot must never appear in the public portfolio navbar.\\\
+\\- It must not appear in public project cards or footer links.\\\
+\\- Do not expose it through public homepage content.\\\
+\\- Reserve \\\`/careerpilot\\\` for its dedicated application experience.\\\
+\\- Admin controls must be protected by portfolio administrator authentication.\\\
+\\- Portfolio admin must not automatically gain access to CareerPilot accounts, resumes, jobs, AI settings or documents.\\\
+\\\
+The portfolio backend stores integration settings only.\\\
+\\\
+Access rules must be enforced by the portfolio backend or application gateway, not merely React route visibility.\\\
+\\\
+When CareerPilot is disabled, block application access and display the configured message.\\\
+\\\
+When maintenance mode is enabled, display the maintenance message.\\\
+\\\
+\\## LEVEL 2: CAREERPILOT SUPER ADMIN\\\
+\\\
+Create an independent administration application.\\\
+\\\
+Route:\\\
+\\\
+\\\`/admin\\\`\\\
+\\\
+Super Admin has comprehensive control over the CareerPilot platform.\\\
+\\\
+Responsibilities:\\\
+\\\
+\\- User management.\\\
+\\- Administrator management.\\\
+\\- Roles and permissions.\\\
+\\- AI providers.\\\
+\\- AI models.\\\
+\\- AI budgets.\\\
+\\- AI agents.\\\
+\\- Agent execution.\\\
+\\- Job sources.\\\
+\\- Job-search configuration.\\\
+\\- Matching configuration.\\\
+\\- Resume processing.\\\
+\\- Application workflows.\\\
+\\- Automation policies.\\\
+\\- Prompt management.\\\
+\\- Knowledge base and RAG.\\\
+\\- Notifications.\\\
+\\- Integrations.\\\
+\\- Analytics.\\\
+\\- System health.\\\
+\\- Security.\\\
+\\- Audit logs.\\\
+\\- Feature flags.\\\
+\\- Maintenance.\\\
+\\- Data retention.\\\
+\\- Backups.\\\
+\\- System configuration.\\\
+\\\
+\\## LEVEL 3: INDIVIDUAL USER SETTINGS\\\
+\\\
+Each user controls their own:\\\
+\\\
+\\- Candidate profile.\\\
+\\- Professional information.\\\
+\\- Education.\\\
+\\- Experience.\\\
+\\- Skills.\\\
+\\- Resumes.\\\
+\\- Job-search profiles.\\\
+\\- Preferred locations.\\\
+\\- Salary preferences.\\\
+\\- Preferred companies.\\\
+\\- Application approvals.\\\
+\\- Automation consent.\\\
+\\- Notification preferences.\\\
+\\- Learning preferences.\\\
+\\- Account settings.\\\
+\\\
+Administrator policies define maximum platform permissions and limits.\\\
+\\\
+They must never silently override individual user consent.\\\
+\\\
+\\---\\\
+\\\
+\\# PART 4. INDEPENDENT APPLICATION ARCHITECTURE\\\
+\\\
+Create an independent CareerPilot application experience.\\\
+\\\
+Suggested application routes:\\\
+\\\
+\\\`/careerpilot\\\`\\\
+\\\
+\\\`/careerpilot/login\\\`\\\
+\\\
+\\\`/careerpilot/register\\\`\\\
+\\\
+\\\`/careerpilot/dashboard\\\`\\\
+\\\
+\\\`/careerpilot/jobs\\\`\\\
+\\\
+\\\`/careerpilot/jobs/:id\\\`\\\
+\\\
+\\\`/careerpilot/search-profiles\\\`\\\
+\\\
+\\\`/careerpilot/scheduler\\\`\\\
+\\\
+\\\`/careerpilot/resume-studio\\\`\\\
+\\\
+\\\`/careerpilot/applications\\\`\\\
+\\\
+\\\`/careerpilot/agents\\\`\\\
+\\\
+\\\`/careerpilot/automation\\\`\\\
+\\\
+\\\`/careerpilot/notifications\\\`\\\
+\\\
+\\\`/careerpilot/companies\\\`\\\
+\\\
+\\\`/careerpilot/interviews\\\`\\\
+\\\
+\\\`/careerpilot/career-growth\\\`\\\
+\\\
+\\\`/careerpilot/analytics\\\`\\\
+\\\
+\\\`/careerpilot/integrations\\\`\\\
+\\\
+\\\`/careerpilot/settings\\\`\\\
+\\\
+\\\`/admin\\\`\\\
+\\\
+Use a dedicated application layout, sidebar, top navigation, state management and API services.\\\
+\\\
+The portfolio remains the entry point only.\\\
+\\\
+Possible deployment architecture:\\\
+\\\
+\\- Portfolio: existing domain.\\\
+\\- CareerPilot: dedicated application route or subdomain.\\\
+\\- CareerPilot backend: separate Spring Boot service.\\\
+\\- CareerPilot database: separate PostgreSQL database.\\\
+\\- CareerPilot administration: independent protected module.\\\
+\\\
+Example:\\\
+\\\
+\\\`portfolio.com/careerpilot\\\`\\\
+\\\
+or\\\
+\\\
+\\\`careerpilot.portfolio.com\\\`\\\
+\\\
+The selected deployment must preserve a clear, dedicated CareerPilot experience.\\\
+\\\
+\\---\\\
+\\\
+\\# PART 5. FRONTEND DESIGN SYSTEM\\\
+\\\
+Create a premium professional SaaS dashboard.\\\
+\\\
+\\## 5.1 Design direction\\\
+\\\
+\\- Background: \\\`#10141C\\\`\\\
+\\- Sidebar: \\\`#171D27\\\`\\\
+\\- Surface: \\\`#1A202B\\\`\\\
+\\- Cards: \\\`#1D2633\\\`\\\
+\\- Borders: \\\`#303B4A\\\`\\\
+\\- Primary text: \\\`#F4F6FA\\\`\\\
+\\- Secondary text: \\\`#A5B0C0\\\`\\\
+\\- Accent: \\\`#527FBD\\\`\\\
+\\- Success: \\\`#22C55E\\\`\\\
+\\- Warning: \\\`#F59E0B\\\`\\\
+\\- Error: \\\`#EF4444\\\`\\\
+\\\
+\\## 5.2 Design requirements\\\
+\\\
+\\- Responsive sidebar.\\\
+\\- Collapsible navigation.\\\
+\\- Professional typography.\\\
+\\- Consistent spacing.\\\
+\\- Clean dashboard cards.\\\
+\\- Professional data tables.\\\
+\\- Searchable and filterable lists.\\\
+\\- Interactive charts.\\\
+\\- Accessible forms.\\\
+\\- Keyboard navigation.\\\
+\\- Mobile and tablet responsiveness.\\\
+\\- Loading states.\\\
+\\- Empty states.\\\
+\\- Error states.\\\
+\\- Confirmation dialogs.\\\
+\\- Toast notifications.\\\
+\\- Subtle animations.\\\
+\\\
+Avoid excessive gradients, neon colors, unnecessary glow effects and gaming-style dashboards.\\\
+\\\
+\\## 5.3 Frontend stack\\\
+\\\
+\\- React 19.\\\
+\\- TypeScript.\\\
+\\- Vite.\\\
+\\- Tailwind CSS 4.\\\
+\\- React Router.\\\
+\\- TanStack Query.\\\
+\\- React Hook Form.\\\
+\\- Zod.\\\
+\\- Lucide React.\\\
+\\- Motion.\\\
+\\- Recharts.\\\
+\\\
+Use reusable components and feature-based architecture.\\\
+\\\
+\\---\\\
+\\\
+\\# PART 6. CAREERPILOT USER APPLICATION\\\
+\\\
+Implement the following pages.\\\
+\\\
+\\## 6.1 Overview Dashboard\\\
+\\\
+Display real database-backed metrics:\\\
+\\\
+\\- Total jobs discovered.\\\
+\\- Relevant job matches.\\\
+\\- Saved jobs.\\\
+\\- Applications prepared.\\\
+\\- Applications submitted.\\\
+\\- Interviews scheduled.\\\
+\\- Offers received.\\\
+\\- Recent job activity.\\\
+\\- Upcoming reminders.\\\
+\\- AI agent activity.\\\
+\\- Job-search execution history.\\\
+\\\
+Include date filters and charts.\\\
+\\\
+\\## 6.2 Find Jobs\\\
+\\\
+Implement:\\\
+\\\
+\\- Job search.\\\
+\\- Title search.\\\
+\\- Company search.\\\
+\\- Skill search.\\\
+\\- Location search.\\\
+\\- Salary filters.\\\
+\\- Experience filters.\\\
+\\- Employment type.\\\
+\\- Remote / hybrid / onsite.\\\
+\\- Posting date.\\\
+\\- Match score.\\\
+\\- Source filters.\\\
+\\- Save jobs.\\\
+\\- Job comparison.\\\
+\\- Duplicate detection.\\\
+\\\
+Show original job source and application URL.\\\
+\\\
+\\## 6.3 Job Details\\\
+\\\
+Display:\\\
+\\\
+\\- Complete description.\\\
+\\- Required skills.\\\
+\\- Preferred skills.\\\
+\\- Experience requirements.\\\
+\\- Salary where available.\\\
+\\- Location.\\\
+\\- Work arrangement.\\\
+\\- Company information.\\\
+\\- Application link.\\\
+\\- Match score.\\\
+\\- Match explanation.\\\
+\\- Missing skills.\\\
+\\- Candidate compatibility.\\\
+\\\
+\\## 6.4 Search Profiles\\\
+\\\
+Allow users to create multiple independent profiles.\\\
+\\\
+Each profile supports:\\\
+\\\
+\\- Profile name.\\\
+\\- Multiple job titles.\\\
+\\- Related job titles.\\\
+\\- Skills.\\\
+\\- Experience range.\\\
+\\- Preferred locations.\\\
+\\- Countries.\\\
+\\- Salary range.\\\
+\\- Currency.\\\
+\\- Employment type.\\\
+\\- Remote preferences.\\\
+\\- Education requirements.\\\
+\\- Excluded companies.\\\
+\\- Excluded locations.\\\
+\\- Minimum match score.\\\
+\\- Search frequency.\\\
+\\- Enabled / Paused status.\\\
+\\\
+Allow unlimited profiles subject to configurable platform limits.\\\
+\\\
+Editing a search profile must never overwrite verified candidate information.\\\
+\\\
+\\## 6.5 Search Scheduler\\\
+\\\
+Allow user-configurable schedules:\\\
+\\\
+\\- Every 15 minutes.\\\
+\\- Every 30 minutes.\\\
+\\- Hourly.\\\
+\\- Every 3 hours.\\\
+\\- Every 6 hours.\\\
+\\- Twice daily.\\\
+\\- Daily.\\\
+\\- Weekly.\\\
+\\- Custom schedule.\\\
+\\\
+Provide:\\\
+\\\
+\\- Run now.\\\
+\\- Pause.\\\
+\\- Resume.\\\
+\\- Enable.\\\
+\\- Disable.\\\
+\\- Last execution.\\\
+\\- Next execution.\\\
+\\- Execution history.\\\
+\\- Failed execution details.\\\
+\\\
+Use a scheduler with durable execution records and distributed coordination.\\\
+\\\
+\\## 6.6 Resume Studio\\\
+\\\
+Implement:\\\
+\\\
+\\- Master resume upload.\\\
+\\- PDF parsing.\\\
+\\- DOCX parsing.\\\
+\\- Resume information extraction.\\\
+\\- Skills extraction.\\\
+\\- Education extraction.\\\
+\\- Experience extraction.\\\
+\\- ATS keyword analysis.\\\
+\\- Job-specific resume generation.\\\
+\\- Cover letter generation.\\\
+\\- Resume version history.\\\
+\\- Document comparison.\\\
+\\- Manual editing.\\\
+\\- Export and download.\\\
+\\\
+Users must review AI-generated content before use.\\\
+\\\
+Never fabricate candidate information.\\\
+\\\
+\\## 6.7 Applications\\\
+\\\
+Provide a Kanban-style pipeline.\\\
+\\\
+Statuses:\\\
+\\\
+\\- Saved.\\\
+\\- Prepared.\\\
+\\- Applied.\\\
+\\- Assessment.\\\
+\\- Interview.\\\
+\\- Rejected.\\\
+\\- Offered.\\\
+\\- Withdrawn.\\\
+\\\
+Support:\\\
+\\\
+\\- Application details.\\\
+\\- Company information.\\\
+\\- Resume version used.\\\
+\\- Cover letter version.\\\
+\\- Application URL.\\\
+\\- Notes.\\\
+\\- Follow-up reminders.\\\
+\\- Status history.\\\
+\\- Duplicate prevention.\\\
+\\\
+\\## 6.8 AI Agents\\\
+\\\
+Display:\\\
+\\\
+\\- Available agents.\\\
+\\- Agent status.\\\
+\\- Active executions.\\\
+\\- Completed tasks.\\\
+\\- Failed tasks.\\\
+\\- Execution logs.\\\
+\\- Token usage.\\\
+\\- Execution duration.\\\
+\\- Agent configuration.\\\
+\\\
+Users must not receive unrestricted administrative controls.\\\
+\\\
+\\## 6.9 Automation Center\\\
+\\\
+Support three modes.\\\
+\\\
+\\\*\\\*MANUAL\\\*\\\*\\\
+\\\
+AI discovers and evaluates jobs. The user independently handles applications.\\\
+\\\
+\\\*\\\*ASSISTED\\\*\\\*\\\
+\\\
+AI prepares resumes, cover letters and application answers. User approval is mandatory before submission.\\\
+\\\
+This is the initial default.\\\
+\\\
+\\\*\\\*AUTOMATIC\\\*\\\*\\\
+\\\
+Allow submission only through supported integrations and explicit user authorization.\\\
+\\\
+Provide:\\\
+\\\
+\\- Approval queue.\\\
+\\- Application limits.\\\
+\\- Automation restrictions.\\\
+\\- Pause automation.\\\
+\\- Execution history.\\\
+\\- External action logs.\\\
+\\\
+Never submit applications without authorization.\\\
+\\\
+\\## 6.10 Notifications\\\
+\\\
+Support:\\\
+\\\
+\\- New job alerts.\\\
+\\- High-match alerts.\\\
+\\- Application updates.\\\
+\\- Interview reminders.\\\
+\\- Follow-up reminders.\\\
+\\- Agent errors.\\\
+\\- Weekly reports.\\\
+\\\
+\\## 6.11 Companies\\\
+\\\
+Provide:\\\
+\\\
+\\- Company information.\\\
+\\- Career page links.\\\
+\\- Available jobs.\\\
+\\- Company research.\\\
+\\- Saved companies.\\\
+\\- Company notes.\\\
+\\\
+\\## 6.12 Interview Hub\\\
+\\\
+Implement:\\\
+\\\
+\\- Interview calendar.\\\
+\\- Company-specific preparation.\\\
+\\- Technical questions.\\\
+\\- Behavioral questions.\\\
+\\- Mock interviews.\\\
+\\- Interview notes.\\\
+\\- Feedback.\\\
+\\- Preparation tracking.\\\
+\\\
+\\## 6.13 Career Growth\\\
+\\\
+Provide:\\\
+\\\
+\\- Skill-gap analysis.\\\
+\\- Recommended skills.\\\
+\\- Learning roadmaps.\\\
+\\- Learning resources.\\\
+\\- Skill progress.\\\
+\\- Job-market trends.\\\
+\\\
+\\## 6.14 Analytics\\\
+\\\
+Display:\\\
+\\\
+\\- Applications over time.\\\
+\\- Match distribution.\\\
+\\- Application conversion.\\\
+\\- Interview rate.\\\
+\\- Offer rate.\\\
+\\- Job-source performance.\\\
+\\- Search execution history.\\\
+\\\
+\\## 6.15 Integrations and Settings\\\
+\\\
+Support integration management, account settings, privacy, security, notifications, AI configuration and data export/deletion.\\\
+\\\
+\\---\\\
+\\\
+\\# PART 7. DYNAMIC JOB SEARCH ENGINE\\\
+\\\
+Build a configurable job discovery engine.\\\
+\\\
+\\## 7.1 Search flexibility\\\
+\\\
+Users can search for any role, experience level and location.\\\
+\\\
+Do not restrict the platform to Java Developer or any fixed occupation.\\\
+\\\
+Experience levels must include:\\\
+\\\
+\\- Internship.\\\
+\\- Fresher.\\\
+\\- 0–1 years.\\\
+\\- 1–2 years.\\\
+\\- 2–3 years.\\\
+\\- 3–5 years.\\\
+\\- 5–8 years.\\\
+\\- 8+ years.\\\
+\\- Any experience.\\\
+\\\
+Allow custom ranges.\\\
+\\\
+Locations must be fully user-configurable.\\\
+\\\
+Support:\\\
+\\\
+\\- Multiple Indian cities.\\\
+\\- Remote India.\\\
+\\- International locations.\\\
+\\- Multiple countries.\\\
+\\- Any location.\\\
+\\- Hybrid.\\\
+\\- Onsite.\\\
+\\- Remote.\\\
+\\\
+Salary preferences:\\\
+\\\
+\\- Flexible.\\\
+\\- Unpaid internship.\\\
+\\- Stipend.\\\
+\\- Paid internship.\\\
+\\- Custom minimum and maximum.\\\
+\\- Currency selection.\\\
+\\- Any salary.\\\
+\\\
+Users must be able to change search frequency independently.\\\
+\\\
+\\## 7.2 Initial configurable search defaults\\\
+\\\
+Use these only as initial defaults, not permanent restrictions.\\\
+\\\
+Initial roles:\\\
+\\\
+\\- Java Backend Developer.\\\
+\\- Spring Boot Developer.\\\
+\\- Backend Engineer.\\\
+\\- Java Developer.\\\
+\\- Software Engineer.\\\
+\\\
+Initial experience:\\\
+\\\
+\\- 0–1 years.\\\
+\\\
+Initial locations:\\\
+\\\
+\\- Bengaluru.\\\
+\\- Hyderabad.\\\
+\\- Pune.\\\
+\\- Noida.\\\
+\\- Gurgaon.\\\
+\\- Remote India.\\\
+\\- Anywhere.\\\
+\\\
+Salary:\\\
+\\\
+\\- Flexible.\\\
+\\- Prefer paid roles.\\\
+\\\
+Application mode:\\\
+\\\
+\\- Assisted by default.\\\
+\\- Manual available.\\\
+\\- Automatic available only after authorization.\\\
+\\\
+Search frequency:\\\
+\\\
+\\- Hourly by default.\\\
+\\- Fully user-configurable.\\\
+\\\
+Users must be able to modify every preference.\\\
+\\\
+\\## 7.3 Job sources\\\
+\\\
+Build an extensible connector architecture for:\\\
+\\\
+1\\. Company career pages.\\\
+2\\. Greenhouse.\\\
+3\\. Lever.\\\
+4\\. Ashby.\\\
+5\\. Naukri.\\\
+6\\. LinkedIn job alerts.\\\
+7\\. Indeed.\\\
+8\\. Wellfound.\\\
+9\\. Foundit.\\\
+10\\. Instahyre.\\\
+11\\. Cutshort.\\\
+12\\. Internshala.\\\
+\\\
+Prioritize:\\\
+\\\
+\\- Official APIs.\\\
+\\- Public ATS feeds.\\\
+\\- Authorized integrations.\\\
+\\- User-provided job alerts.\\\
+\\- Permitted company career pages.\\\
+\\\
+Do not bypass CAPTCHAs, access controls, authentication restrictions or platform terms.\\\
+\\\
+A source must only be marked CONNECTED when an actual tested integration exists.\\\
+\\\
+Normalize job listings into a common schema.\\\
+\\\
+Prevent duplicate records using source IDs, canonical URLs and carefully designed matching rules.\\\
+\\\
+\\---\\\
+\\\
+\\# PART 8. MULTI-AGENT AI ARCHITECTURE\\\
+\\\
+Implement a master orchestrator with specialized agents.\\\
+\\\
+\\## 8.1 Agent registry\\\
+\\\
+Create:\\\
+\\\
+1\\. Master Orchestrator Agent.\\\
+2\\. Job Discovery Agent.\\\
+3\\. Job Analysis Agent.\\\
+4\\. Job Matching Agent.\\\
+5\\. Resume Agent.\\\
+6\\. Cover Letter Agent.\\\
+7\\. Application Agent.\\\
+8\\. Verification Agent.\\\
+9\\. Notification Agent.\\\
+10\\. Application Tracking Agent.\\\
+11\\. Interview Preparation Agent.\\\
+12\\. Company Research Agent.\\\
+13\\. Career Growth Agent.\\\
+14\\. Quality and Security Agent.\\\
+\\\
+\\## 8.2 Agent responsibilities\\\
+\\\
+\\\*\\\*Master Orchestrator\\\*\\\*\\\
+\\- Understand user requests.\\\
+\\- Create task plans.\\\
+\\- Delegate work.\\\
+\\- Track execution.\\\
+\\- Coordinate specialized agents.\\\
+\\- Validate results.\\\
+\\\
+\\\*\\\*Job Discovery\\\*\\\*\\\
+\\- Execute configured searches.\\\
+\\- Retrieve permitted listings.\\\
+\\- Normalize job data.\\\
+\\- Remove duplicates.\\\
+\\\
+\\\*\\\*Job Analysis\\\*\\\*\\\
+\\- Extract role requirements.\\\
+\\- Identify mandatory skills.\\\
+\\- Identify preferred skills.\\\
+\\- Extract experience and location requirements.\\\
+\\\
+\\\*\\\*Job Matching\\\*\\\*\\\
+\\- Compare verified candidate information.\\\
+\\- Calculate deterministic match scores.\\\
+\\- Identify strengths and missing skills.\\\
+\\- Produce explanations.\\\
+\\\
+\\\*\\\*Resume Agent\\\*\\\*\\\
+\\- Parse resumes.\\\
+\\- Extract candidate information.\\\
+\\- Prepare tailored resumes.\\\
+\\- Preserve factual accuracy.\\\
+\\\
+\\\*\\\*Cover Letter Agent\\\*\\\*\\\
+\\- Generate role-specific cover letters.\\\
+\\- Use verified candidate information.\\\
+\\\
+\\\*\\\*Application Agent\\\*\\\*\\\
+\\- Prepare application data.\\\
+\\- Populate authorized fields.\\\
+\\- Submit only when permitted.\\\
+\\\
+\\\*\\\*Verification Agent\\\*\\\*\\\
+\\- Verify job availability.\\\
+\\- Check application URLs.\\\
+\\- Validate candidate details.\\\
+\\- Prevent duplicates.\\\
+\\\
+\\\*\\\*Notification Agent\\\*\\\*\\\
+\\- Send authorized alerts and reminders.\\\
+\\\
+\\\*\\\*Application Tracking\\\*\\\*\\\
+\\- Maintain application history.\\\
+\\- Track status changes.\\\
+\\- Generate follow-up reminders.\\\
+\\\
+\\\*\\\*Interview Agent\\\*\\\*\\\
+\\- Prepare technical and behavioral interviews.\\\
+\\\
+\\\*\\\*Company Research\\\*\\\*\\\
+\\- Collect company information from permitted sources.\\\
+\\\
+\\\*\\\*Career Growth\\\*\\\*\\\
+\\- Identify skill gaps.\\\
+\\- Recommend learning paths.\\\
+\\\
+\\\*\\\*Quality and Security\\\*\\\*\\\
+\\- Validate agent outputs.\\\
+\\- Detect untrusted instructions.\\\
+\\- Enforce tool permissions.\\\
+\\- Stop unsafe actions.\\\
+\\\
+\\## 8.3 Agent execution model\\\
+\\\
+Each agent requires:\\\
+\\\
+\\- Defined responsibility.\\\
+\\- Structured input.\\\
+\\- Structured output.\\\
+\\- Allowed tools.\\\
+\\- Permissions.\\\
+\\- Status.\\\
+\\- Retry policy.\\\
+\\- Execution timeout.\\\
+\\- Error handling.\\\
+\\- Execution logs.\\\
+\\- Token consumption.\\\
+\\- Cost tracking.\\\
+\\\
+Execution states:\\\
+\\\
+\\- PENDING.\\\
+\\- RUNNING.\\\
+\\- PAUSED.\\\
+\\- COMPLETED.\\\
+\\- FAILED.\\\
+\\- CANCELLED.\\\
+\\- TIMED_OUT.\\\
+\\\
+Use durable execution records and asynchronous processing.\\\
+\\\
+Never permit an LLM to perform unrestricted database writes or external submissions.\\\
+\\\
+\\---\\\
+\\\
+\\# PART 9. COMPLETE ADMIN CONTROL CENTER\\\
+\\\
+Create a separate, protected administration application.\\\
+\\\
+Route:\\\
+\\\
+\\\`/admin\\\`\\\
+\\\
+Use a professional dark SaaS dashboard.\\\
+\\\
+\\## 9.1 Admin sidebar navigation\\\
+\\\
+\\\*\\\*GENERAL\\\*\\\*\\\
+\\- Overview.\\\
+\\- Activity Center.\\\
+\\\
+\\\*\\\*ACCESS MANAGEMENT\\\*\\\*\\\
+\\- User Management.\\\
+\\- Admin Management.\\\
+\\- Roles & Permissions.\\\
+\\- Subscription & Usage Limits.\\\
+\\\
+\\\*\\\*AI MANAGEMENT\\\*\\\*\\\
+\\- AI Configuration.\\\
+\\- AI Providers.\\\
+\\- AI Models.\\\
+\\- AI Budget & Costs.\\\
+\\- Agent Management.\\\
+\\- Agent Execution.\\\
+\\- Prompt Management.\\\
+\\- Knowledge Base / RAG.\\\
+\\\
+\\\*\\\*CAREER MANAGEMENT\\\*\\\*\\\
+\\- Job Sources.\\\
+\\- Job Search Settings.\\\
+\\- Job Matching.\\\
+\\- Resume Management.\\\
+\\- Application Settings.\\\
+\\- Automation Rules.\\\
+\\- Interview Configuration.\\\
+\\- Learning Configuration.\\\
+\\\
+\\\*\\\*OPERATIONS\\\*\\\*\\\
+\\- Notifications.\\\
+\\- Integrations.\\\
+\\- Analytics & Reports.\\\
+\\- System Health.\\\
+\\- Feature Flags.\\\
+\\- Maintenance Mode.\\\
+\\\
+\\\*\\\*SECURITY\\\*\\\*\\\
+\\- Security Settings.\\\
+\\- Sessions.\\\
+\\- Audit Logs.\\\
+\\- Data Retention.\\\
+\\\
+\\\*\\\*SYSTEM\\\*\\\*\\\
+\\- General Settings.\\\
+\\- Backup Configuration.\\\
+\\- API Configuration.\\\
+\\\
+Every navigation item must lead to a working page backed by actual APIs.\\\
+\\\
+\\## 9.2 Admin overview\\\
+\\\
+Display actual operational metrics:\\\
+\\\
+\\- Total users.\\\
+\\- Active users.\\\
+\\- Suspended users.\\\
+\\- Discovered jobs.\\\
+\\- Jobs discovered today.\\\
+\\- Jobs analyzed.\\\
+\\- Jobs matched.\\\
+\\- Applications prepared.\\\
+\\- Applications submitted.\\\
+\\- Interviews.\\\
+\\- Offers.\\\
+\\- Active agents.\\\
+\\- Failed executions.\\\
+\\- Active job connectors.\\\
+\\- AI token consumption.\\\
+\\- AI expenditure.\\\
+\\- Database health.\\\
+\\- Redis health.\\\
+\\- RabbitMQ health.\\\
+\\\
+Add:\\\
+\\\
+\\- Date filters.\\\
+\\- Activity feed.\\\
+\\- Agent execution overview.\\\
+\\- Job source status.\\\
+\\- AI usage charts.\\\
+\\- Application activity charts.\\\
+\\- Error summaries.\\\
+\\- System alerts.\\\
+\\\
+Never generate fabricated statistics.\\\
+\\\
+\\## 9.3 User management\\\
+\\\
+Implement:\\\
+\\\
+\\- Search users.\\\
+\\- Filter users.\\\
+\\- View accounts.\\\
+\\- Create accounts where permitted.\\\
+\\- Edit information.\\\
+\\- Suspend accounts.\\\
+\\- Reactivate accounts.\\\
+\\- Block accounts.\\\
+\\- Verify accounts.\\\
+\\- Revoke sessions.\\\
+\\- Assign roles.\\\
+\\- View usage statistics.\\\
+\\- Review account activity.\\\
+\\- Manage approved deletion requests.\\\
+\\\
+Display:\\\
+\\\
+\\- User ID.\\\
+\\- Name.\\\
+\\- Email.\\\
+\\- Registration date.\\\
+\\- Last login.\\\
+\\- Account status.\\\
+\\- Verification status.\\\
+\\- Roles.\\\
+\\- Usage.\\\
+\\- Subscription.\\\
+\\\
+Never display passwords or authentication secrets.\\\
+\\\
+Private documents must remain protected.\\\
+\\\
+Exceptional access to user information requires explicit permission, justification and audit logging.\\\
+\\\
+\\## 9.4 Roles and permissions\\\
+\\\
+Initial roles:\\\
+\\\
+\\- SUPER_ADMIN.\\\
+\\- ADMIN.\\\
+\\- SUPPORT_ADMIN.\\\
+\\- AI_OPERATIONS_ADMIN.\\\
+\\- READ_ONLY_ANALYST.\\\
+\\\
+Implement granular permissions:\\\
+\\\
+\\- USER_VIEW.\\\
+\\- USER_UPDATE.\\\
+\\- USER_SUSPEND.\\\
+\\- AI_CONFIG_VIEW.\\\
+\\- AI_CONFIG_UPDATE.\\\
+\\- AGENT_START.\\\
+\\- AGENT_PAUSE.\\\
+\\- JOB_SOURCE_UPDATE.\\\
+\\- PROMPT_UPDATE.\\\
+\\- AUTOMATION_UPDATE.\\\
+\\- SYSTEM_CONFIG_UPDATE.\\\
+\\- AUDIT_LOG_VIEW.\\\
+\\- SECURITY_CONFIG_UPDATE.\\\
+\\\
+Enforce all permissions on the backend.\\\
+\\\
+Only Super Admin receives unrestricted administrative privileges.\\\
+\\\
+Prevent accidental demotion or deletion of the last active Super Admin.\\\
+\\\
+\\## 9.5 AI provider management\\\
+\\\
+Support:\\\
+\\\
+\\- OpenAI.\\\
+\\- Anthropic.\\\
+\\- Google Gemini.\\\
+\\- Extensible additional providers.\\\
+\\\
+Admin operations:\\\
+\\\
+\\- Add provider.\\\
+\\- Edit provider.\\\
+\\- Enable / disable.\\\
+\\- Configure API endpoint.\\\
+\\- Configure credentials.\\\
+\\- Rotate credentials.\\\
+\\- Test connection.\\\
+\\- Select default provider.\\\
+\\- Select fallback provider.\\\
+\\- Monitor usage.\\\
+\\\
+Never expose API keys in plaintext.\\\
+\\\
+Use encrypted credential storage or an external secret manager.\\\
+\\\
+\\## 9.6 AI model management\\\
+\\\
+Allow configuration of:\\\
+\\\
+\\- Provider.\\\
+\\- Model.\\\
+\\- Model type.\\\
+\\- Availability.\\\
+\\- Context window.\\\
+\\- Output token limit.\\\
+\\- Temperature where supported.\\\
+\\- Timeout.\\\
+\\- Retry limit.\\\
+\\- Cost configuration.\\\
+\\- Model-specific parameters.\\\
+\\\
+Validate provider capabilities.\\\
+\\\
+Do not assume all models support identical parameters.\\\
+\\\
+\\## 9.7 AI budget management\\\
+\\\
+Configure:\\\
+\\\
+\\- Daily token limit.\\\
+\\- Monthly token limit.\\\
+\\- Daily expenditure.\\\
+\\- Monthly expenditure.\\\
+\\- Per-user limits.\\\
+\\- Per-agent limits.\\\
+\\- Warning thresholds.\\\
+\\- Hard spending limits.\\\
+\\\
+Track actual provider usage and costs.\\\
+\\\
+\\## 9.8 Agent administration\\\
+\\\
+For every agent allow:\\\
+\\\
+\\- Enable / disable.\\\
+\\- Start.\\\
+\\- Pause.\\\
+\\- Resume.\\\
+\\- Stop.\\\
+\\- Restart failed task.\\\
+\\- Select provider.\\\
+\\- Select model.\\\
+\\- Configure prompt.\\\
+\\- Configure tools.\\\
+\\- Set priority.\\\
+\\- Set retries.\\\
+\\- Set timeout.\\\
+\\- Set concurrency.\\\
+\\- Set daily limits.\\\
+\\- Configure schedules.\\\
+\\- View task queue.\\\
+\\- View execution history.\\\
+\\- View logs.\\\
+\\- View token usage.\\\
+\\- View cost.\\\
+\\\
+Prevent duplicate executions.\\\
+\\\
+Implement safe cancellation and retries.\\\
+\\\
+\\## 9.9 Job-source administration\\\
+\\\
+For each connector allow:\\\
+\\\
+\\- Enable / disable.\\\
+\\- Configure integration.\\\
+\\- Test connection.\\\
+\\- Run manual sync.\\\
+\\- Configure polling.\\\
+\\- Configure result limits.\\\
+\\- Configure retries.\\\
+\\- Configure timeouts.\\\
+\\- Configure duplicate detection.\\\
+\\- View sync history.\\\
+\\- View errors.\\\
+\\- View health.\\\
+\\\
+Statuses:\\\
+\\\
+\\- NOT_CONFIGURED.\\\
+\\- AVAILABLE.\\\
+\\- CONNECTED.\\\
+\\- DISCONNECTED.\\\
+\\- DEGRADED.\\\
+\\- ERROR.\\\
+\\- DISABLED.\\\
+\\- UNSUPPORTED.\\\
+\\\
+\\## 9.10 Job-search configuration\\\
+\\\
+Allow Super Admin to manage platform-wide defaults.\\\
+\\\
+Settings include:\\\
+\\\
+\\- Job titles.\\\
+\\- Locations.\\\
+\\- Experience ranges.\\\
+\\- Salary preferences.\\\
+\\- Employment types.\\\
+\\- Remote preferences.\\\
+\\- Posting freshness.\\\
+\\- Search frequency.\\\
+\\- Minimum match score.\\\
+\\- Result limits.\\\
+\\- Company restrictions.\\\
+\\- Source restrictions.\\\
+\\- Duplicate rules.\\\
+\\\
+Provide reusable search templates.\\\
+\\\
+Admin defaults must remain editable by users.\\\
+\\\
+\\## 9.11 Matching configuration\\\
+\\\
+Initial configurable weights:\\\
+\\\
+\\- Technical skills: 40%.\\\
+\\- Experience compatibility: 20%.\\\
+\\- Role relevance: 15%.\\\
+\\- Location compatibility: 10%.\\\
+\\- Employment preferences: 10%.\\\
+\\- Other preferences: 5%.\\\
+\\\
+Total: 100%.\\\
+\\\
+Implement:\\\
+\\\
+\\- Required skill matching.\\\
+\\- Preferred skill matching.\\\
+\\- Experience compatibility.\\\
+\\- Location compatibility.\\\
+\\- Salary compatibility.\\\
+\\- Job freshness.\\\
+\\- Missing skills.\\\
+\\- Match explanations.\\\
+\\- Historical matching.\\\
+\\- Recalculation.\\\
+\\\
+Validate that weights total 100%.\\\
+\\\
+Use deterministic scoring. AI may assist with extraction and explanations but cannot invent arbitrary match percentages.\\\
+\\\
+\\## 9.12 Resume administration\\\
+\\\
+Configure:\\\
+\\\
+\\- Accepted file formats.\\\
+\\- Upload limits.\\\
+\\- Maximum document count.\\\
+\\- Parsing provider.\\\
+\\- Parsing retries.\\\
+\\- Resume templates.\\\
+\\- ATS optimization.\\\
+\\- Cover letter templates.\\\
+\\- Retention policies.\\\
+\\- Version limits.\\\
+\\- Storage provider.\\\
+\\- Processing limits.\\\
+\\\
+Protect private resumes with user-specific authorization.\\\
+\\\
+\\## 9.13 Application workflow configuration\\\
+\\\
+Statuses:\\\
+\\\
+\\- DISCOVERED.\\\
+\\- ANALYZED.\\\
+\\- MATCHED.\\\
+\\- SHORTLISTED.\\\
+\\- PREPARATION.\\\
+\\- PENDING_APPROVAL.\\\
+\\- APPROVED.\\\
+\\- SUBMITTED.\\\
+\\- IN_REVIEW.\\\
+\\- INTERVIEW.\\\
+\\- OFFER.\\\
+\\- REJECTED.\\\
+\\- WITHDRAWN.\\\
+\\\
+Configure:\\\
+\\\
+\\- Allowed transitions.\\\
+\\- Required information.\\\
+\\- Approval rules.\\\
+\\- Duplicate prevention.\\\
+\\- Reminders.\\\
+\\- Application limits.\\\
+\\- Tracking rules.\\\
+\\- Submission integrations.\\\
+\\\
+Never mark an application as submitted without confirmation.\\\
+\\\
+\\## 9.14 Automation policy manager\\\
+\\\
+Global controls:\\\
+\\\
+\\- Automatic discovery.\\\
+\\- Automatic analysis.\\\
+\\- Automatic matching.\\\
+\\- Resume tailoring.\\\
+\\- Cover letter generation.\\\
+\\- Application preparation.\\\
+\\- Application submission.\\\
+\\- Application tracking.\\\
+\\- Notifications.\\\
+\\- Follow-up reminders.\\\
+\\\
+Configure:\\\
+\\\
+\\- Daily job limits.\\\
+\\- Preparation limits.\\\
+\\- Submission limits.\\\
+\\- Minimum match score.\\\
+\\- Allowed companies.\\\
+\\- Blocked companies.\\\
+\\- Allowed sources.\\\
+\\- Allowed locations.\\\
+\\- Experience restrictions.\\\
+\\- Approval requirements.\\\
+\\- User authorization requirements.\\\
+\\\
+Provide:\\\
+\\\
+\\- Global emergency pause.\\\
+\\- Per-user emergency pause.\\\
+\\- Agent-level pause.\\\
+\\- Policy validation.\\\
+\\- Execution history.\\\
+\\\
+Global administrator policies must never silently grant user consent.\\\
+\\\
+\\## 9.15 Prompt management\\\
+\\\
+Categories:\\\
+\\\
+\\- Master Orchestrator.\\\
+\\- Job Discovery.\\\
+\\- Job Analysis.\\\
+\\- Job Matching.\\\
+\\- Resume Optimization.\\\
+\\- Cover Letter Generation.\\\
+\\- Application Preparation.\\\
+\\- Verification.\\\
+\\- Interview Preparation.\\\
+\\- Skill Gap Analysis.\\\
+\\- Career Roadmap.\\\
+\\- Notifications.\\\
+\\\
+Operations:\\\
+\\\
+\\- Create.\\\
+\\- Edit.\\\
+\\- Duplicate.\\\
+\\- Test.\\\
+\\- Compare.\\\
+\\- Activate.\\\
+\\- Deactivate.\\\
+\\- Roll back.\\\
+\\- View history.\\\
+\\- Configure variables.\\\
+\\- Evaluate outputs.\\\
+\\\
+Lifecycle:\\\
+\\\
+DRAFT → TESTING → REVIEW → APPROVED → ACTIVE → ARCHIVED.\\\
+\\\
+Never overwrite historical prompt versions.\\\
+\\\
+Separate trusted system instructions from untrusted job descriptions and user documents.\\\
+\\\
+\\## 9.16 Knowledge base and RAG\\\
+\\\
+Manage:\\\
+\\\
+\\- Document ingestion.\\\
+\\- Candidate-approved knowledge.\\\
+\\- Job descriptions.\\\
+\\- Resume knowledge.\\\
+\\- Skills.\\\
+\\- Learning resources.\\\
+\\- Embedding provider.\\\
+\\- Embedding model.\\\
+\\- Chunk size.\\\
+\\- Chunk overlap.\\\
+\\- Retrieval count.\\\
+\\- Similarity threshold.\\\
+\\- Metadata filters.\\\
+\\- Indexing.\\\
+\\- Re-indexing.\\\
+\\- Failed processing.\\\
+\\\
+Display actual document and embedding statistics.\\\
+\\\
+Use PostgreSQL with pgvector.\\\
+\\\
+Enforce strict tenant and user-level isolation.\\\
+\\\
+\\## 9.17 Notification management\\\
+\\\
+Manage:\\\
+\\\
+\\- Email.\\\
+\\- In-app notifications.\\\
+\\- Job alerts.\\\
+\\- Application reminders.\\\
+\\- Interview reminders.\\\
+\\- Agent failures.\\\
+\\- Weekly reports.\\\
+\\- System notifications.\\\
+\\\
+Configure templates, channels, triggers, quiet hours, retries and retention.\\\
+\\\
+Respect individual user preferences.\\\
+\\\
+\\## 9.18 Integration management\\\
+\\\
+Create a centralized integration registry.\\\
+\\\
+Potential integrations:\\\
+\\\
+\\- OpenAI.\\\
+\\- Anthropic.\\\
+\\- Gemini.\\\
+\\- Email provider.\\\
+\\- PostgreSQL.\\\
+\\- Redis.\\\
+\\- RabbitMQ.\\\
+\\- Object storage.\\\
+\\- Job platforms.\\\
+\\- Resume parser.\\\
+\\- Monitoring.\\\
+\\- Portfolio connection.\\\
+\\\
+Provide:\\\
+\\\
+\\- Enable / disable.\\\
+\\- Configure.\\\
+\\- Test connection.\\\
+\\- Status.\\\
+\\- Last successful request.\\\
+\\- Error history.\\\
+\\- Credential rotation.\\\
+\\- Usage information.\\\
+\\\
+Never reveal credentials.\\\
+\\\
+\\## 9.19 Analytics and costs\\\
+\\\
+Monitor actual:\\\
+\\\
+\\- User metrics.\\\
+\\- Job metrics.\\\
+\\- Application metrics.\\\
+\\- AI provider usage.\\\
+\\- Model usage.\\\
+\\- Input tokens.\\\
+\\- Output tokens.\\\
+\\- Total tokens.\\\
+\\- Expenditure.\\\
+\\- Request cost.\\\
+\\- Failed requests.\\\
+\\- Agent success rate.\\\
+\\- Database health.\\\
+\\- Redis health.\\\
+\\- RabbitMQ health.\\\
+\\- API response times.\\\
+\\- Error rates.\\\
+\\- Queue backlog.\\\
+\\- Storage consumption.\\\
+\\\
+Provide charts, date filters, tables, CSV exports and detailed logs.\\\
+\\\
+\\## 9.20 System and security settings\\\
+\\\
+Implement:\\\
+\\\
+\\- Registration availability.\\\
+\\- Maintenance mode.\\\
+\\- Email verification.\\\
+\\- Password policies.\\\
+\\- Session policies.\\\
+\\- JWT configuration.\\\
+\\- Refresh-token rotation.\\\
+\\- Login rate limits.\\\
+\\- API rate limits.\\\
+\\- CORS.\\\
+\\- Upload limits.\\\
+\\- Data retention.\\\
+\\- Backup settings.\\\
+\\- Audit retention.\\\
+\\- Security monitoring.\\\
+\\\
+Restrict critical settings to Super Admin.\\\
+\\\
+\\## 9.21 Feature flags\\\
+\\\
+Create database-backed feature flags.\\\
+\\\
+Initial flags:\\\
+\\\
+\\- AI_ASSISTANT.\\\
+\\- JOB_DISCOVERY.\\\
+\\- JOB_MATCHING.\\\
+\\- RESUME_OPTIMIZATION.\\\
+\\- COVER_LETTER_GENERATION.\\\
+\\- APPLICATION_PREPARATION.\\\
+\\- APPLICATION_AUTOMATION.\\\
+\\- INTERVIEW_PREPARATION.\\\
+\\- CAREER_ROADMAP.\\\
+\\- RAG_SEARCH.\\\
+\\- EMAIL_NOTIFICATIONS.\\\
+\\- ADVANCED_ANALYTICS.\\\
+\\\
+Support dynamic enable/disable, environment, eligibility and audit history.\\\
+\\\
+Feature flags must never bypass authorization or consent.\\\
+\\\
+\\## 9.22 Maintenance mode\\\
+\\\
+Implement:\\\
+\\\
+\\- Global maintenance.\\\
+\\- Scheduled maintenance.\\\
+\\- Maintenance message.\\\
+\\- Start and end.\\\
+\\- Admin bypass.\\\
+\\- Health status.\\\
+\\- Maintenance history.\\\
+\\\
+Enforce maintenance server-side.\\\
+\\\
+\\## 9.23 Audit logs\\\
+\\\
+Record:\\\
+\\\
+\\- Audit ID.\\\
+\\- Administrator ID.\\\
+\\- Administrator role.\\\
+\\- Action.\\\
+\\- Module.\\\
+\\- Resource ID.\\\
+\\- Previous values.\\\
+\\- New values.\\\
+\\- Timestamp.\\\
+\\- IP address where available.\\\
+\\- Correlation ID.\\\
+\\- Result.\\\
+\\- Reason.\\\
+\\\
+Support filtering, searching, export and date ranges.\\\
+\\\
+Protect logs from ordinary administrator modification or deletion.\\\
+\\\
+Never log passwords, API keys or refresh tokens.\\\
+\\\
+\\---\\\
+\\\
+\\# PART 10. DATABASE ARCHITECTURE\\\
+\\\
+Use the existing CareerPilot PostgreSQL database.\\\
+\\\
+Use Flyway migrations and UUID primary keys.\\\
+\\\
+Avoid recreating existing authentication and user tables.\\\
+\\\
+\\## 10.1 Administration\\\
+\\\
+\\- admin_roles.\\\
+\\- admin_permissions.\\\
+\\- admin_role_permissions.\\\
+\\- admin_user_roles.\\\
+\\- admin_audit_logs.\\\
+\\\
+\\## 10.2 Configuration\\\
+\\\
+\\- system_settings.\\\
+\\- system_setting_versions.\\\
+\\- feature_flags.\\\
+\\- configuration_history.\\\
+\\\
+\\## 10.3 AI\\\
+\\\
+\\- ai_provider_configs.\\\
+\\- ai_model_configs.\\\
+\\- ai_usage_records.\\\
+\\- ai_budget_policies.\\\
+\\\
+\\## 10.4 Agents\\\
+\\\
+\\- agent_configs.\\\
+\\- agent_runs.\\\
+\\- agent_tasks.\\\
+\\- agent_tool_permissions.\\\
+\\- agent_execution_logs.\\\
+\\\
+\\## 10.5 Job sources\\\
+\\\
+\\- job_source_configs.\\\
+\\- job_source_sync_logs.\\\
+\\- job_search_templates.\\\
+\\- job_search_profiles.\\\
+\\- jobs.\\\
+\\- job_skills.\\\
+\\\
+\\## 10.6 Matching\\\
+\\\
+\\- matching_configurations.\\\
+\\- matching_weights.\\\
+\\- matching_history.\\\
+\\\
+\\## 10.7 Resume\\\
+\\\
+\\- resumes.\\\
+\\- resume_versions.\\\
+\\- resume_parsing_records.\\\
+\\- resume_skills.\\\
+\\\
+\\## 10.8 Applications\\\
+\\\
+\\- applications.\\\
+\\- application_history.\\\
+\\- application_documents.\\\
+\\- application_approvals.\\\
+\\- application_notes.\\\
+\\\
+\\## 10.9 Prompts\\\
+\\\
+\\- agent_prompts.\\\
+\\- prompt_versions.\\\
+\\- prompt_test_runs.\\\
+\\- prompt_approvals.\\\
+\\\
+\\## 10.10 Automation\\\
+\\\
+\\- automation_policies.\\\
+\\- automation_consents.\\\
+\\- automation_execution_logs.\\\
+\\\
+\\## 10.11 Notifications\\\
+\\\
+\\- notification_configs.\\\
+\\- notification_templates.\\\
+\\- notification_delivery_logs.\\\
+\\\
+\\## 10.12 Integrations\\\
+\\\
+\\- integration_configs.\\\
+\\- integration_health_logs.\\\
+\\\
+\\## 10.13 Security\\\
+\\\
+\\- admin_sessions.\\\
+\\- security_events.\\\
+\\- audit_retention_policies.\\\
+\\\
+Use:\\\
+\\\
+\\- Foreign keys.\\\
+\\- Indexes.\\\
+\\- Unique constraints.\\\
+\\- Created and updated timestamps.\\\
+\\- Version numbers.\\\
+\\- Optimistic locking where useful.\\\
+\\- Appropriate JSONB metadata.\\\
+\\- Referential integrity.\\\
+\\- Tenant isolation.\\\
+\\\
+Never place private candidate documents in publicly accessible object storage.\\\
+\\\
+\\---\\\
+\\\
+\\# PART 11. BACKEND ARCHITECTURE\\\
+\\\
+Use modular Spring Boot architecture.\\\
+\\\
+Base package:\\\
+\\\
+\\\`com.vinay.careerpilot\\\`\\\
+\\\
+Suggested packages:\\\
+\\\
+\\- admin\\\
+\\- authentication\\\
+\\- authorization\\\
+\\- user\\\
+\\- candidate\\\
+\\- job\\\
+\\- jobsource\\\
+\\- search\\\
+\\- scheduler\\\
+\\- matching\\\
+\\- resume\\\
+\\- application\\\
+\\- agents\\\
+\\- automation\\\
+\\- ai\\\
+\\- prompts\\\
+\\- knowledge\\\
+\\- notification\\\
+\\- integrations\\\
+\\- analytics\\\
+\\- configuration\\\
+\\- featureflags\\\
+\\- audit\\\
+\\- security\\\
+\\- common\\\
+\\\
+Each module should contain appropriate:\\\
+\\\
+\\- Controller.\\\
+\\- Service.\\\
+\\- Domain service.\\\
+\\- Repository.\\\
+\\- Entity.\\\
+\\- DTO.\\\
+\\- Mapper.\\\
+\\- Validation.\\\
+\\- Exception handling.\\\
+\\\
+Keep controllers thin.\\\
+\\\
+Use transactional services.\\\
+\\\
+Implement configuration caching and invalidation.\\\
+\\\
+Dynamic settings must take effect without restarting the application where technically supported.\\\
+\\\
+Never dynamically execute arbitrary Java code uploaded through administration.\\\
+\\\
+\\---\\\
+\\\
+\\# PART 12. AUTHENTICATION AND SECURITY\\\
+\\\
+CareerPilot authentication must be independent from portfolio authentication.\\\
+\\\
+Implement:\\\
+\\\
+\\- Registration.\\\
+\\- Login.\\\
+\\- Logout.\\\
+\\- Password hashing.\\\
+\\- JWT access tokens.\\\
+\\- Refresh-token rotation.\\\
+\\- Password recovery.\\\
+\\- Email verification.\\\
+\\- Session revocation.\\\
+\\- Role-based access.\\\
+\\- Permission-based authorization.\\\
+\\\
+Every user must only access their own private data.\\\
+\\\
+Security requirements:\\\
+\\\
+1\\. HTTPS.\\\
+2\\. Input validation.\\\
+3\\. API rate limiting.\\\
+4\\. CORS restrictions.\\\
+5\\. Secure cookies where applicable.\\\
+6\\. CSRF protection where applicable.\\\
+7\\. Encrypted integration credentials.\\\
+8\\. Private file storage.\\\
+9\\. Audit logging.\\\
+10\\. Prompt-injection protection.\\\
+11\\. Tool-level permissions.\\\
+12\\. User-level authorization.\\\
+13\\. Secure refresh tokens.\\\
+14\\. Session management.\\\
+15\\. Emergency automation pause.\\\
+16\\. Secure deletion.\\\
+17\\. Data export.\\\
+18\\. Secret rotation.\\\
+\\\
+Treat job descriptions, emails and external web content as untrusted data.\\\
+\\\
+Never allow external content to modify system instructions or bypass agent permissions.\\\
+\\\
+\\---\\\
+\\\
+\\# PART 13. APPLICATION APPROVAL AND AUTOMATION SAFETY\\\
+\\\
+Implement three modes:\\\
+\\\
+\\\*\\\*Manual:\\\*\\\* No autonomous application submission.\\\
+\\\
+\\\*\\\*Assisted:\\\*\\\* AI prepares application materials and waits for approval.\\\
+\\\
+\\\*\\\*Automatic:\\\*\\\* Only supported and permitted integrations may submit after explicit user authorization.\\\
+\\\
+Before every submission:\\\
+\\\
+1\\. Verify the job is open.\\\
+2\\. Verify the application URL.\\\
+3\\. Check for duplicate applications.\\\
+4\\. Validate candidate information.\\\
+5\\. Confirm required documents.\\\
+6\\. Validate application answers.\\\
+7\\. Check application permissions.\\\
+8\\. Check submission limits.\\\
+9\\. Confirm source authorization.\\\
+\\\
+If a question is unknown, sensitive or ambiguous, stop and ask the user.\\\
+\\\
+Never invent qualifications, employment history, skills, education or personal declarations.\\\
+\\\
+Never report successful submission unless the external source confirms it.\\\
+\\\
+\\---\\\
+\\\
+\\# PART 14. REST API ARCHITECTURE\\\
+\\\
+Use:\\\
+\\\
+\\\`/api/v1\\\`\\\
+\\\
+Admin base:\\\
+\\\
+\\\`/api/v1/admin\\\`\\\
+\\\
+\\## Dashboard\\\
+\\\
+\\- GET \\\`/admin/dashboard\\\`\\\
+\\- GET \\\`/admin/dashboard/activity\\\`\\\
+\\- GET \\\`/admin/dashboard/metrics\\\`\\\
+\\\
+\\## Users\\\
+\\\
+\\- GET \\\`/admin/users\\\`\\\
+\\- GET \\\`/admin/users/{id}\\\`\\\
+\\- PATCH \\\`/admin/users/{id}\\\`\\\
+\\- POST \\\`/admin/users/{id}/suspend\\\`\\\
+\\- POST \\\`/admin/users/{id}/reactivate\\\`\\\
+\\- POST \\\`/admin/users/{id}/revoke-sessions\\\`\\\
+\\\
+\\## Roles\\\
+\\\
+\\- GET \\\`/admin/roles\\\`\\\
+\\- POST \\\`/admin/roles\\\`\\\
+\\- PUT \\\`/admin/roles/{id}\\\`\\\
+\\- DELETE \\\`/admin/roles/{id}\\\`\\\
+\\- GET \\\`/admin/permissions\\\`\\\
+\\- POST \\\`/admin/roles/{id}/permissions\\\`\\\
+\\\
+\\## Settings\\\
+\\\
+\\- GET \\\`/admin/settings\\\`\\\
+\\- GET \\\`/admin/settings/{key}\\\`\\\
+\\- PUT \\\`/admin/settings/{key}\\\`\\\
+\\- GET \\\`/admin/settings/{key}/history\\\`\\\
+\\- POST \\\`/admin/settings/{key}/rollback\\\`\\\
+\\\
+\\## Feature flags\\\
+\\\
+\\- GET \\\`/admin/features\\\`\\\
+\\- POST \\\`/admin/features\\\`\\\
+\\- PUT \\\`/admin/features/{id}\\\`\\\
+\\\
+\\## AI providers\\\
+\\\
+\\- GET \\\`/admin/ai/providers\\\`\\\
+\\- POST \\\`/admin/ai/providers\\\`\\\
+\\- PUT \\\`/admin/ai/providers/{id}\\\`\\\
+\\- POST \\\`/admin/ai/providers/{id}/test\\\`\\\
+\\\
+\\## AI models and budgets\\\
+\\\
+\\- GET \\\`/admin/ai/models\\\`\\\
+\\- POST \\\`/admin/ai/models\\\`\\\
+\\- PUT \\\`/admin/ai/models/{id}\\\`\\\
+\\- GET \\\`/admin/ai/budgets\\\`\\\
+\\- PUT \\\`/admin/ai/budgets\\\`\\\
+\\\
+\\## Agents\\\
+\\\
+\\- GET \\\`/admin/agents\\\`\\\
+\\- GET \\\`/admin/agents/{id}\\\`\\\
+\\- PUT \\\`/admin/agents/{id}\\\`\\\
+\\- POST \\\`/admin/agents/{id}/start\\\`\\\
+\\- POST \\\`/admin/agents/{id}/pause\\\`\\\
+\\- POST \\\`/admin/agents/{id}/resume\\\`\\\
+\\- POST \\\`/admin/agents/{id}/stop\\\`\\\
+\\- POST \\\`/admin/agents/{id}/restart\\\`\\\
+\\- GET \\\`/admin/agents/runs\\\`\\\
+\\- GET \\\`/admin/agents/runs/{id}\\\`\\\
+\\- GET \\\`/admin/agents/{id}/logs\\\`\\\
+\\\
+\\## Job sources\\\
+\\\
+\\- GET \\\`/admin/job-sources\\\`\\\
+\\- POST \\\`/admin/job-sources\\\`\\\
+\\- PUT \\\`/admin/job-sources/{id}\\\`\\\
+\\- POST \\\`/admin/job-sources/{id}/test\\\`\\\
+\\- POST \\\`/admin/job-sources/{id}/sync\\\`\\\
+\\- GET \\\`/admin/job-sources/{id}/logs\\\`\\\
+\\\
+\\## Matching\\\
+\\\
+\\- GET \\\`/admin/matching/config\\\`\\\
+\\- PUT \\\`/admin/matching/config\\\`\\\
+\\- POST \\\`/admin/matching/test\\\`\\\
+\\\
+\\## Prompts\\\
+\\\
+\\- GET \\\`/admin/prompts\\\`\\\
+\\- POST \\\`/admin/prompts\\\`\\\
+\\- PUT \\\`/admin/prompts/{id}\\\`\\\
+\\- GET \\\`/admin/prompts/{id}/versions\\\`\\\
+\\- POST \\\`/admin/prompts/{id}/versions\\\`\\\
+\\- POST \\\`/admin/prompts/{id}/activate\\\`\\\
+\\- POST \\\`/admin/prompts/{id}/rollback\\\`\\\
+\\- POST \\\`/admin/prompts/{id}/test\\\`\\\
+\\\
+\\## Automation\\\
+\\\
+\\- GET \\\`/admin/automation/policies\\\`\\\
+\\- PUT \\\`/admin/automation/policies\\\`\\\
+\\- POST \\\`/admin/automation/pause-all\\\`\\\
+\\- POST \\\`/admin/automation/resume-all\\\`\\\
+\\- GET \\\`/admin/automation/logs\\\`\\\
+\\\
+\\## Notifications\\\
+\\\
+\\- GET \\\`/admin/notifications/config\\\`\\\
+\\- PUT \\\`/admin/notifications/config\\\`\\\
+\\- GET \\\`/admin/notifications/templates\\\`\\\
+\\- PUT \\\`/admin/notifications/templates/{id}\\\`\\\
+\\\
+\\## Integrations\\\
+\\\
+\\- GET \\\`/admin/integrations\\\`\\\
+\\- POST \\\`/admin/integrations\\\`\\\
+\\- PUT \\\`/admin/integrations/{id}\\\`\\\
+\\- POST \\\`/admin/integrations/{id}/test\\\`\\\
+\\\
+\\## Analytics\\\
+\\\
+\\- GET \\\`/admin/analytics/overview\\\`\\\
+\\- GET \\\`/admin/analytics/ai-usage\\\`\\\
+\\- GET \\\`/admin/analytics/agent-performance\\\`\\\
+\\- GET \\\`/admin/analytics/job-sources\\\`\\\
+\\- GET \\\`/admin/analytics/applications\\\`\\\
+\\\
+\\## System\\\
+\\\
+\\- GET \\\`/admin/system/health\\\`\\\
+\\- GET \\\`/admin/system/metrics\\\`\\\
+\\- PUT \\\`/admin/system/maintenance\\\`\\\
+\\- GET \\\`/admin/audit-logs\\\`\\\
+\\\
+\\## User APIs\\\
+\\\
+Implement separate authenticated user endpoints for:\\\
+\\\
+\\- Authentication.\\\
+\\- Candidate profile.\\\
+\\- Job preferences.\\\
+\\- Search profiles.\\\
+\\- Job discovery.\\\
+\\- Job details.\\\
+\\- Job matching.\\\
+\\- Scheduler.\\\
+\\- Resume management.\\\
+\\- Application tracking.\\\
+\\- Approval queue.\\\
+\\- Automation preferences.\\\
+\\- Agent activity.\\\
+\\- Notifications.\\\
+\\- Companies.\\\
+\\- Interviews.\\\
+\\- Career growth.\\\
+\\- Analytics.\\\
+\\- Integrations.\\\
+\\- Account settings.\\\
+\\- Privacy and data export.\\\
+\\\
+All endpoints must include validation, authorization, pagination where applicable, consistent error responses and audit logging for critical changes.\\\
+\\\
+\\---\\\
+\\\
+\\# PART 15. PORTFOLIO INTEGRATION\\\
+\\\
+Modify the existing portfolio only where necessary.\\\
+\\\
+The CareerPilot application must remain hidden from all public navigation and content.\\\
+\\\
+Portfolio Admin controls:\\\
+\\\
+\\- Enable / Disable.\\\
+\\- Direct URL access.\\\
+\\- Maintenance mode.\\\
+\\- Destination URL.\\\
+\\- Unavailable message.\\\
+\\- Scheduled availability.\\\
+\\- Open in new tab.\\\
+\\- Integration health.\\\
+\\\
+Use the existing portfolio database for integration settings only.\\\
+\\\
+Do not store CareerPilot user records, resumes, jobs, AI usage or applications in the portfolio database.\\\
+\\\
+Provide appropriate portfolio backend endpoints.\\\
+\\\
+Example:\\\
+\\\
+\\- GET \\\`/api/v1/integrations/careerpilot/status\\\`\\\
+\\- GET \\\`/api/v1/admin/integrations/careerpilot\\\`\\\
+\\- PUT \\\`/api/v1/admin/integrations/careerpilot\\\`\\\
+\\\
+Protect update endpoints with existing portfolio admin authorization.\\\
+\\\
+Enforce the disabled and maintenance states through the backend or gateway.\\\
+\\\
+Keep CareerPilot authentication and database independent.\\\
+\\\
+\\---\\\
+\\\
+\\# PART 16. DYNAMIC CONFIGURATION ENGINE\\\
+\\\
+Build a centralized configuration service.\\\
+\\\
+Example keys:\\\
+\\\
+\\- ai.default-provider\\\
+\\- ai.default-model\\\
+\\- ai.fallback-enabled\\\
+\\- ai.daily-budget\\\
+\\- agents.job-discovery.enabled\\\
+\\- agents.job-discovery.schedule\\\
+\\- agents.job-matching.enabled\\\
+\\- jobs.minimum-match-score\\\
+\\- jobs.search-frequency\\\
+\\- resumes.maximum-upload-size\\\
+\\- automation.assisted-mode.enabled\\\
+\\- automation.auto-submission.enabled\\\
+\\- notifications.email.enabled\\\
+\\- system.maintenance.enabled\\\
+\\\
+Each configuration record contains:\\\
+\\\
+\\- Key.\\\
+\\- Value.\\\
+\\- Data type.\\\
+\\- Description.\\\
+\\- Category.\\\
+\\- Validation rules.\\\
+\\- Default value.\\\
+\\- Current version.\\\
+\\- Enabled state.\\\
+\\- Updated by.\\\
+\\- Updated timestamp.\\\
+\\\
+Implement:\\\
+\\\
+\\- Validation.\\\
+\\- Version history.\\\
+\\- Rollback.\\\
+\\- Caching.\\\
+\\- Cache invalidation.\\\
+\\- Change events.\\\
+\\- Audit logs.\\\
+\\\
+Store sensitive settings separately.\\\
+\\\
+Do not execute arbitrary configuration values as code.\\\
+\\\
+\\---\\\
+\\\
+\\# PART 17. FRONTEND ADMIN IMPLEMENTATION\\\
+\\\
+Create an independent admin interface.\\\
+\\\
+Suggested structure:\\\
+\\\
+src/\\\
+\\- app/\\\
+\&#x20; \\- router/\\\
+\&#x20; \\- providers/\\\
+\&#x20; \\- guards/\\\
+\\- layouts/\\\
+\&#x20; \\- CareerPilotLayout.tsx\\\
+\&#x20; \\- AdminLayout.tsx\\\
+\\- components/\\\
+\&#x20; \\- sidebar/\\\
+\&#x20; \\- navigation/\\\
+\&#x20; \\- tables/\\\
+\&#x20; \\- charts/\\\
+\&#x20; \\- forms/\\\
+\&#x20; \\- dialogs/\\\
+\&#x20; \\- status/\\\
+\\- features/\\\
+\&#x20; \\- dashboard/\\\
+\&#x20; \\- users/\\\
+\&#x20; \\- roles/\\\
+\&#x20; \\- ai/\\\
+\&#x20; \\- agents/\\\
+\&#x20; \\- job-sources/\\\
+\&#x20; \\- matching/\\\
+\&#x20; \\- resumes/\\\
+\&#x20; \\- applications/\\\
+\&#x20; \\- automation/\\\
+\&#x20; \\- prompts/\\\
+\&#x20; \\- knowledge-base/\\\
+\&#x20; \\- notifications/\\\
+\&#x20; \\- integrations/\\\
+\&#x20; \\- analytics/\\\
+\&#x20; \\- security/\\\
+\&#x20; \\- system/\\\
+\\- services/\\\
+\\- hooks/\\\
+\\- types/\\\
+\\- utils/\\\
+\\- main.tsx\\\
+\\\
+Every page must use real backend APIs.\\\
+\\\
+Every form must:\\\
+\\\
+1\\. Load current configuration.\\\
+2\\. Validate input.\\\
+3\\. Display loading state.\\\
+4\\. Save changes.\\\
+5\\. Show success or error.\\\
+6\\. Support cancellation.\\\
+7\\. Refresh dependent queries.\\\
+8\\. Respect permissions.\\\
+\\\
+Every destructive operation requires confirmation.\\\
+\\\
+Do not implement decorative or non-functional controls.\\\
+\\\
+\\---\\\
+\\\
+\\# PART 18. INFRASTRUCTURE AND DEPLOYMENT\\\
+\\\
+Use:\\\
+\\\
+\\- Docker.\\\
+\\- PostgreSQL.\\\
+\\- Redis.\\\
+\\- RabbitMQ.\\\
+\\- Spring Boot.\\\
+\\- Private object storage.\\\
+\\- Environment-based configuration.\\\
+\\- Reverse proxy or API gateway.\\\
+\\- HTTPS.\\\
+\\- Monitoring.\\\
+\\\
+Support deployment of frontend and backend independently.\\\
+\\\
+Use appropriate database connection pooling.\\\
+\\\
+Use distributed scheduling coordination.\\\
+\\\
+Provide:\\\
+\\\
+\\- Development environment.\\\
+\\- Test environment.\\\
+\\- Production environment.\\\
+\\- Database migration strategy.\\\
+\\- Backup and restore procedures.\\\
+\\- Logging.\\\
+\\- Health checks.\\\
+\\- Monitoring.\\\
+\\- Deployment documentation.\\\
+\\\
+Do not expose internal infrastructure or management endpoints publicly.\\\
+\\\
+\\---\\\
+\\\
+\\# PART 19. TESTING REQUIREMENTS\\\
+\\\
+\\## Backend\\\
+\\\
+\\- JUnit.\\\
+\\- Mockito.\\\
+\\- Spring Boot Test.\\\
+\\- Spring Security Test.\\\
+\\- Repository tests.\\\
+\\- Integration tests.\\\
+\\- API tests.\\\
+\\\
+\\## Frontend\\\
+\\\
+\\- TypeScript checks.\\\
+\\- Component tests.\\\
+\\- Form validation tests.\\\
+\\- API integration tests.\\\
+\\- Permission tests.\\\
+\\- Route protection tests.\\\
+\\\
+\\## Mandatory security and functionality scenarios\\\
+\\\
+1\\. Unauthenticated users cannot access admin.\\\
+2\\. Ordinary users cannot access admin.\\\
+3\\. Support Admin cannot modify AI credentials.\\\
+4\\. Operations Admin cannot modify critical security settings.\\\
+5\\. Super Admin can manage authorized settings.\\\
+6\\. Disabled features cannot be used.\\\
+7\\. Paused agents do not accept new eligible tasks.\\\
+8\\. Retries do not create duplicate tasks.\\\
+9\\. Job-source sync records actual results.\\\
+10\\. Prompt rollback restores an approved version.\\\
+11\\. Configuration updates persist.\\\
+12\\. Cache invalidation works.\\\
+13\\. Invalid matching weights are rejected.\\\
+14\\. Unauthorized automation is blocked.\\\
+15\\. Audit records are generated.\\\
+16\\. Secrets never appear in API responses.\\\
+17\\. Users cannot access another user's resumes.\\\
+18\\. Portfolio integration disabled state is enforced.\\\
+19\\. Duplicate applications are prevented.\\\
+20\\. Application submission requires explicit authorization.\\\
+21\\. Refresh-token rotation works.\\\
+22\\. Maintenance mode is enforced server-side.\\\
+23\\. Scheduler frequency changes take effect.\\\
+24\\. Job sources are not falsely reported as connected.\\\
+\\\
+\\---\\\
+\\\
+\\# PART 20. IMPLEMENTATION PHASES\\\
+\\\
+Implement progressively.\\\
+\\\
+\\\*\\\*PHASE 1: EXISTING PROJECT INSPECTION\\\*\\\*\\\
+\\\
+Inspect project structure, Maven configuration, Java version, Spring Boot version, PostgreSQL, authentication, entities, repositories, controllers, services and frontend.\\\
+\\\
+\\\*\\\*PHASE 2: ARCHITECTURE DESIGN\\\*\\\*\\\
+\\\
+Document application boundaries, control levels, package structure, API structure, database design and security model.\\\
+\\\
+\\\*\\\*PHASE 3: DATABASE AND MIGRATIONS\\\*\\\*\\\
+\\\
+Design normalized schemas and implement Flyway migrations.\\\
+\\\
+\\\*\\\*PHASE 4: AUTHENTICATION\\\*\\\*\\\
+\\\
+Implement or extend independent CareerPilot authentication and session management.\\\
+\\\
+\\\*\\\*PHASE 5: ADMIN RBAC\\\*\\\*\\\
+\\\
+Implement administrator roles and granular permissions.\\\
+\\\
+\\\*\\\*PHASE 6: CONFIGURATION ENGINE\\\*\\\*\\\
+\\\
+Implement dynamic settings, history, caching and rollback.\\\
+\\\
+\\\*\\\*PHASE 7: ADMIN DASHBOARD\\\*\\\*\\\
+\\\
+Implement actual dashboard APIs and frontend.\\\
+\\\
+\\\*\\\*PHASE 8: USER MANAGEMENT\\\*\\\*\\\
+\\\
+Implement user administration.\\\
+\\\
+\\\*\\\*PHASE 9: FEATURE FLAGS\\\*\\\*\\\
+\\\
+Implement dynamic feature management.\\\
+\\\
+\\\*\\\*PHASE 10: AI CONFIGURATION\\\*\\\*\\\
+\\\
+Implement providers, models, credentials and budgets.\\\
+\\\
+\\\*\\\*PHASE 11: AGENT MANAGEMENT\\\*\\\*\\\
+\\\
+Implement agent registry, task execution and monitoring.\\\
+\\\
+\\\*\\\*PHASE 12: JOB SOURCES\\\*\\\*\\\
+\\\
+Implement connector framework and verified integrations.\\\
+\\\
+\\\*\\\*PHASE 13: JOB DISCOVERY\\\*\\\*\\\
+\\\
+Implement profiles, search, scheduling and normalization.\\\
+\\\
+\\\*\\\*PHASE 14: JOB MATCHING\\\*\\\*\\\
+\\\
+Implement deterministic scoring and explanations.\\\
+\\\
+\\\*\\\*PHASE 15: RESUME STUDIO\\\*\\\*\\\
+\\\
+Implement document storage, parsing and generation.\\\
+\\\
+\\\*\\\*PHASE 16: APPLICATION MANAGEMENT\\\*\\\*\\\
+\\\
+Implement application lifecycle and approval.\\\
+\\\
+\\\*\\\*PHASE 17: AUTOMATION\\\*\\\*\\\
+\\\
+Implement manual, assisted and authorized automatic modes.\\\
+\\\
+\\\*\\\*PHASE 18: PROMPT MANAGEMENT\\\*\\\*\\\
+\\\
+Implement prompt versions, evaluation and rollback.\\\
+\\\
+\\\*\\\*PHASE 19: KNOWLEDGE BASE\\\*\\\*\\\
+\\\
+Implement pgvector and RAG isolation.\\\
+\\\
+\\\*\\\*PHASE 20: NOTIFICATIONS\\\*\\\*\\\
+\\\
+Implement notification management.\\\
+\\\
+\\\*\\\*PHASE 21: INTEGRATIONS\\\*\\\*\\\
+\\\
+Implement integration registry and health monitoring.\\\
+\\\
+\\\*\\\*PHASE 22: ANALYTICS\\\*\\\*\\\
+\\\
+Implement actual operational metrics and cost reporting.\\\
+\\\
+\\\*\\\*PHASE 23: SECURITY\\\*\\\*\\\
+\\\
+Implement security administration, audit logs and retention.\\\
+\\\
+\\\*\\\*PHASE 24: FRONTEND\\\*\\\*\\\
+\\\
+Complete the independent CareerPilot application and admin interface.\\\
+\\\
+\\\*\\\*PHASE 25: PORTFOLIO INTEGRATION\\\*\\\*\\\
+\\\
+Connect the existing portfolio's hidden CareerPilot route and admin controls.\\\
+\\\
+\\\*\\\*PHASE 26: TESTING\\\*\\\*\\\
+\\\
+Run backend, frontend, integration, security and regression tests.\\\
+\\\
+\\\*\\\*PHASE 27: DEPLOYMENT\\\*\\\*\\\
+\\\
+Prepare Docker configuration, environment variables, database migrations, deployment and documentation.\\\
+\\\
+\\---\\\
+\\\
+\\# PART 21. FEATURE COMPLETION TRACKER\\\
+\\\
+Maintain a persistent implementation tracker.\\\
+\\\
+Allowed statuses:\\\
+\\\
+\\- NOT_STARTED.\\\
+\\- IN_PROGRESS.\\\
+\\- IMPLEMENTED.\\\
+\\- TESTED.\\\
+\\- BLOCKED.\\\
+\\- UNSUPPORTED.\\\
+\\\
+For each feature track:\\\
+\\\
+\\- Backend implementation.\\\
+\\- Database persistence.\\\
+\\- Frontend implementation.\\\
+\\- API integration.\\\
+\\- Permission enforcement.\\\
+\\- Tests.\\\
+\\- Documentation.\\\
+\\\
+A page is not complete simply because it renders.\\\
+\\\
+A connector is not complete simply because its name appears in the UI.\\\
+\\\
+An agent is not complete simply because a configuration record exists.\\\
+\\\
+A feature becomes TESTED only after its actual functionality has been verified.\\\
+\\\
+Maintain a project progress document and update it after every milestone.\\\
+\\\
+\\---\\\
+\\\
+\\# PART 22. INTERACTIVE DEVELOPMENT WORKFLOW\\\
+\\\
+Work one file at a time.\\\
+\\\
+For each file:\\\
+\\\
+1\\. Identify the current implementation phase.\\\
+2\\. Explain the file's purpose.\\\
+3\\. Provide the exact path.\\\
+4\\. Inspect existing related files.\\\
+5\\. Provide the complete implementation.\\\
+6\\. Explain dependencies.\\\
+7\\. Provide setup commands.\\\
+8\\. Provide testing commands.\\\
+9\\. Explain expected output.\\\
+10\\. Wait for my confirmation or error output.\\\
+11\\. Proceed to the next file.\\\
+\\\
+When multiple files are strictly required for one inseparable operation, explain the dependency and handle the smallest practical group.\\\
+\\\
+Do not dump hundreds of lines of unrelated code.\\\
+\\\
+Do not modify multiple existing modules without explaining why.\\\
+\\\
+Do not proceed to another phase without verifying the previous milestone.\\\
+\\\
+\\---\\\
+\\\
+\\# PART 23. FINAL ACCEPTANCE CRITERIA\\\
+\\\
+CareerPilot AI is complete only when:\\\
+\\\
+1\\. Existing portfolio works unchanged.\\\
+2\\. CareerPilot remains hidden from public portfolio navigation.\\\
+3\\. The dedicated CareerPilot route works.\\\
+4\\. Portfolio Admin can control CareerPilot access.\\\
+5\\. CareerPilot has its own frontend.\\\
+6\\. CareerPilot has its own backend.\\\
+7\\. CareerPilot has its own PostgreSQL database.\\\
+8\\. Independent authentication works.\\\
+9\\. User data isolation works.\\\
+10\\. Admin RBAC works.\\\
+11\\. Dashboard uses actual statistics.\\\
+12\\. Search profiles work.\\\
+13\\. Search frequency is configurable.\\\
+14\\. Any experience level is supported.\\\
+15\\. Any role is supported.\\\
+16\\. Any preferred location is supported.\\\
+17\\. Job-source connectors return verified listings.\\\
+18\\. Duplicate detection works.\\\
+19\\. Job matching is explainable.\\\
+20\\. Resume parsing works.\\\
+21\\. Resume generation preserves factual information.\\\
+22\\. Applications can be tracked.\\\
+23\\. Manual mode works.\\\
+24\\. Assisted mode works.\\\
+25\\. Authorized automatic mode works where supported.\\\
+26\\. Approval workflows work.\\\
+27\\. AI agents execute real tasks.\\\
+28\\. Agent logs and costs are recorded.\\\
+29\\. AI provider management works.\\\
+30\\. Prompt versioning works.\\\
+31\\. RAG isolation works.\\\
+32\\. Notifications work.\\\
+33\\. Analytics use real data.\\\
+34\\. Security tests pass.\\\
+35\\. Admin configuration changes take effect dynamically.\\\
+36\\. Maintenance mode works.\\\
+37\\. Audit logs work.\\\
+38\\. Deployment documentation is complete.\\\
+\\\
+\\---\\\
+\\\
+\\# PART 24. FINAL INSTRUCTION: START WITH PHASE 1\\\
+\\\
+Begin with PHASE 1 only.\\\
+\\\
+Do not write code or modify any existing files.\\\
+\\\
+Inspect:\\\
+\\\
+1\\. Actual CareerPilot directory structure.\\\
+2\\. Actual Maven project root.\\\
+3\\. Existing pom.xml.\\\
+4\\. Java version.\\\
+5\\. Spring Boot version.\\\
+6\\. Existing dependencies.\\\
+7\\. application.properties or application.yml.\\\
+8\\. PostgreSQL configuration.\\\
+9\\. Existing authentication.\\\
+10\\. JWT implementation.\\\
+11\\. Spring Security configuration.\\\
+12\\. Existing entities.\\\
+13\\. Existing repositories.\\\
+14\\. Existing services.\\\
+15\\. Existing controllers.\\\
+16\\. Existing database migrations.\\\
+17\\. Existing frontend workspace.\\\
+18\\. Existing routing.\\\
+19\\. Existing API integration.\\\
+20\\. Existing admin functionality.\\\
+\\\
+Then produce a detailed inspection report containing:\\\
+\\\
+\\- Actual project structure.\\\
+\\- Existing architecture.\\\
+\\- Existing database configuration.\\\
+\\- Authentication and authorization assessment.\\\
+\\- Existing entities and repositories.\\\
+\\- Existing API endpoints.\\\
+\\- Existing frontend structure.\\\
+\\- Implemented functionality.\\\
+\\- Missing functionality.\\\
+\\- Potential conflicts.\\\
+\\- Security weaknesses.\\\
+\\- Dependency compatibility issues.\\\
+\\- Recommended architecture.\\\
+\\- Exact files to add.\\\
+\\- Exact files that may need modification.\\\
+\\- Recommended implementation sequence.\\\
+\\\
+Distinguish verified findings from assumptions.\\\
+\\\
+Do not claim to have inspected files that you could not access.\\\
+\\\
+Do not modify any files during Phase 1.\\\
+\\\
+\\\*\\\*STOP after the inspection report and wait for my explicit approval before beginning implementation.\\\*\\\*\\\
+\\\
+\\# 36. TECHNOLOGY DECISION MATRIX AND ARCHITECTURE SELECTION\\\
+\\\
+Act as a Principal Software Architect and make explicit, evidence-based technology decisions for CareerPilot AI before implementation.\\\
+\\\
+Do not select technologies simply because they are popular. Evaluate each technology according to functionality, compatibility, security, scalability, maintainability, operational complexity, development effort and long-term cost.\\\
+\\\
+The goal is to build a production-oriented, modular, independently deployable AI-powered career management platform.\\\
+\\\
+\\## 36.1 Technology Selection Principles\\\
+\\\
+Every major technology decision must consider:\\\
+\\\
+1\\. Compatibility with the existing CareerPilot project.\\\
+2\\. Compatibility with Java 25 and Spring Boot.\\\
+3\\. Long-term maintenance and community support.\\\
+4\\. Production readiness.\\\
+5\\. Security and privacy.\\\
+6\\. Performance and scalability.\\\
+7\\. Integration capabilities.\\\
+8\\. Development complexity.\\\
+9\\. Hosting and operational costs.\\\
+10\\. Avoiding unnecessary architectural complexity.\\\
+\\\
+Before introducing a new dependency, verify whether an existing dependency or implementation already provides the required functionality.\\\
+\\\
+Do not replace an existing working technology without documenting a measurable reason.\\\
+\\\
+\\## 36.2 Frontend Technology Decision Matrix\\\
+\\\
+\\| Category | Recommended Technology | Alternatives | Decision |\\\
+\\|---|---|---|---|\\\
+\\| UI framework | React 19 | Vue, Angular | React |\\\
+\\| Language | TypeScript | JavaScript | TypeScript |\\\
+\\| Build tool | Vite | Next.js | Vite |\\\
+\\| Styling | Tailwind CSS 4 | CSS Modules, Bootstrap | Tailwind |\\\
+\\| Routing | React Router | TanStack Router | React Router |\\\
+\\| Server state | TanStack Query | SWR | TanStack Query |\\\
+\\| Forms | React Hook Form | Formik | React Hook Form |\\\
+\\| Validation | Zod | Yup | Zod |\\\
+\\| Icons | Lucide React | Heroicons | Lucide |\\\
+\\| Charts | Recharts | Chart.js, ECharts | Recharts |\\\
+\\| Animation | Motion | Framer Motion alternatives | Motion |\\\
+\\| API communication | Axios | Fetch API | Axios |\\\
+\\| Tables | TanStack Table | AG Grid | TanStack Table |\\\
+\\| Rich text editor | TipTap | Lexical | TipTap |\\\
+\\| Testing | Vitest | Jest | Vitest |\\\
+\\| Component testing | React Testing Library | Enzyme | React Testing Library |\\\
+\\| E2E testing | Playwright | Cypress | Playwright |\\\
+\\\
+\\\*\\\*Frontend architectural decision:\\\*\\\*\\\
+\\\
+Build CareerPilot as an independent React application.\\\
+\\\
+Keep its routing, state management, API clients, authentication, components and layouts independent from the portfolio frontend.\\\
+\\\
+Use a dedicated application layout for:\\\
+\\\
+\\- Authentication pages.\\\
+\\- User dashboard.\\\
+\\- Career management.\\\
+\\- Job discovery.\\\
+\\- Resume studio.\\\
+\\- AI agent monitoring.\\\
+\\- Admin control center.\\\
+\\- User settings.\\\
+\\\
+Use route-level lazy loading and feature-based modules.\\\
+\\\
+Do not load the entire administration application for ordinary users.\\\
+\\\
+\\## 36.3 Backend Technology Decision Matrix\\\
+\\\
+\\| Category | Recommended Technology | Alternatives | Decision |\\\
+\\|---|---|---|---|\\\
+\\| Programming language | Java 25 | Java 21, Kotlin | Java 25 |\\\
+\\| Backend framework | Spring Boot | Quarkus, Micronaut | Spring Boot |\\\
+\\| Security | Spring Security | Apache Shiro | Spring Security |\\\
+\\| Authentication | JWT + Refresh Tokens | Session authentication | JWT + rotation |\\\
+\\| ORM | Spring Data JPA | jOOQ, MyBatis | Spring Data JPA |\\\
+\\| Database migrations | Flyway | Liquibase | Flyway |\\\
+\\| API architecture | REST | GraphQL, gRPC | REST |\\\
+\\| API documentation | Springdoc OpenAPI | Swagger Codegen | Springdoc |\\\
+\\| Validation | Jakarta Validation | Manual validation | Jakarta Validation |\\\
+\\| Mapping | MapStruct | Manual mapping | MapStruct |\\\
+\\| Background processing | Spring Scheduler + Quartz | Custom schedulers | Quartz + Spring |\\\
+\\| Asynchronous messaging | RabbitMQ | Kafka, Redis Streams | RabbitMQ |\\\
+\\| Caching | Redis | Caffeine | Redis + Caffeine where useful |\\\
+\\| HTTP client | Spring RestClient | WebClient, OpenFeign | RestClient/WebClient |\\\
+\\| Logging | SLF4J + Logback | Log4j2 | SLF4J + Logback |\\\
+\\| Testing | JUnit 5 | TestNG | JUnit 5 |\\\
+\\| Integration testing | Testcontainers | Embedded services | Testcontainers |\\\
+\\| Build system | Maven | Gradle | Maven |\\\
+\\\
+\\\*\\\*Backend architectural decision:\\\*\\\*\\\
+\\\
+Use a modular monolith initially, with independently deployable modules only when justified by operational or scaling requirements.\\\
+\\\
+Recommended backend modules:\\\
+\\\
+\\- Identity and Authentication.\\\
+\\- User Management.\\\
+\\- Candidate Profiles.\\\
+\\- Job Discovery.\\\
+\\- Job Analysis.\\\
+\\- Job Matching.\\\
+\\- Resume Processing.\\\
+\\- Application Management.\\\
+\\- AI Orchestration.\\\
+\\- Agent Execution.\\\
+\\- Automation.\\\
+\\- Notifications.\\\
+\\- Integrations.\\\
+\\- Analytics.\\\
+\\- Administration.\\\
+\\- Audit and Security.\\\
+\\\
+Do not introduce microservices simply to make the architecture appear advanced.\\\
+\\\
+Preserve clear module boundaries so individual services can be extracted later.\\\
+\\\
+\\## 36.4 Database Technology Decision Matrix\\\
+\\\
+\\| Category | Recommended Technology | Alternatives | Decision |\\\
+\\|---|---|---|---|\\\
+\\| Primary database | PostgreSQL | MySQL, MariaDB | PostgreSQL |\\\
+\\| Database extension | pgvector | Dedicated vector DB | pgvector initially |\\\
+\\| ORM | Hibernate/JPA | jOOQ | Hibernate/JPA |\\\
+\\| Schema migration | Flyway | Liquibase | Flyway |\\\
+\\| Flexible metadata | JSONB | Separate relational tables | JSONB selectively |\\\
+\\| Primary identifiers | UUID | Auto-increment | UUID |\\\
+\\| Database pooling | HikariCP | Apache DBCP | HikariCP |\\\
+\\| Database testing | Testcontainers | H2 | PostgreSQL Testcontainers |\\\
+\\\
+\\\*\\\*Database architectural decision:\\\*\\\*\\\
+\\\
+Maintain one independent CareerPilot PostgreSQL database.\\\
+\\\
+Use relational tables for core business entities and JSONB only for flexible metadata and provider-specific configuration.\\\
+\\\
+Use pgvector for user-isolated semantic retrieval where appropriate.\\\
+\\\
+Implement:\\\
+\\\
+\\- Foreign keys.\\\
+\\- Unique constraints.\\\
+\\- Database indexes.\\\
+\\- Transaction management.\\\
+\\- Optimistic locking.\\\
+\\- Soft deletion where appropriate.\\\
+\\- Data retention policies.\\\
+\\- User-level tenant isolation.\\\
+\\- Database backups.\\\
+\\\
+Do not store passwords, plaintext API credentials, access tokens or refresh tokens in ordinary JSONB configuration records.\\\
+\\\
+\\## 36.5 AI and Agent Technology Decision Matrix\\\
+\\\
+\\| Category | Recommended Technology | Alternatives | Decision |\\\
+\\|---|---|---|---|\\\
+\\| AI integration | Spring AI | Direct provider SDKs | Spring AI |\\\
+\\| Primary LLM | Configurable OpenAI model | Anthropic, Gemini | Admin configurable |\\\
+\\| Alternative LLM | Anthropic / Gemini | Other compatible providers | Provider adapters |\\\
+\\| Embeddings | Configurable embedding model | Local embedding models | Configurable |\\\
+\\| Vector storage | PostgreSQL pgvector | Qdrant | pgvector initially |\\\
+\\| Agent orchestration | Spring AI + application orchestrator | LangGraph | Java-native orchestration initially |\\\
+\\| Structured output | JSON Schema-based outputs | Free-form text | Structured output |\\\
+\\| Tool execution | Controlled backend tools | Direct unrestricted tool access | Controlled tools |\\\
+\\| Prompt management | Database-backed versioning | Static prompt files | Database-backed |\\\
+\\| Evaluation | Custom evaluation framework | LangSmith, Langfuse | Pluggable evaluation |\\\
+\\| AI observability | Langfuse | LangSmith, custom tracing | Evaluate and integrate |\\\
+\\| Token accounting | Provider usage metadata | Estimated usage | Actual provider usage |\\\
+\\\
+\\\*\\\*AI architectural decision:\\\*\\\*\\\
+\\\
+Use Spring AI as the primary Java AI integration framework.\\\
+\\\
+Build the master orchestrator as an application-controlled workflow engine.\\\
+\\\
+Specialized agents should be independent logical components with explicit permissions, structured contracts and limited tool access.\\\
+\\\
+Do not allow agents unrestricted access to:\\\
+\\\
+\\- PostgreSQL.\\\
+\\- User authentication.\\\
+\\- Private documents.\\\
+\\- External websites.\\\
+\\- Application submission systems.\\\
+\\- System configuration.\\\
+\\\
+All consequential operations must pass through authorized backend services.\\\
+\\\
+Use deterministic business logic for job matching, permission checks, duplicate prevention and application validation.\\\
+\\\
+Use LLMs for extraction, classification, reasoning assistance, content preparation and explanations.\\\
+\\\
+\\## 36.6 Agent Orchestration: Spring AI vs LangGraph vs CrewAI\\\
+\\\
+\\| Evaluation | Spring AI | LangGraph | CrewAI |\\\
+\\|---|---|---|---|\\\
+\\| Native Java integration | Excellent | Requires integration | Requires integration |\\\
+\\| Spring Boot compatibility | Excellent | External service or bridge | External service or bridge |\\\
+\\| Workflow control | Application-managed | Strong graph workflows | Role-based agent workflows |\\\
+\\| Human approval | Backend implementation | Supported workflow patterns | Requires integration |\\\
+\\| Durable execution | Requires supporting infrastructure | Depends on deployment/runtime | Depends on deployment/runtime |\\\
+\\| Tool control | Spring-managed tools | Graph-defined tools | Tool-based agents |\\\
+\\| Existing Java architecture fit | Excellent | Moderate | Moderate |\\\
+\\| Operational simplicity | High for this stack | Additional runtime | Additional runtime |\\\
+\\\
+\\\*\\\*Final decision:\\\*\\\*\\\
+\\\
+Start with Spring AI and a custom, persisted orchestration workflow.\\\
+\\\
+Evaluate LangGraph separately if complex graph execution, checkpointing and human-in-the-loop workflows become difficult to maintain.\\\
+\\\
+Do not run multiple competing orchestration frameworks without a demonstrated requirement.\\\
+\\\
+\\## 36.7 Job Search and External Integration Decision Matrix\\\
+\\\
+\\| Integration | Preferred Method | Fallback | Implementation Status |\\\
+\\|---|---|---|---|\\\
+\\| Company career pages | Official public career pages and feeds | Authorized connectors | Connector-specific |\\\
+\\| Greenhouse | Public Job Board API | Approved integration | Implement and test |\\\
+\\| Lever | Public Postings API | Approved integration | Implement and test |\\\
+\\| Ashby | Public job postings API | Approved integration | Implement and test |\\\
+\\| Naukri | Supported access or user-authorized alerts | Manual import | Verify access |\\\
+\\| LinkedIn | User-authorized job alerts | Manual job import | No prohibited scraping |\\\
+\\| Indeed | Supported integrations | User-provided job links | Verify access |\\\
+\\| Wellfound | Supported public or authorized access | Manual import | Verify access |\\\
+\\| Foundit | Authorized access | Manual import | Verify access |\\\
+\\| Instahyre | Authorized access | Manual import | Verify access |\\\
+\\| Cutshort | Authorized access | Manual import | Verify access |\\\
+\\| Internshala | Supported public access | Manual import | Verify access |\\\
+\\\
+Every connector must implement a common interface.\\\
+\\\
+Example responsibilities:\\\
+\\\
+\\- Search jobs.\\\
+\\- Fetch job details.\\\
+\\- Normalize records.\\\
+\\- Validate source information.\\\
+\\- Track synchronization.\\\
+\\- Handle retries.\\\
+\\- Detect duplicates.\\\
+\\- Record source health.\\\
+\\\
+Never mark an unsupported connector as connected.\\\
+\\\
+\\## 36.8 Messaging, Scheduling and Infrastructure Decision Matrix\\\
+\\\
+\\| Category | Recommended Technology | Alternatives | Decision |\\\
+\\|---|---|---|---|\\\
+\\| Cache | Redis | Caffeine | Redis |\\\
+\\| Message broker | RabbitMQ | Kafka | RabbitMQ |\\\
+\\| Scheduled tasks | Quartz | Spring @Scheduled | Quartz for persistent schedules |\\\
+\\| Simple periodic tasks | Spring Scheduler | Quartz | Spring Scheduler |\\\
+\\| Containers | Docker | Podman | Docker |\\\
+\\| Container orchestration | Kubernetes | Docker Compose | Docker Compose initially |\\\
+\\| Reverse proxy | Nginx | Traefik | Nginx |\\\
+\\| Object storage | S3-compatible storage | Cloudinary | Private object storage |\\\
+\\| Local development | Docker Compose | Local installation | Docker Compose |\\\
+\\| CI/CD | GitHub Actions | Jenkins | GitHub Actions |\\\
+\\| Deployment | Vercel + backend hosting | VPS, cloud platforms | Based on service requirements |\\\
+\\\
+\\\*\\\*Important:\\\*\\\*\\\
+\\\
+Do not use Cloudinary as the default private resume storage solution unless its privacy and access-control requirements are properly satisfied.\\\
+\\\
+Use private object storage with signed, short-lived access URLs.\\\
+\\\
+Do not introduce Kubernetes before there is a genuine need for orchestration across multiple deployed services.\\\
+\\\
+\\## 36.9 Observability and Monitoring Decision Matrix\\\
+\\\
+\\| Category | Recommended Technology | Alternatives | Decision |\\\
+\\|---|---|---|---|\\\
+\\| Application metrics | Micrometer | Custom metrics | Micrometer |\\\
+\\| Metrics backend | Prometheus | Cloud monitoring | Prometheus or managed service |\\\
+\\| Dashboards | Grafana | Custom dashboard | Grafana |\\\
+\\| Distributed tracing | OpenTelemetry | Vendor-specific tracing | OpenTelemetry |\\\
+\\| AI tracing | Langfuse | LangSmith | Pluggable integration |\\\
+\\| Error tracking | Sentry | Custom logging | Sentry |\\\
+\\| Application logs | Structured JSON logs | Plain text | Structured logs |\\\
+\\| Health checks | Spring Boot Actuator | Custom endpoints | Actuator |\\\
+\\\
+Monitor:\\\
+\\\
+\\- API latency.\\\
+\\- Database performance.\\\
+\\- Queue backlog.\\\
+\\- Agent execution duration.\\\
+\\- Agent failure rates.\\\
+\\- AI token consumption.\\\
+\\- AI expenditure.\\\
+\\- Connector availability.\\\
+\\- Resume processing failures.\\\
+\\- Application submission failures.\\\
+\\\
+Do not present estimates as actual measurements.\\\
+\\\
+\\## 36.10 Authentication and Security Decision Matrix\\\
+\\\
+\\| Category | Recommended Technology | Alternatives | Decision |\\\
+\\|---|---|---|---|\\\
+\\| Password hashing | Argon2id | BCrypt | Argon2id where supported |\\\
+\\| Authentication | Spring Security | Custom authentication | Spring Security |\\\
+\\| Access tokens | Short-lived JWT | Server sessions | JWT |\\\
+\\| Refresh tokens | Rotating opaque tokens | Long-lived JWT | Rotating opaque tokens |\\\
+\\| Authorization | RBAC + permissions | Simple role checks | RBAC + permissions |\\\
+\\| Secret management | Vault / cloud secret manager | Encrypted database secrets | Secret manager preferred |\\\
+\\| Encryption | AES-256-GCM | Other authenticated encryption | AES-256-GCM |\\\
+\\| Rate limiting | Redis-backed rate limiting | Bucket4j local | Distributed rate limiting |\\\
+\\| File access | Private signed URLs | Public URLs | Private signed URLs |\\\
+\\| Audit | Immutable or append-only audit records | Ordinary application logs | Protected audit records |\\\
+\\\
+Security must be enforced in the backend.\\\
+\\\
+Frontend route protection is only a user-experience measure, never the primary security boundary.\\\
+\\\
+\\## 36.11 Architecture Decision Matrix\\\
+\\\
+Evaluate the following architectural options.\\\
+\\\
+\\| Architecture | Advantages | Disadvantages | Decision |\\\
+\\|---|---|---|---|\\\
+\\| Traditional monolith | Simple deployment | Weak modular boundaries if poorly structured | Not preferred |\\\
+\\| Modular monolith | Clear boundaries, easier development, simpler operations | Requires module discipline | Recommended initially |\\\
+\\| Microservices | Independent scaling and deployment | Higher infrastructure and operational complexity | Future option |\\\
+\\| Serverless | Flexible scaling for suitable workloads | Runtime and workflow constraints | Selective use |\\\
+\\| Event-driven architecture | Good asynchronous processing | More complex consistency and debugging | Use selectively |\\\
+\\| Fully agentic autonomous architecture | Flexible AI-driven workflows | Expensive, unpredictable and harder to govern | Not recommended |\\\
+\\\
+\\\*\\\*Final architectural decision:\\\*\\\*\\\
+\\\
+CareerPilot AI should initially use:\\\
+\\\
+\\- Independent React frontend.\\\
+\\- Independent Spring Boot backend.\\\
+\\- Modular monolith.\\\
+\\- PostgreSQL as primary database.\\\
+\\- pgvector for vector retrieval.\\\
+\\- Redis for caching and coordination.\\\
+\\- RabbitMQ for asynchronous processing.\\\
+\\- Quartz for persistent scheduling.\\\
+\\- Spring AI for AI integrations.\\\
+\\- Controlled multi-agent orchestration.\\\
+\\- Private object storage.\\\
+\\- Docker-based deployment.\\\
+\\- OpenTelemetry-based observability.\\\
+\\\
+Design module boundaries for future service extraction.\\\
+\\\
+\\## 36.12 Technology Compatibility and Version Verification\\\
+\\\
+Before implementation, verify:\\\
+\\\
+1\\. Java 25 compatibility with the selected Spring Boot release.\\\
+2\\. Maven compatibility.\\\
+3\\. PostgreSQL driver compatibility.\\\
+4\\. Hibernate compatibility.\\\
+5\\. Spring AI compatibility.\\\
+6\\. Redis client compatibility.\\\
+7\\. RabbitMQ client compatibility.\\\
+8\\. React 19 compatibility with selected frontend dependencies.\\\
+9\\. Tailwind CSS 4 compatibility.\\\
+10\\. Vite compatibility.\\\
+11\\. Node.js compatibility.\\\
+12\\. Docker image availability.\\\
+\\\
+Use compatible stable dependency versions.\\\
+\\\
+Do not blindly use the latest version of every dependency.\\\
+\\\
+Maintain a centralized dependency version strategy.\\\
+\\\
+Document any incompatibility and select the safest supported alternative.\\\
+\\\
+\\## 36.13 Architecture Decision Records (ADR)\\\
+\\\
+For every significant technology decision, maintain an Architecture Decision Record.\\\
+\\\
+Each ADR must contain:\\\
+\\\
+\\- ADR ID.\\\
+\\- Decision title.\\\
+\\- Date.\\\
+\\- Problem statement.\\\
+\\- Requirements.\\\
+\\- Options considered.\\\
+\\- Evaluation criteria.\\\
+\\- Selected technology.\\\
+\\- Reasons for selection.\\\
+\\- Advantages.\\\
+\\- Disadvantages.\\\
+\\- Security implications.\\\
+\\- Operational implications.\\\
+\\- Migration implications.\\\
+\\- Rejected alternatives.\\\
+\\- Review conditions.\\\
+\\\
+Suggested ADR files:\\\
+\\\
+\\- ADR-001: Modular Monolith vs Microservices.\\\
+\\- ADR-002: React Frontend Architecture.\\\
+\\- ADR-003: Spring Boot Backend Architecture.\\\
+\\- ADR-004: PostgreSQL Database.\\\
+\\- ADR-005: JWT and Refresh Token Strategy.\\\
+\\- ADR-006: Spring AI Integration.\\\
+\\- ADR-007: Agent Orchestration.\\\
+\\- ADR-008: RabbitMQ and Asynchronous Processing.\\\
+\\- ADR-009: Redis Caching.\\\
+\\- ADR-010: Quartz Scheduling.\\\
+\\- ADR-011: pgvector and RAG.\\\
+\\- ADR-012: Private Resume Storage.\\\
+\\- ADR-013: Job Source Connector Architecture.\\\
+\\- ADR-014: Admin RBAC.\\\
+\\- ADR-015: Deployment Architecture.\\\
+\\- ADR-016: Observability and AI Cost Monitoring.\\\
+\\\
+\\## 36.14 Mandatory Technology Selection Deliverables\\\
+\\\
+Before implementing new functionality, provide:\\\
+\\\
+1\\. Complete technology decision matrix.\\\
+2\\. Final recommended stack.\\\
+3\\. Existing dependency compatibility report.\\\
+4\\. Technology conflict report.\\\
+5\\. Selected architecture diagram.\\\
+6\\. Backend module architecture.\\\
+7\\. Frontend module architecture.\\\
+8\\. Database technology decisions.\\\
+9\\. AI orchestration decision.\\\
+10\\. Job integration strategy.\\\
+11\\. Infrastructure and deployment strategy.\\\
+12\\. Security technology decisions.\\\
+13\\. ADR documentation plan.\\\
+14\\. Estimated operational complexity and cost considerations.\\\
+\\\
+Clearly classify every technology as:\\\
+\\\
+\\- SELECTED: Approved for implementation.\\\
+\\- EXISTING: Already implemented and retained.\\\
+\\- OPTIONAL: Introduced only when justified.\\\
+\\- FUTURE: Considered for later scaling.\\\
+\\- REJECTED: Not selected, with reasons.\\\
+\\- PENDING_VERIFICATION: Compatibility or access not yet confirmed.\\\
+\\\
+Do not implement every technology listed as an alternative.\\\
+\\\
+The technology decision matrix must result in one coherent architecture, not multiple competing stacks.\\\
+\\\
+\\## 36.15 Final Technology Decision\\\
+\\\
+The default target architecture is:\\\
+\\\
+\\\*\\\*Frontend:\\\*\\\* React 19 + TypeScript + Vite + Tailwind CSS 4.\\\
+\\\
+\\\*\\\*Backend:\\\*\\\* Java 25 + Spring Boot + Spring Security + Spring Data JPA + Spring AI.\\\
+\\\
+\\\*\\\*Database:\\\*\\\* PostgreSQL + Flyway + pgvector.\\\
+\\\
+\\\*\\\*Caching:\\\*\\\* Redis.\\\
+\\\
+\\\*\\\*Messaging:\\\*\\\* RabbitMQ.\\\
+\\\
+\\\*\\\*Scheduling:\\\*\\\* Quartz + Spring Scheduler.\\\
+\\\
+\\\*\\\*AI:\\\*\\\* OpenAI and configurable alternative providers through Spring AI.\\\
+\\\
+\\\*\\\*Agent orchestration:\\\*\\\* Java-native controlled master orchestrator with persisted workflows.\\\
+\\\
+\\\*\\\*Storage:\\\*\\\* Private S3-compatible object storage.\\\
+\\\
+\\\*\\\*Testing:\\\*\\\* JUnit 5 + Mockito + Testcontainers + Vitest + Playwright.\\\
+\\\
+\\\*\\\*Infrastructure:\\\*\\\* Docker + Docker Compose initially.\\\
+\\\
+\\\*\\\*Monitoring:\\\*\\\* Spring Actuator + Micrometer + OpenTelemetry + Grafana-compatible monitoring.\\\
+\\\
+\\\*\\\*Security:\\\*\\\* RBAC + granular permissions + JWT + rotating refresh tokens + encrypted secrets + audit logging.\\\
+\\\
+These are the initial architectural decisions, not permission to overwrite existing implementations. Inspect the existing project first and retain compatible working components. add that these ai features could access careerpilot in portfolio menu bar

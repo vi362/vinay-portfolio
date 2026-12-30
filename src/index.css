@@ -1,0 +1,109 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: var(--vk-canvas);
+  --color-surface: var(--vk-surface);
+  --color-surface-elevated: var(--vk-surface-elevated);
+  --color-surface-subtle: var(--vk-surface-subtle);
+  --color-ink: var(--vk-ink);
+  --color-muted: var(--vk-muted);
+  --color-subtle: var(--vk-subtle);
+  --color-line: var(--vk-line);
+  --color-accent: var(--vk-accent);
+  --color-accent-hover: var(--vk-accent-hover);
+  --color-accent-light: var(--vk-accent-light);
+  --color-accent-soft: var(--vk-accent-soft);
+  --color-accent-ink: var(--vk-accent-ink);
+}
+
+/* Optional Light Editorial Theme */
+:root {
+  --vk-canvas: #F5F6F8;
+  --vk-surface: #FFFFFF;
+  --vk-surface-elevated: #FFFFFF;
+  --vk-surface-subtle: #ECEFF4;
+  --vk-ink: #202631;
+  --vk-muted: #525D6D;
+  --vk-subtle: #657080;
+  --vk-line: #E2E6EC;
+  --vk-accent: #426DAA;
+  --vk-accent-hover: #355C93;
+  --vk-accent-light: #527FBD;
+  --vk-accent-soft: rgba(66, 109, 170, 0.1);
+  --vk-accent-ink: #FFFFFF;
+  color-scheme: light;
+}
+
+/* Primary Dark Editorial Theme */
+.dark {
+  --vk-canvas: #171A20;
+  --vk-surface: #1D222B;
+  --vk-surface-elevated: #242A34;
+  --vk-surface-subtle: #202631;
+  --vk-ink: #F5F5F0;
+  --vk-muted: #AAB2BF;
+  --vk-subtle: #7F8998;
+  --vk-line: #343B47;
+  --vk-accent: #426DAA;
+  --vk-accent-hover: #527FBD;
+  --vk-accent-light: #6B91CE;
+  --vk-accent-soft: rgba(66, 109, 170, 0.18);
+  --vk-accent-ink: #F5F5F0;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--vk-canvas);
+    color: var(--vk-ink);
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--vk-canvas);
+    color: var(--vk-ink);
+    overflow-x: clip;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .dark body {
+    letter-spacing: 0.005em;
+  }
+
+  section[id] {
+    scroll-margin-top: 96px;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--vk-accent-light);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
